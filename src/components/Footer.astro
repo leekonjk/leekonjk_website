@@ -1,0 +1,48 @@
+---
+import Icon from './Icon.astro';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <span class="display">Leekon<span class="dot">▸</span></span>
+        <p>An independent game studio building original worlds in Unity — small team, big worlds, zero telephone game.</p>
+        <div class="footer__social">
+          <a href="https://www.linkedin.com/" rel="me noopener" target="_blank" aria-label="LinkedIn"><Icon name="linkedin" /></a>
+          <a href="https://www.instagram.com/" rel="me noopener" target="_blank" aria-label="Instagram"><Icon name="instagram" /></a>
+          <a href="https://github.com/" rel="me noopener" target="_blank" aria-label="GitHub"><Icon name="github" /></a>
+          <a href="mailto:hello@leekon.studio" aria-label="Email"><Icon name="mail" /></a>
+        </div>
+      </div>
+
+      <nav class="footer__col" aria-label="Studio">
+        <h4>Studio</h4>
+        <ul>
+          <li><a href="/work">Games</a></li>
+          <li><a href="/services">Services</a></li>
+          <li><a href="/about">Studio</a></li>
+          <li><a href="/blog">Devlog</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <h4>Get in touch</h4>
+        <ul>
+          <li><a href="/contact">Start a project</a></li>
+          <li><a href="mailto:hello@leekon.studio">hello@leekon.studio</a></li>
+          <li><a href="https://www.linkedin.com/" rel="me noopener" target="_blank">LinkedIn</a></li>
+          <li><a href="https://www.instagram.com/" rel="me noopener" target="_blank">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span>&copy; {year} Leekon Studio</span>
+      <span>Islamabad <span data-clock>--:--:--</span> PKT</span>
+      <span><span class="status" style="font-size: inherit; color: inherit;"><span class="dot" aria-hidden="true"></span> Studio online</span></span>
+      <span>Made with Unity &amp; Astro</span>
+    </div>
+  </div>
+</footer>

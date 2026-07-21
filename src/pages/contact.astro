@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FAQ from '../components/FAQ.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<BaseLayout
+  title="Contact — Leekon Studio"
+  description="Tell Leekon Studio about your game. We reply within two working days."
+>
+  <section class="section" style="padding-top: clamp(3rem, 6vw, 6rem); padding-bottom: clamp(2rem, 4vw, 3.5rem);">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>Start a project</p>
+      <h1 class="display" style="font-size: var(--step-4); margin-block: 1rem 0.5rem;" data-reveal>
+        Press <span class="grad-text">start</span>
+      </h1>
+      <p class="lead" style="margin-top: 1rem;" data-reveal>
+        A pitch, a prototype, or a game that needs a team — tell us about it.
+      </p>
+    </div>
+  </section>
+
+  <section style="padding-bottom: var(--section);">
+    <div class="wrap contact-grid">
+      <aside class="contact-aside" data-reveal>
+        <dl>
+          <div>
+            <dt><Icon name="mail" /> Email</dt>
+            <dd><a href="mailto:hello@leekon.studio">hello@leekon.studio</a></dd>
+          </div>
+          <div>
+            <dt><Icon name="pin" /> Studio</dt>
+            <dd>Islamabad, PK<br />Working worldwide</dd>
+          </div>
+          <div>
+            <dt><Icon name="clock" /> Response</dt>
+            <dd>Within two working days</dd>
+          </div>
+          <div>
+            <dt>Social</dt>
+            <dd class="contact-social">
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><Icon name="linkedin" /></a>
+              <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><Icon name="instagram" /></a>
+              <a href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub"><Icon name="github" /></a>
+            </dd>
+          </div>
+        </dl>
+      </aside>
+
+      <div data-reveal>
+        <!-- Replace YOUR_ACCESS_KEY with a free key from https://web3forms.com (see README). -->
+        <form class="form" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY" />
+          <input type="hidden" name="subject" value="New enquiry from leekon.studio" />
+          <input type="hidden" name="from_name" value="Leekon Studio website" />
+          <!-- honeypot: bots fill this, humans can't see it -->
+          <input type="checkbox" name="botcheck" tabindex="-1" style="display:none" aria-hidden="true" />
+
+          <div class="form__row">
+            <div class="field">
+              <label for="name">Your name</label>
+              <input id="name" name="name" type="text" required placeholder="Jane Doe" autocomplete="name" />
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" required placeholder="jane@company.com" autocomplete="email" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="type">What do you need?</label>
+            <select id="type" name="project_type">
+              <option>New game — full production</option>
+              <option>Co-development</option>
+              <option>Game design</option>
+              <option>Art &amp; animation</option>
+              <option>Porting / LiveOps</option>
+              <option>Something else</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="message">About the game</label>
+            <textarea id="message" name="message" required placeholder="A few lines about the game — genre, platform, where it stands today, and roughly what you have in mind."></textarea>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:1.5rem; flex-wrap:wrap;">
+            <button type="submit" class="btn">Send enquiry <span class="arrow">→</span></button>
+            <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function initForm() {
+    const form = document.getElementById('contact-form');
+    const status = document.getElementById('form-status');
+
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector('button[type="submit"]');
+      const data = new FormData(form);
+
+      status.dataset.state = '';
+      status.textContent = 'Sending…';
+      btn?.setAttribute('disabled', 'true');
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: data,
+          headers: { Accept: 'application/json' },
+        });
+        const json = await res.json();
+        if (res.ok && json.success) {
+          status.dataset.state = 'ok';
+          status.textContent = 'Sent — talk soon.';
+          form.reset();
+        } else {
+          throw new Error(json.message || 'Failed');
+        }
+      } catch (err) {
+        status.dataset.state = 'err';
+        status.textContent = 'Something went wrong. Email hello@leekon.studio.';
+      } finally {
+        btn?.removeAttribute('disabled');
+      }
+    });
+    }
+    document.addEventListener('astro:page-load', initForm);
+  </script>
+
+  <FAQ />
+</BaseLayout>

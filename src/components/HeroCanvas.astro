@@ -1,0 +1,128 @@
+---
+// Quiet dot-matrix field behind the hero. Monochrome by default — dots
+// idle in a slow wave and warm toward the ember accent near the pointer.
+// Theme-aware, pauses off-screen, disabled for reduced-motion users.
+---
+
+<canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+
+<script>
+  function initHeroCanvas() {
+    const canvas = document.getElementById('hero-canvas') as HTMLCanvasElement | null;
+    if (!canvas || canvas.dataset.ready) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    canvas.dataset.ready = '1';
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const GAP = 30;          // px between dots
+    const BASE_R = 1;        // idle dot radius
+    const INFLUENCE = 190;   // pointer influence radius (px)
+
+    let W = 0, H = 0, DPR = 1;
+    let cols = 0, rows = 0;
+    let mx = -9999, my = -9999;
+    let running = false;
+    let raf = 0;
+    let t = 0;
+
+    // colours pulled from the live theme
+    let base = { r: 243, g: 242, b: 238 };  // --text
+    let acc = { r: 255, g: 82, b: 54 };     // --acc
+    const hexToRGB = (v: string) => {
+      const m = /^#?([0-9a-f]{6})$/i.exec(v.trim());
+      return m
+        ? { r: parseInt(m[1].slice(0, 2), 16), g: parseInt(m[1].slice(2, 4), 16), b: parseInt(m[1].slice(4, 6), 16) }
+        : null;
+    };
+    const readColors = () => {
+      const s = getComputedStyle(document.documentElement);
+      base = hexToRGB(s.getPropertyValue('--text')) ?? base;
+      acc = hexToRGB(s.getPropertyValue('--acc')) ?? acc;
+    };
+    readColors();
+    addEventListener('themechange', readColors);
+
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      DPR = Math.min(devicePixelRatio || 1, 2);
+      W = rect.width;
+      H = rect.height;
+      canvas.width = W * DPR;
+      canvas.height = H * DPR;
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      cols = Math.ceil(W / GAP) + 1;
+      rows = Math.ceil(H / GAP) + 1;
+    };
+    resize();
+    addEventListener('resize', resize);
+
+    const hero = canvas.closest('.hero');
+    hero?.addEventListener('pointermove', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      mx = (e as PointerEvent).clientX - rect.left;
+      my = (e as PointerEvent).clientY - rect.top;
+    });
+    hero?.addEventListener('pointerleave', () => {
+      mx = -9999;
+      my = -9999;
+    });
+
+    const draw = () => {
+      t += 0.01;
+      ctx.clearRect(0, 0, W, H);
+
+      for (let i = 0; i < cols; i++) {
+        for (let j = 0; j < rows; j++) {
+          const x = i * GAP;
+          const y = j * GAP;
+
+          // gentle idle shimmer, kept very faint
+          const wave = Math.sin(t + i * 0.3 + j * 0.16) * 0.5 + 0.5;
+          let alpha = 0.03 + wave * 0.04;
+          let radius = BASE_R;
+          let mix = 0; // 0 = neutral, 1 = ember
+          let dx = 0, dy = 0;
+
+          const ddx = x - mx;
+          const ddy = y - my;
+          const dist = Math.hypot(ddx, ddy);
+          if (dist < INFLUENCE) {
+            const f = 1 - dist / INFLUENCE;
+            const ease = f * f;
+            alpha += ease * 0.55;
+            radius += ease * 1.4;
+            mix = ease;                 // warm toward ember near the cursor
+            const push = ease * 8;
+            dx = (ddx / (dist || 1)) * push;
+            dy = (ddy / (dist || 1)) * push;
+          }
+
+          const r = Math.round(base.r + (acc.r - base.r) * mix);
+          const g = Math.round(base.g + (acc.g - base.g) * mix);
+          const b = Math.round(base.b + (acc.b - base.b) * mix);
+
+          ctx.beginPath();
+          ctx.arc(x + dx, y + dy, radius, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${r},${g},${b},${alpha})`;
+          ctx.fill();
+        }
+      }
+      if (running) raf = requestAnimationFrame(draw);
+    };
+
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !running) {
+        running = true;
+        raf = requestAnimationFrame(draw);
+      } else if (!entry.isIntersecting && running) {
+        running = false;
+        cancelAnimationFrame(raf);
+      }
+    });
+    io.observe(canvas);
+  }
+
+  document.addEventListener('astro:page-load', initHeroCanvas);
+</script>

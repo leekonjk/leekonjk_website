@@ -1,0 +1,33 @@
+# Decap CMS configuration — the visual blog panel at /admin
+#
+# This writes Markdown files straight into src/content/blog/ and commits them
+# to your GitHub repo. Vercel then rebuilds automatically, so a post you hit
+# "Publish" on here is live in a minute or two.
+#
+# SETUP (one time): the GitHub backend needs an OAuth handshake so the panel
+# can log you in. The quickest route is Decap's hosted OAuth or a small Vercel
+# OAuth function — see the README section "The blog panel (/admin)".
+
+backend:
+  name: github
+  repo: your-username/leekon-studio   # <-- change to your GitHub repo
+  branch: main
+
+media_folder: "public/uploads"        # where uploaded images are stored
+public_folder: "/uploads"             # how those images are referenced on the site
+
+collections:
+  - name: "blog"
+    label: "Devlog posts"
+    folder: "src/content/blog"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Description", name: "description", widget: "text" }
+      - { label: "Publish date", name: "pubDate", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+      - { label: "Updated date", name: "updatedDate", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, required: false }
+      - { label: "Author", name: "author", widget: "string", default: "Leekon Studio" }
+      - { label: "Tags", name: "tags", widget: "list", default: [], required: false }
+      - { label: "Draft", name: "draft", widget: "boolean", default: false }
+      - { label: "Body", name: "body", widget: "markdown" }

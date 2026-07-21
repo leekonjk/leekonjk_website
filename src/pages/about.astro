@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const principles = [
+  { no: '01', title: 'Find the fun first', body: 'Ugly prototypes, fast. If the core loop isn’t fun with grey boxes, no amount of art will save it.' },
+  { no: '02', title: 'Playable every week', body: 'You get a build you can hold, not a slide deck. Progress you can play beats progress you’re told about.' },
+  { no: '03', title: '60 fps is a feature', body: 'Frame rate, load times, input latency — feel is the product. We tune performance from day one, on real low-end devices.' },
+  { no: '04', title: 'Cut ruthlessly, ship proudly', body: 'Scope is the boss battle of every production. We fight it in the open, so launch day is a celebration, not a crunch.' },
+];
+---
+
+<BaseLayout
+  title="Studio — Leekon Studio"
+  description="Leekon is a small independent game studio building original games in Unity. Here's how we think and work."
+>
+  <section class="section" style="padding-top: clamp(3rem, 6vw, 6rem);">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>The studio</p>
+      <h1 class="display" style="font-size: var(--step-4); margin-block: 1rem 2rem; max-width: 18ch;" data-reveal>
+        Small team.<br /><span class="grad-text">Big worlds.</span>
+      </h1>
+    </div>
+  </section>
+
+  <section style="padding-bottom: var(--section);">
+    <div class="wrap split">
+      <div data-reveal>
+        <p class="eyebrow">Who we are</p>
+      </div>
+      <div class="prose" style="font-size: var(--step-1); line-height: 1.5; color: var(--text-soft);" data-reveal>
+        <p>
+          Leekon is an independent game studio built around one belief: the
+          best games come from small teams that stay close to the play. We
+          design, code, and art our own titles in Unity — and bring the same
+          crew to client and co-dev productions.
+        </p>
+        <p>
+          No pipeline, no departments, no telephone game. The person who
+          designs a mechanic is in the room when it's coded, and everyone on
+          the team plays the build every week. We take on a handful of
+          projects at a time so each one gets our full attention.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="border-top: 1px solid var(--line);">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">How we work</p>
+        <h2>House rules</h2>
+      </div>
+      <div class="services">
+        {principles.map((p) => (
+          <article class="service" data-reveal>
+            <span class="service__no">({p.no})</span>
+            <div class="service__body">
+              <h3>{p.title}</h3>
+              <p>{p.body}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section panel-ink">
+    <div class="wrap">
+      <div class="cta-block" data-reveal>
+        <p class="eyebrow">Work with us</p>
+        <h2>Let's make a game.</h2>
+        <a href="/contact" class="btn">Start a project <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

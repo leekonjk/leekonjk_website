@@ -1,0 +1,66 @@
+---
+const { pathname } = Astro.url;
+const isActive = (href: string) =>
+  href === '/' ? pathname === '/' : pathname.startsWith(href);
+
+const links = [
+  { href: '/work', label: 'Games' },
+  { href: '/services', label: 'Services' },
+  { href: '/about', label: 'Studio' },
+  { href: '/blog', label: 'Devlog' },
+];
+---
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a href="/" class="wordmark" aria-label="Leekon Studio — home">
+      Leekon<span class="dot">▸</span><span class="tag">game studio</span>
+    </a>
+
+    <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      {links.map((l) => (
+        <a href={l.href} aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a>
+      ))}
+      <button class="theme-toggle" id="theme-toggle" aria-label="Switch theme" title="Switch theme">
+        <!-- moon: shown in dark mode -->
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+        <!-- sun: shown in light mode -->
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+        </svg>
+      </button>
+      <a href="/contact" class="btn">Start a project</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  // Re-bound on every page (view transitions replace the header element).
+  function initHeader() {
+    const toggle = document.querySelector('.nav-toggle');
+    const nav = document.getElementById('primary-nav');
+    toggle?.addEventListener('click', () => {
+      const open = nav?.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', String(!!open));
+      toggle.textContent = open ? 'Close' : 'Menu';
+    });
+
+    // Theme switcher — persists choice, updates the browser chrome color too.
+    const themeBtn = document.getElementById('theme-toggle');
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    themeBtn?.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+      document.documentElement.dataset.theme = next;
+      themeMeta?.setAttribute('content', next === 'light' ? '#f5f3ee' : '#0b0b0c');
+      try { localStorage.setItem('theme', next); } catch {}
+      // let theme-aware canvases repaint
+      dispatchEvent(new CustomEvent('themechange'));
+    });
+  }
+  document.addEventListener('astro:page-load', initHeader);
+</script>

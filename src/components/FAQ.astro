@@ -1,0 +1,27 @@
+---
+import { faqs } from '../data';
+---
+
+<section class="section" style="padding-top: 0;">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <p class="eyebrow">Questions</p>
+      <h2>FAQ</h2>
+    </div>
+    <div class="faq">
+      {faqs.map((f, i) => (
+        <div class="faq-item" data-reveal>
+          <button class="faq-q" aria-expanded="false">
+            <span>{f.q}</span>
+            <span class="faq-icon" aria-hidden="true">[+]</span>
+          </button>
+          <div class="faq-a">
+            <div>
+              <p>{f.a}</p>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

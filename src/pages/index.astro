@@ -1,0 +1,213 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroCanvas from '../components/HeroCanvas.astro';
+import Icon from '../components/Icon.astro';
+import GameCard from '../components/GameCard.astro';
+import { getCollection } from 'astro:content';
+import { services, games, stats, techMarquee } from '../data';
+
+const featured = games[0];
+const rest = games.slice(1, 4);
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 2);
+const fmt = (d: Date) =>
+  d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+---
+
+<BaseLayout>
+  <!-- HERO -->
+  <section class="hero">
+    <HeroCanvas />
+    <div class="orb orb--1" aria-hidden="true"></div>
+    <div class="orb orb--2" aria-hidden="true"></div>
+    <div class="wrap hero__grid corners">
+      <span class="corner corner--tl" aria-hidden="true">+</span>
+      <span class="corner corner--tr" aria-hidden="true">+</span>
+      <span class="corner corner--bl" aria-hidden="true">+</span>
+      <span class="corner corner--br" aria-hidden="true">+</span>
+
+      <div class="hero__top">
+        <p class="eyebrow">Leekon — independent game studio</p>
+        <p class="status"><span class="dot" aria-hidden="true"></span> Open for projects — Q3 2026</p>
+      </div>
+      <h1 class="hero__title">
+        <span class="hero__line"><span>We make</span></span>
+        <span class="hero__line"><span class="grad-text">games</span></span>
+        <span class="hero__line"><span class="out">worth finishing.</span></span>
+      </h1>
+      <div class="hero__actions" data-reveal>
+        <a href="/work" class="btn">Play our games <Icon name="play" /></a>
+        <a href="/contact" class="btn btn--ghost">Start a project <Icon name="arrow" /></a>
+      </div>
+      <div class="hero__meta">
+        <p class="hero__statement" data-reveal>
+          A small studio building original games in <em>Unity</em> — and a
+          hired hand for teams who need one. We find the fun first, then build
+          it to last.
+        </p>
+        <div class="meta-block" data-reveal>
+          <span class="mono">Based in</span>
+          <p>Islamabad, PK<br />Shipping worldwide</p>
+        </div>
+        <div class="meta-block" data-reveal>
+          <span class="mono">Stack</span>
+          <p>Unity / C#<br />Mobile · PC · Web</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECH MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <span class="marquee__label"><span class="dot"></span> Built with</span>
+    <div class="marquee__viewport">
+      <div class="marquee__track">
+        {techMarquee.map((t) => (
+          <span class="marquee__item"><Icon name={t.icon} class="marquee__ico" /> {t.name}</span>
+        ))}
+      </div>
+      <div class="marquee__track">
+        {techMarquee.map((t) => (
+          <span class="marquee__item"><Icon name={t.icon} class="marquee__ico" /> {t.name}</span>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- GAMES -->
+  <section class="section" id="games">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">Selected titles</p>
+        <div class="sec-head__row">
+          <h2>Our games</h2>
+          <a href="/work" class="link">Full catalogue</a>
+        </div>
+      </div>
+
+      <!-- featured title -->
+      <div class="games--featured" style="margin-bottom: clamp(1.2rem, 2.5vw, 1.8rem);">
+        <GameCard game={featured} featured />
+      </div>
+
+      <!-- secondary titles -->
+      <div class="games games--trio">
+        {rest.map((g) => <GameCard game={g} tags="genre" />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section" id="services" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">What we do</p>
+        <div class="sec-head__row">
+          <h2>Services</h2>
+          <a href="/services" class="link">All services</a>
+        </div>
+      </div>
+
+      <div class="services">
+        {services.map((s) => (
+          <article class="service" data-reveal>
+            <div class="service__mark">
+              <span class="service__icon-box"><Icon name={s.icon} /></span>
+              <span class="service__no">({s.no})</span>
+            </div>
+            <div class="service__body">
+              <h3>{s.title}</h3>
+              <div>
+                <p>{s.body}</p>
+                <div class="service__tags">
+                  {s.tags.map((t) => <span class="tag">{t}</span>)}
+                </div>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- STUDIO TEASER + STATS -->
+  <section class="section" style="padding-top: 0;">
+    <div class="wrap split">
+      <div data-reveal>
+        <p class="eyebrow">The studio</p>
+      </div>
+      <div data-reveal>
+        <p class="lead" style="font-size: var(--step-2); max-width: 26ch; color: var(--text);">
+          A small team that plays what it builds — every day, until it's fun.
+        </p>
+        <div class="prose" style="margin-top: 1.5rem; color: var(--text-soft);">
+          <p>
+            We keep the team small on purpose: designers who code, artists who
+            play, and no telephone game between the idea and the build. If a
+            level isn't fun, it doesn't ship — no matter whose name is on it.
+          </p>
+        </div>
+        <a href="/about" class="link" style="display: inline-block; margin-top: 1.5rem;">More about us</a>
+      </div>
+    </div>
+
+    <div class="wrap" style="margin-top: clamp(3rem, 6vw, 5rem);">
+      <div class="stats" data-reveal>
+        {stats.map((s) => (
+          <div class="stat">
+            <span class="stat__value"
+              ><span data-count={s.value} data-pad={s.value < 10 ? 'true' : 'false'}>0</span><sup>{s.suffix}</sup></span
+            >
+            <span class="stat__label">{s.label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- DEVLOG TEASER -->
+  <section class="section" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">From the devlog</p>
+        <div class="sec-head__row">
+          <h2>Field notes</h2>
+          <a href="/blog" class="link">All entries</a>
+        </div>
+      </div>
+      <div class="post-list">
+        {posts.map((post) => (
+          <a href={`/blog/${post.slug}/`} class="post-item" data-reveal>
+            <div class="post-item__meta">
+              <time class="mono" datetime={post.data.pubDate.toISOString()}>
+                {fmt(post.data.pubDate)}
+              </time>
+              {post.data.tags[0] && <span class="mono">{post.data.tags[0]}</span>}
+            </div>
+            <div>
+              <h3>{post.data.title}</h3>
+              <p style="margin-top:0.6rem;">{post.data.description}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section panel-ink">
+    <div class="wrap">
+      <div class="cta-block" data-reveal>
+        <p class="eyebrow">Start a project</p>
+        <h2>Got a game in&nbsp;you?</h2>
+        <p class="muted" style="max-width: 42ch;">
+          A pitch, a prototype, or just a mechanic you can't stop thinking
+          about — tell us. We reply within two working days.
+        </p>
+        <a href="/contact" class="btn">Press start <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

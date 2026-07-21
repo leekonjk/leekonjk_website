@@ -1,0 +1,50 @@
+---
+// One game card, three shapes:
+//   <GameCard game={g} featured />   → large horizontal hero card (tagline + CTA)
+//   <GameCard game={g} tags="genre" /> → compact card, genre tag only
+//   <GameCard game={g} />            → full card, genre + platform tags
+import Icon from './Icon.astro';
+import { statusLabel, badgeClass, type Game } from '../data';
+
+interface Props {
+  game: Game;
+  featured?: boolean;
+  tags?: 'genre' | 'full';
+}
+const { game, featured = false, tags = 'full' } = Astro.props;
+---
+
+<a
+  href={`/games/${game.slug}/`}
+  class:list={['game-card', { 'game-card--featured': featured }]}
+  data-reveal
+  style={`--g1:${game.g1}; --g2:${game.g2};`}
+>
+  <div class="game-card__cover">
+    <span class="game-card__glyph" aria-hidden="true">{game.glyph}</span>
+    <span class={`badge ${badgeClass[game.status]}`}>
+      <span class="dot" aria-hidden="true"></span>{statusLabel[game.status]}
+    </span>
+  </div>
+  <div class="game-card__body">
+    {featured && <span class="game-card__tagline">{game.genre} · Featured</span>}
+    <div class="game-card__head">
+      <h3>{game.title}</h3>
+      <span class="game-card__year">{game.year}</span>
+    </div>
+    <p>{featured ? `${game.tagline} ${game.blurb}` : game.blurb}</p>
+    <div class="game-card__tags">
+      {featured ? (
+        game.platforms.map((p) => <span class="tag">{p}</span>)
+      ) : tags === 'genre' ? (
+        <span class="tag">{game.genre}</span>
+      ) : (
+        <>
+          <span class="tag">{game.genre}</span>
+          {game.platforms.map((p) => <span class="tag">{p}</span>)}
+        </>
+      )}
+    </div>
+    {featured && <span class="game-card__cta">View game <Icon name="arrow" /></span>}
+  </div>
+</a>

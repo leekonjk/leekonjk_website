@@ -1,0 +1,254 @@
+---
+import { ViewTransitions } from 'astro:transitions';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Leekon Studio — independent game development studio',
+  description = 'Leekon is an independent game studio designing and shipping original games in Unity — from first prototype to launch and beyond.',
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Theme: set before paint to avoid a flash of the wrong theme.
+         Dark is the studio default; visitors who prefer light get light.
+         Re-applied after view-transition swaps (the new <html> arrives bare). -->
+    <script is:inline>
+      (() => {
+        if (window.__themeInit) return;
+        window.__themeInit = true;
+        const apply = () => {
+          // ?theme=light|dark overrides (handy for previews); else saved choice; else system.
+          let theme = new URLSearchParams(location.search).get('theme');
+          if (theme !== 'light' && theme !== 'dark') {
+            try { theme = localStorage.getItem('theme'); } catch {}
+          }
+          if (theme !== 'light' && theme !== 'dark') {
+            theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+          }
+          document.documentElement.dataset.theme = theme;
+        };
+        apply();
+        document.addEventListener('astro:after-swap', apply);
+      })();
+    </script>
+    <meta name="theme-color" content="#0b0b0c" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <ViewTransitions />
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to content</a>
+    <div class="progress-bar" aria-hidden="true"></div>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      // ================================================================
+      // Site interaction engine.
+      // Global listeners attach once (module runs once, even across view
+      // transitions); per-element bindings re-run on astro:page-load.
+      // ================================================================
+      const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const FINE = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+      /* ---- scroll progress + header hide (global, DOM queried lazily) ---- */
+      let lastY = 0;
+      const onScroll = () => {
+        const doc = document.documentElement;
+        const max = doc.scrollHeight - innerHeight;
+        const bar = document.querySelector<HTMLElement>('.progress-bar');
+        if (bar) bar.style.transform = `scaleX(${max > 0 ? Math.min(scrollY / max, 1) : 0})`;
+
+        const header = document.querySelector('.site-header');
+        if (header) {
+          const down = scrollY > lastY && scrollY > 140;
+          header.classList.toggle('is-hidden', down);
+        }
+        lastY = scrollY;
+      };
+      addEventListener('scroll', onScroll, { passive: true });
+
+      /* ---- cursor ring (global rAF, element re-created after swaps) ---- */
+      if (FINE && !RM) {
+        let cx = -100, cy = -100, rx = -100, ry = -100, seen = false;
+        addEventListener('pointermove', (e) => {
+          cx = e.clientX; cy = e.clientY; seen = true;
+        });
+        const tick = () => {
+          let ring = document.querySelector<HTMLElement>('.cursor-ring');
+          if (!ring) {
+            ring = document.createElement('div');
+            ring.className = 'cursor-ring';
+            ring.setAttribute('aria-hidden', 'true');
+            document.body.appendChild(ring);
+          }
+          rx += (cx - rx) * 0.16;
+          ry += (cy - ry) * 0.16;
+          ring.style.translate = `${rx}px ${ry}px`;
+          if (seen) ring.style.opacity = '1';
+          const over = document.elementFromPoint(cx, cy);
+          ring.classList.toggle('is-active', !!over?.closest('a, button, .game-card, input, textarea, select, summary'));
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }
+
+      /* ---- count-up stats ---- */
+      function countUp(el: HTMLElement) {
+        const target = Number(el.dataset.count ?? '0');
+        const dur = 1300;
+        const start = performance.now();
+        const pad = (el.dataset.pad ?? '') === 'true';
+        const step = (now: number) => {
+          const p = Math.min((now - start) / dur, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          const val = Math.round(target * eased);
+          el.textContent = pad ? String(val).padStart(2, '0') : String(val);
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }
+
+      /* ---- per-page bindings ---- */
+      function init() {
+        // staggered scroll reveal
+        const els = [...document.querySelectorAll<HTMLElement>('[data-reveal]:not(.is-in)')];
+        // stagger siblings that share a parent
+        const groups = new Map<Element, number>();
+        for (const el of els) {
+          const parent = el.parentElement ?? document.body;
+          const n = groups.get(parent) ?? 0;
+          el.style.transitionDelay = `${Math.min(n, 5) * 70}ms`;
+          groups.set(parent, n + 1);
+        }
+        if ('IntersectionObserver' in window && els.length) {
+          const io = new IntersectionObserver(
+            (entries) => {
+              for (const e of entries) {
+                if (e.isIntersecting) {
+                  e.target.classList.add('is-in');
+                  io.unobserve(e.target);
+                }
+              }
+            },
+            { rootMargin: '0px 0px -10% 0px', threshold: 0.1 }
+          );
+          els.forEach((el) => io.observe(el));
+        } else {
+          els.forEach((el) => el.classList.add('is-in'));
+        }
+
+        // count-up stats when they enter the viewport
+        const counters = document.querySelectorAll<HTMLElement>('[data-count]');
+        if (counters.length) {
+          if (RM || !('IntersectionObserver' in window)) {
+            counters.forEach((el) => {
+              const pad = (el.dataset.pad ?? '') === 'true';
+              const v = Number(el.dataset.count ?? '0');
+              el.textContent = pad ? String(v).padStart(2, '0') : String(v);
+            });
+          } else {
+            const cio = new IntersectionObserver(
+              (entries) => {
+                for (const e of entries) {
+                  if (e.isIntersecting) {
+                    countUp(e.target as HTMLElement);
+                    cio.unobserve(e.target);
+                  }
+                }
+              },
+              { threshold: 0.4 }
+            );
+            counters.forEach((el) => cio.observe(el));
+          }
+        }
+
+        // magnetic buttons
+        if (FINE && !RM) {
+          document.querySelectorAll<HTMLElement>('.btn').forEach((btn) => {
+            btn.addEventListener('pointermove', (e) => {
+              const r = btn.getBoundingClientRect();
+              const dx = e.clientX - (r.left + r.width / 2);
+              const dy = e.clientY - (r.top + r.height / 2);
+              btn.style.translate = `${dx * 0.14}px ${dy * 0.22}px`;
+            });
+            btn.addEventListener('pointerleave', () => {
+              btn.style.translate = '';
+            });
+          });
+        }
+
+        // subtle glare that tracks the pointer across game-card covers
+        if (FINE && !RM) {
+          document.querySelectorAll<HTMLElement>('.game-card').forEach((card) => {
+            const cover = card.querySelector<HTMLElement>('.game-card__cover');
+            card.addEventListener('pointermove', (e) => {
+              const r = card.getBoundingClientRect();
+              cover?.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`);
+              cover?.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`);
+            });
+          });
+        }
+
+        // FAQ accordion
+        document.querySelectorAll<HTMLElement>('.faq-q').forEach((q) => {
+          q.addEventListener('click', () => {
+            const item = q.closest('.faq-item');
+            const open = item?.classList.toggle('is-open');
+            q.setAttribute('aria-expanded', String(!!open));
+          });
+        });
+
+        // footer local-time HUD
+        const clock = document.querySelector<HTMLElement>('[data-clock]');
+        if (clock) {
+          const show = () => {
+            clock.textContent = new Date().toLocaleTimeString('en-GB', {
+              hour: '2-digit',
+              minute: '2-digit',
+              second: '2-digit',
+              timeZone: 'Asia/Karachi',
+            });
+          };
+          show();
+          clearInterval((window as any).__clockTimer);
+          (window as any).__clockTimer = setInterval(show, 1000);
+        }
+      }
+
+      document.addEventListener('astro:page-load', init);
+    </script>
+  </body>
+</html>

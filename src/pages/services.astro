@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FAQ from '../components/FAQ.astro';
+import Icon from '../components/Icon.astro';
+import { services } from '../data';
+
+const process = [
+  { no: 'P1', title: 'Discover', body: 'We dig into the idea: the fantasy, the audience, the platform, the budget. One week, one page, total clarity.' },
+  { no: 'P2', title: 'Prototype', body: 'A rough playable in weeks, not months. We find the fun first — before a single polished asset exists.' },
+  { no: 'P3', title: 'Production', body: 'Weekly builds you can actually play. Art, code, and design move together, and scope is managed out loud.' },
+  { no: 'P4', title: 'Launch', body: 'Store pages, certification, release builds, day-one patch. We’ve been through the gauntlet before.' },
+  { no: 'P5', title: 'LiveOps', body: 'Post-launch content, events, analytics, and tuning — the part where good games become lasting ones.' },
+];
+---
+
+<BaseLayout
+  title="Services — Leekon Studio"
+  description="Full-cycle game development, game design, art and animation, and LiveOps. What Leekon Studio offers."
+>
+  <section class="section" style="padding-top: clamp(3rem, 6vw, 6rem); padding-bottom: clamp(2rem, 4vw, 3.5rem);">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>What we do</p>
+      <h1 class="display" style="font-size: var(--step-4); margin-block: 1rem 1.5rem;" data-reveal>
+        Services
+      </h1>
+      <p class="lead" data-reveal>
+        Four ways we help — as a full production partner or a specialist
+        strike team inside yours.
+      </p>
+    </div>
+  </section>
+
+  <section style="padding-bottom: var(--section);">
+    <div class="wrap">
+      <div class="services">
+        {services.map((s) => (
+          <article class="service" data-reveal>
+            <div class="service__mark">
+              <span class="service__icon-box"><Icon name={s.icon} /></span>
+              <span class="service__no">({s.no})</span>
+            </div>
+            <div class="service__body">
+              <h3>{s.title}</h3>
+              <div>
+                <p>{s.body}</p>
+                <div class="service__tags">
+                  {s.tags.map((t) => <span class="tag">{t}</span>)}
+                </div>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">How a project runs</p>
+        <h2>The pipeline</h2>
+      </div>
+      <div class="process">
+        {process.map((p) => (
+          <div class="phase" data-reveal>
+            <span class="phase__no">[{p.no}]</span>
+            <div>
+              <h3>{p.title}</h3>
+              <p>{p.body}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <FAQ />
+
+  <section class="section panel-ink">
+    <div class="wrap">
+      <div class="cta-block" data-reveal>
+        <p class="eyebrow">Next step</p>
+        <h2>Not sure what you need?</h2>
+        <p class="muted" style="max-width: 42ch;">
+          Most projects start with a short call. Describe the game — we'll
+          suggest the shape of the work and a realistic budget band.
+        </p>
+        <a href="/contact" class="btn">Book a call <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
