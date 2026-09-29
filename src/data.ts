@@ -273,6 +273,43 @@ export const badgeClass: Record<GameStatus, string> = {
   prototype: 'badge--proto',
 };
 
+/** Homepage videos — used by the players and their VideoObject schema. */
+export interface SiteVideo {
+  name: string;
+  description: string;
+  src: string;
+  poster: string;
+  /** seconds */
+  duration: number;
+  uploadDate: string;
+  chapters?: { t: number; label: string }[];
+}
+
+export const showreel: SiteVideo = {
+  name: 'Leekon Studio showreel — stop-motion',
+  description: 'A 20-second stop-motion showreel of Leekon Studio: Layerfall, our services, and how to start a project.',
+  src: '/video/showreel.mp4',
+  poster: '/video/showreel-poster.webp',
+  duration: 20,
+  uploadDate: '2026-09-29',
+};
+
+export const siteTour: SiteVideo = {
+  name: 'Leekon Studio website tour',
+  description: 'A 22-second tour of leekon.studio: six games, four services, the Layerfall game page, the devlog, and the contact form.',
+  src: '/video/site-tour.mp4',
+  poster: '/video/site-tour-poster.webp',
+  duration: 22,
+  uploadDate: '2026-09-30',
+  chapters: [
+    { t: 0, label: 'Home' },
+    { t: 3, label: 'Games & services' },
+    { t: 8, label: 'Layerfall' },
+    { t: 12, label: 'Every page' },
+    { t: 15.5, label: 'Press start' },
+  ],
+};
+
 /** value must be numeric — it animates as a count-up when scrolled into view. */
 export const stats = [
   { value: 6, suffix: '', label: 'Games built' },

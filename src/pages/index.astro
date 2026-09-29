@@ -6,8 +6,13 @@ import GameCard from '../components/GameCard.astro';
 import PostCard from '../components/PostCard.astro';
 import WorkModels from '../components/WorkModels.astro';
 import SiteTour from '../components/SiteTour.astro';
+import HeroArt from '../components/HeroArt.astro';
+import ServiceArt from '../components/ServiceArt.astro';
+import LoopArt from '../components/LoopArt.astro';
+import ControllerArt from '../components/ControllerArt.astro';
 import { getPosts } from '../blog';
-import { services, games, stats, techMarquee } from '../data';
+import { services, games, stats, techMarquee, showreel, siteTour } from '../data';
+import { videoObjectLd } from '../seo';
 
 const featured = games[0];
 const rest = games.slice(1);
@@ -15,7 +20,7 @@ const rest = games.slice(1);
 const posts = (await getPosts()).slice(0, 3);
 ---
 
-<BaseLayout>
+<BaseLayout jsonLd={[videoObjectLd(showreel, '/', 'showreel'), videoObjectLd(siteTour, '/', 'site-tour')]}>
   <!-- HERO -->
   <section class="hero">
     <HeroCanvas />
@@ -37,9 +42,10 @@ const posts = (await getPosts()).slice(0, 3);
         <span class="hero__line"><span class="grad-text">games</span></span>
         <span class="hero__line"><span class="out">worth finishing.</span></span>
       </h1>
+      <div class="hero__art"><HeroArt /></div>
       <div class="hero__actions" data-reveal>
-        <a href="/work" class="btn">Play our games <Icon name="play" /></a>
-        <a href="/contact" class="btn btn--ghost">Start a project <Icon name="arrow" /></a>
+        <a href="/work/" class="btn">Play our games <Icon name="play" /></a>
+        <a href="/contact/" class="btn btn--ghost">Start a project <Icon name="arrow" /></a>
       </div>
       <div class="hero__meta">
         <p class="hero__statement" data-reveal>
@@ -89,8 +95,8 @@ const posts = (await getPosts()).slice(0, 3);
       <figure class="reel" data-reveal>
         <video
           class="reel__video"
-          src="/video/showreel.mp4"
-          poster="/video/showreel-poster.webp"
+          src={showreel.src}
+          poster={showreel.poster}
           muted
           loop
           playsinline
@@ -112,7 +118,7 @@ const posts = (await getPosts()).slice(0, 3);
         <p class="eyebrow">Selected titles</p>
         <div class="sec-head__row">
           <h2>Our games</h2>
-          <a href="/work" class="link">Full catalogue</a>
+          <a href="/work/" class="link">Full catalogue</a>
         </div>
       </div>
 
@@ -144,7 +150,7 @@ const posts = (await getPosts()).slice(0, 3);
         <p class="eyebrow">What we do</p>
         <div class="sec-head__row">
           <h2>Services</h2>
-          <a href="/services" class="link">All services</a>
+          <a href="/services/" class="link">All services</a>
         </div>
       </div>
 
@@ -164,6 +170,7 @@ const posts = (await getPosts()).slice(0, 3);
                 </div>
               </div>
             </div>
+            <div class="service__art"><ServiceArt name={s.icon} /></div>
           </article>
         ))}
       </div>
@@ -179,8 +186,9 @@ const posts = (await getPosts()).slice(0, 3);
   <!-- STUDIO TEASER + STATS -->
   <section class="section">
     <div class="wrap split">
-      <div data-reveal>
+      <div class="studio-aside" data-reveal>
         <p class="eyebrow">The studio</p>
+        <LoopArt />
       </div>
       <div data-reveal>
         <p class="lead" style="font-size: var(--step-2); max-width: 26ch; color: var(--text);">
@@ -193,7 +201,7 @@ const posts = (await getPosts()).slice(0, 3);
             level isn't fun, it doesn't ship — no matter whose name is on it.
           </p>
         </div>
-        <a href="/about" class="link" style="display: inline-block; margin-top: 1.5rem;">More about us</a>
+        <a href="/about/" class="link" style="display: inline-block; margin-top: 1.5rem;">More about us</a>
       </div>
     </div>
 
@@ -218,7 +226,7 @@ const posts = (await getPosts()).slice(0, 3);
         <p class="eyebrow">From the devlog</p>
         <div class="sec-head__row">
           <h2>Field notes</h2>
-          <a href="/blog" class="link">All entries</a>
+          <a href="/blog/" class="link">All entries</a>
         </div>
       </div>
       <div class="post-grid">
@@ -229,7 +237,8 @@ const posts = (await getPosts()).slice(0, 3);
 
   <!-- CTA -->
   <section class="section panel-ink">
-    <div class="wrap">
+    <div class="wrap cta-split">
+      <div class="cta-art" data-reveal><ControllerArt /></div>
       <div class="cta-block" data-reveal>
         <p class="eyebrow">Start a project</p>
         <h2>Got a game in&nbsp;you?</h2>
@@ -237,7 +246,7 @@ const posts = (await getPosts()).slice(0, 3);
           A pitch, a prototype, or just a mechanic you can't stop thinking
           about — tell us. We reply within two working days.
         </p>
-        <a href="/contact" class="btn">Press start <span class="arrow">→</span></a>
+        <a href="/contact/" class="btn">Press start <span class="arrow">→</span></a>
       </div>
     </div>
   </section>

@@ -1,12 +1,8 @@
 ---
 // Product film of the site itself — a 22s tour with chapter jumps.
-const chapters = [
-  { t: 0, label: 'Home' },
-  { t: 3, label: 'Games & services' },
-  { t: 8, label: 'Layerfall' },
-  { t: 12, label: 'Every page' },
-  { t: 15.5, label: 'Press start' },
-];
+// `?t=<seconds>` in the page URL (the schema's key-moment links) seeks the video.
+import { siteTour } from '../data';
+const chapters = siteTour.chapters ?? [];
 const stamp = (s: number) => `00:${String(Math.floor(s)).padStart(2, '0')}`;
 ---
 
@@ -39,8 +35,8 @@ const stamp = (s: number) => `00:${String(Math.floor(s)).padStart(2, '0')}`;
       <div class="tour__screen">
         <video
           class="tour__video"
-          src="/video/site-tour.mp4"
-          poster="/video/site-tour-poster.webp"
+          src={siteTour.src}
+          poster={siteTour.poster}
           muted
           loop
           playsinline
@@ -148,6 +144,15 @@ const stamp = (s: number) => `00:${String(Math.floor(s)).padStart(2, '0')}`;
         video.play().catch(() => {});
       })
     );
+
+    // key-moment links from search results: /?t=8#site-tour
+    const start = Number(new URLSearchParams(location.search).get('t'));
+    if (start > 0) {
+      const seek = () => { video.currentTime = start; video.play().catch(() => {}); };
+      if (video.readyState >= 1) seek();
+      else video.addEventListener('loadedmetadata', seek, { once: true });
+      root.scrollIntoView({ block: 'center' });
+    }
 
     sound.addEventListener('click', () => {
       video.muted = !video.muted;

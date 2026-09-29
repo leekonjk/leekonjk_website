@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import FAQ from '../components/FAQ.astro';
 import WorkModels from '../components/WorkModels.astro';
 import Icon from '../components/Icon.astro';
+import ServiceArt from '../components/ServiceArt.astro';
 import { services } from '../data';
 import { breadcrumbLd, pageUrl, SITE_URL } from '../seo';
 
@@ -72,6 +73,7 @@ const process = [
                 </div>
               </div>
             </div>
+            <div class="service__art"><ServiceArt name={s.icon} /></div>
           </article>
         ))}
       </div>
@@ -111,7 +113,7 @@ const process = [
           Most projects start with a short call. Describe the game — we'll
           suggest the shape of the work and a realistic budget band.
         </p>
-        <a href="/contact" class="btn">Book a call <span class="arrow">→</span></a>
+        <a href="/contact/" class="btn">Book a call <span class="arrow">→</span></a>
       </div>
     </div>
   </section>

@@ -3,7 +3,7 @@
 // Search engines read these to understand who Leekon is, which games it
 // makes, and to show rich results (logo, FAQ, breadcrumbs, articles).
 // =====================================================================
-import type { Game } from './data';
+import type { Game, SiteVideo } from './data';
 
 export const SITE_URL = 'https://leekon.studio';
 export const STUDIO_NAME = 'Leekon Studio';
@@ -16,7 +16,7 @@ export const ALT_NAMES = ['Leekon', 'Leekon Games', 'Leekonjk', 'Leakon', 'Leako
  * Official profiles. Add real LinkedIn / Instagram / GitHub / Steam / Google Play /
  * App Store URLs here once they exist — they tie the brand together for Google.
  */
-export const SAME_AS = ['https://leekonjk.itch.io'];
+export const SAME_AS = ['https://leekonjk.itch.io', 'https://github.com/leekonjk'];
 
 const abs = (path: string) => new URL(path, SITE_URL).toString();
 /** Page URL in the same trailing-slash form as the canonical tags and sitemap. */
@@ -119,6 +119,39 @@ export function videoGameLd(game: Game) {
     dateCreated: game.year,
     keywords: `indie game, Unity game, ${game.genre}, ${game.platforms.join(', ')}`,
     sameAs: game.storeUrl ? [game.storeUrl] : undefined,
+  };
+}
+
+/**
+ * VideoObject for a video embedded on a page. Chapters become Clip "key moments";
+ * their URLs use `?t=<seconds>`, which the player on the page seeks to on load.
+ */
+export function videoObjectLd(video: SiteVideo, path: string, anchor: string) {
+  const page = pageUrl(path);
+  const iso = (s: number) => `PT${Math.round(s)}S`;
+  const chapters = video.chapters ?? [];
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    '@id': `${page}#${anchor}`,
+    name: video.name,
+    description: video.description,
+    thumbnailUrl: [abs(video.poster)],
+    contentUrl: abs(video.src),
+    uploadDate: `${video.uploadDate}T00:00:00+05:00`,
+    duration: iso(video.duration),
+    embedUrl: `${page}#${anchor}`,
+    inLanguage: 'en',
+    publisher: { '@id': `${SITE_URL}/#organization` },
+    hasPart: chapters.length
+      ? chapters.map((c, i) => ({
+          '@type': 'Clip',
+          name: c.label,
+          startOffset: Math.floor(c.t),
+          endOffset: Math.floor(chapters[i + 1]?.t ?? video.duration),
+          url: `${page}?t=${Math.floor(c.t)}#${anchor}`,
+        }))
+      : undefined,
   };
 }
 
