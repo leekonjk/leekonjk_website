@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
+import { breadcrumbLd } from '../../seo';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
@@ -11,8 +12,9 @@ const fmt = (d: Date) =>
 ---
 
 <BaseLayout
-  title="Devlog — Leekon Studio"
-  description="Development logs from Leekon Studio — design notes, tech deep-dives, and what we're learning as we build our games."
+  title="Indie Game Devlog — Unity Tips & Design Notes | Leekon Studio"
+  description="The Leekon Studio indie game devlog — Unity tips, game design notes, prototyping, tech deep-dives, and what we learn building our own games."
+  jsonLd={[breadcrumbLd([{ name: 'Devlog', path: '/blog' }])]}
 >
   <section class="section" style="padding-top: clamp(3rem, 6vw, 6rem); padding-bottom: clamp(2rem, 4vw, 3.5rem);">
     <div class="wrap">
