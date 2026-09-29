@@ -34,6 +34,18 @@ export interface Game {
   g1: string;
   g2: string;
   glyph: string;
+  /** Real art (paths under /public). When set, these replace the gradient placeholders. */
+  cover?: string;
+  heroArt?: string;
+  screens?: GameScreen[];
+  /** External page to play / wishlist the game (itch.io, Steam, stores). */
+  storeUrl?: string;
+  storeLabel?: string;
+}
+
+export interface GameScreen {
+  src: string;
+  alt: string;
 }
 
 export const services: Service[] = [
@@ -70,6 +82,39 @@ export const services: Service[] = [
 export const games: Game[] = [
   {
     no: '01',
+    slug: 'layerfall',
+    title: 'Layerfall',
+    tagline: 'Descend. Loot. Get out.',
+    genre: 'Co-op Extraction',
+    platforms: ['PC'],
+    year: '2026',
+    status: 'in-dev',
+    blurb: 'A co-op dungeon extraction for up to four climbers. Go deeper, grab more, and make it back up alive.',
+    about: [
+      'Layerfall is a co-op dungeon extraction game for up to four climbers. Every run is a descent through stacked layers of the dungeon — each one deeper, darker, and richer than the last.',
+      'The rule is simple: anything you carry out is yours, anything you drop down there stays down there. Push one more layer for the chest glowing in the dark, or turn back while the torch still burns. The dungeon only pays the climbers who get out.',
+    ],
+    features: [
+      { title: 'Up to four climbers', body: 'Built for co-op from the ground up — split the torchlight, share the loot, and drag each other back to the exit.' },
+      { title: 'Layer by layer', body: 'The deeper you descend, the better the treasure and the worse the odds. Every layer is a new decision to push or pull out.' },
+      { title: 'Extract or lose it', body: 'Loot only counts once you are out. Die below and your haul stays in the dark for the next crew to find.' },
+      { title: 'Torchlit low-poly', body: 'A chunky low-poly look drenched in firelight and shadow — you only see as far as your lantern reaches.' },
+    ],
+    g1: '#8a5a1c',
+    g2: '#2a3a24',
+    glyph: 'L',
+    cover: '/games/layerfall/cover.webp',
+    heroArt: '/games/layerfall/hero.webp',
+    screens: [
+      { src: '/games/layerfall/party.webp', alt: 'Four climbers gathered around a lit treasure chest in a stone dungeon chamber' },
+      { src: '/games/layerfall/lone-climber.webp', alt: 'A lone climber with a lantern standing on a stone pillar above lava' },
+      { src: '/games/layerfall/key-art.webp', alt: 'Layerfall key art: climbers raiding glowing treasure chests' },
+    ],
+    storeUrl: 'https://leekonjk.itch.io/layerfall',
+    storeLabel: 'View on itch.io',
+  },
+  {
+    no: '02',
     slug: 'void-drift',
     title: 'Void Drift',
     tagline: 'One thumb. Zero brakes.',
@@ -93,7 +138,7 @@ export const games: Game[] = [
     glyph: 'V',
   },
   {
-    no: '02',
+    no: '03',
     slug: 'emberfall',
     title: 'Emberfall',
     tagline: 'Hold the last warm place on earth.',
@@ -117,7 +162,7 @@ export const games: Game[] = [
     glyph: 'E',
   },
   {
-    no: '03',
+    no: '04',
     slug: 'lumen',
     title: 'Lumen',
     tagline: 'Think in beams.',
@@ -141,7 +186,7 @@ export const games: Game[] = [
     glyph: 'L',
   },
   {
-    no: '04',
+    no: '05',
     slug: 'gridlock',
     title: 'Gridlock',
     tagline: 'Three rules. Three hundred knots.',
@@ -165,7 +210,7 @@ export const games: Game[] = [
     glyph: 'G',
   },
   {
-    no: '05',
+    no: '06',
     slug: 'nova-post',
     title: 'Nova Post',
     tagline: 'Special delivery, low orbit.',
@@ -204,8 +249,8 @@ export const badgeClass: Record<GameStatus, string> = {
 
 /** value must be numeric — it animates as a count-up when scrolled into view. */
 export const stats = [
-  { value: 5, suffix: '', label: 'Games built' },
-  { value: 2, suffix: '', label: 'In production' },
+  { value: 6, suffix: '', label: 'Games built' },
+  { value: 3, suffix: '', label: 'In production' },
   { value: 250, suffix: 'K+', label: 'Players reached' },
   { value: 60, suffix: 'fps', label: 'Or it doesn’t ship' },
 ];
