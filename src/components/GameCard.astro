@@ -20,8 +20,12 @@ const { game, featured = false, tags = 'full' } = Astro.props;
   data-reveal
   style={`--g1:${game.g1}; --g2:${game.g2};`}
 >
-  <div class="game-card__cover">
-    <span class="game-card__glyph" aria-hidden="true">{game.glyph}</span>
+  <div class:list={['game-card__cover', { 'game-card__cover--art': game.cover }]}>
+    {game.cover ? (
+      <img class="game-card__img" src={game.cover} alt={`${game.title} key art`} loading="lazy" decoding="async" />
+    ) : (
+      <span class="game-card__glyph" aria-hidden="true">{game.glyph}</span>
+    )}
     <span class={`badge ${badgeClass[game.status]}`}>
       <span class="dot" aria-hidden="true"></span>{statusLabel[game.status]}
     </span>
