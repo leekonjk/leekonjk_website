@@ -76,15 +76,32 @@ game's cover-art placeholder colors (`g1`/`g2`) and glyph are set per game in
 
 ## 4. The contact form
 
-The form on `/contact` uses [Web3Forms](https://web3forms.com) — free, no
-backend required.
+The form on `/contact` sends email through [Resend](https://resend.com) via a
+small Vercel Function (`api/contact.js`), so the API key stays on
+the server. Every enquiry arrives in your inbox with **Reply-To** set to the
+visitor, so you can just hit reply.
 
-1. Go to [web3forms.com](https://web3forms.com), enter the email where you want
-   enquiries delivered, and copy your **access key**.
-2. In `src/pages/contact.astro`, replace `YOUR_ACCESS_KEY` with it.
+1. Create an API key at [resend.com/api-keys](https://resend.com/api-keys).
+2. Verify your domain at [resend.com/domains](https://resend.com/domains) (add
+   the DNS records it shows in Namecheap). Until then you can only send from
+   `onboarding@resend.dev`, and only **to your own Resend account email**.
+3. Add these environment variables in **Vercel → Settings → Environment
+   Variables** (and in a local `.env` — see `.env.example`), then redeploy.
+   To test the form locally, run `npx vercel dev` instead of `npm run dev`
+   (plain `astro dev` doesn't serve `/api`).
 
-That's it — submissions arrive in your inbox. (Prefer another provider like
-Formspree? Just change the form's `action` URL.)
+   | Variable | Example |
+   |----------|---------|
+   | `RESEND_API_KEY` | `re_...` |
+   | `CONTACT_TO_EMAIL` | `you@gmail.com` |
+   | `CONTACT_FROM_EMAIL` | `Leekon Studio <contact@leekon.studio>` |
+
+**Receiving mail at `hello@leekon.studio`:** Resend's inbound
+([resend.com/emails/receiving](https://resend.com/emails/receiving)) only works
+after you add the **MX record** Resend gives you for receiving to your domain's
+DNS. Received mail then shows in that dashboard (or forward it with a webhook).
+If you'd rather have a normal inbox, use Namecheap email forwarding or Zoho /
+Google Workspace for the MX records instead.
 
 ---
 

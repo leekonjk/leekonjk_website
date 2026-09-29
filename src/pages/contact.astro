@@ -48,11 +48,8 @@ import Icon from '../components/Icon.astro';
       </aside>
 
       <div data-reveal>
-        <!-- Replace YOUR_ACCESS_KEY with a free key from https://web3forms.com (see README). -->
-        <form class="form" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
-          <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY" />
-          <input type="hidden" name="subject" value="New enquiry from leekon.studio" />
-          <input type="hidden" name="from_name" value="Leekon Studio website" />
+        <!-- Sent through Resend by src/pages/api/contact.ts (see README). -->
+        <form class="form" id="contact-form" action="/api/contact" method="POST">
           <!-- honeypot: bots fill this, humans can't see it -->
           <input type="checkbox" name="botcheck" tabindex="-1" style="display:none" aria-hidden="true" />
 
