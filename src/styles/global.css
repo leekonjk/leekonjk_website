@@ -163,6 +163,12 @@ body::after {
   height: 1px;
   background: var(--acc);
 }
+/* Visually hidden, still read by screen readers and search engines. */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
 h1, h2, h3, h4 { font-family: var(--display); font-weight: 800; line-height: 1.04; letter-spacing: -0.015em; }
 .display {
   font-family: var(--display);

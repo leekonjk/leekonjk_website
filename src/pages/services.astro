@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import FAQ from '../components/FAQ.astro';
 import Icon from '../components/Icon.astro';
 import { services } from '../data';
+import { breadcrumbLd, pageUrl, SITE_URL } from '../seo';
 
 const process = [
   { no: 'P1', title: 'Discover', body: 'We dig into the idea: the fantasy, the audience, the platform, the budget. One week, one page, total clarity.' },
@@ -14,8 +15,30 @@ const process = [
 ---
 
 <BaseLayout
-  title="Services — Leekon Studio"
-  description="Full-cycle game development, game design, art and animation, and LiveOps. What Leekon Studio offers."
+  title="Unity Game Development Services — Leekon Studio"
+  description="Unity game development services from an indie studio: full-cycle development, game design, 2D/3D art and animation, porting and LiveOps for PC, Android, iOS and WebGL."
+  jsonLd={[
+    breadcrumbLd([{ name: 'Services', path: '/services' }]),
+    {
+      '@context': 'https://schema.org',
+      '@type': 'ProfessionalService',
+      name: 'Leekon Studio — Unity game development',
+      url: pageUrl('/services'),
+      image: `${SITE_URL}/og-default.jpg`,
+      email: 'contact@leekon.studio',
+      address: { '@type': 'PostalAddress', addressLocality: 'Islamabad', addressCountry: 'PK' },
+      areaServed: 'Worldwide',
+      parentOrganization: { '@id': `${SITE_URL}/#organization` },
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Game development services',
+        itemListElement: services.map((s) => ({
+          '@type': 'Offer',
+          itemOffered: { '@type': 'Service', name: s.title, description: s.body },
+        })),
+      },
+    },
+  ]}
 >
   <section class="section" style="padding-top: clamp(3rem, 6vw, 6rem); padding-bottom: clamp(2rem, 4vw, 3.5rem);">
     <div class="wrap">

@@ -2,11 +2,14 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FAQ from '../components/FAQ.astro';
 import Icon from '../components/Icon.astro';
+import { faqs } from '../data';
+import { breadcrumbLd, faqLd } from '../seo';
 ---
 
 <BaseLayout
-  title="Contact — Leekon Studio"
-  description="Tell Leekon Studio about your game. We reply within two working days."
+  title="Contact Leekon Studio — Hire a Unity Game Developer"
+  description="Tell Leekon Studio about your game. Hire an indie Unity game development team for prototypes, full production, porting and LiveOps. We reply within two working days."
+  jsonLd={[breadcrumbLd([{ name: 'Contact', path: '/contact' }]), faqLd(faqs)]}
 >
   <section class="section" style="padding-top: clamp(3rem, 6vw, 6rem); padding-bottom: clamp(2rem, 4vw, 3.5rem);">
     <div class="wrap">

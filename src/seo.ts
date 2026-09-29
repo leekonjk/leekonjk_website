@@ -1,0 +1,148 @@
+// =====================================================================
+// SEO — studio identity + schema.org (JSON-LD) builders.
+// Search engines read these to understand who Leekon is, which games it
+// makes, and to show rich results (logo, FAQ, breadcrumbs, articles).
+// =====================================================================
+import type { Game } from './data';
+
+export const SITE_URL = 'https://leekon.studio';
+export const STUDIO_NAME = 'Leekon Studio';
+export const DEFAULT_OG_IMAGE = '/og-default.jpg';
+
+/** Other names people type — "leakon" is a common misspelling. */
+export const ALT_NAMES = ['Leekon', 'Leekon Games', 'Leekonjk', 'Leakon', 'Leakon Studio'];
+
+/**
+ * Official profiles. Add real LinkedIn / Instagram / GitHub / Steam / Google Play /
+ * App Store URLs here once they exist — they tie the brand together for Google.
+ */
+export const SAME_AS = ['https://leekonjk.itch.io'];
+
+const abs = (path: string) => new URL(path, SITE_URL).toString();
+/** Page URL in the same trailing-slash form as the canonical tags and sitemap. */
+export const pageUrl = (path: string) => abs(path.endsWith('/') ? path : `${path}/`);
+
+export const organizationLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${SITE_URL}/#organization`,
+  name: STUDIO_NAME,
+  alternateName: ALT_NAMES,
+  url: `${SITE_URL}/`,
+  logo: abs('/icon-512.png'),
+  image: abs(DEFAULT_OG_IMAGE),
+  email: 'contact@leekon.studio',
+  description:
+    'Leekon Studio is an independent (indie) game studio making original Unity games for PC, Android, iOS and Web, and offering Unity game development services.',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Islamabad',
+    addressCountry: 'PK',
+  },
+  knowsAbout: [
+    'Indie game development',
+    'Unity',
+    'C#',
+    'Game design',
+    'Mobile games',
+    'PC games',
+    'Co-op games',
+    'Game art and animation',
+    'LiveOps',
+  ],
+  sameAs: SAME_AS,
+};
+
+export const websiteLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE_URL}/#website`,
+  name: STUDIO_NAME,
+  alternateName: ALT_NAMES,
+  url: `${SITE_URL}/`,
+  inLanguage: 'en',
+  publisher: { '@id': `${SITE_URL}/#organization` },
+};
+
+export function breadcrumbLd(items: { name: string; path: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [{ name: 'Home', path: '/' }, ...items].map((it, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: it.name,
+      item: pageUrl(it.path),
+    })),
+  };
+}
+
+export function faqLd(faqs: { q: string; a: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  };
+}
+
+const platformOs: Record<string, string> = {
+  PC: 'Windows',
+  Android: 'Android',
+  iOS: 'iOS',
+  Mobile: 'Android, iOS',
+  Web: 'Web browser',
+};
+
+export function videoGameLd(game: Game) {
+  const images = [game.cover, game.heroArt, ...(game.screens ?? []).map((s) => s.src)]
+    .filter(Boolean)
+    .map((p) => abs(p!));
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'VideoGame',
+    '@id': `${pageUrl(`/games/${game.slug}`)}#game`,
+    name: game.title,
+    url: pageUrl(`/games/${game.slug}`),
+    description: game.about.join(' '),
+    genre: game.genre,
+    gamePlatform: game.platforms,
+    operatingSystem: game.platforms.map((p) => platformOs[p]).filter(Boolean).join(', ') || undefined,
+    applicationCategory: 'Game',
+    image: images.length ? images : undefined,
+    author: { '@id': `${SITE_URL}/#organization` },
+    publisher: { '@id': `${SITE_URL}/#organization` },
+    creativeWorkStatus: game.status === 'released' ? 'Published' : 'Incomplete',
+    dateCreated: game.year,
+    keywords: `indie game, Unity game, ${game.genre}, ${game.platforms.join(', ')}`,
+    sameAs: game.storeUrl ? [game.storeUrl] : undefined,
+  };
+}
+
+export function blogPostingLd(post: {
+  slug: string;
+  title: string;
+  description: string;
+  pubDate: Date;
+  updatedDate?: Date;
+  author: string;
+  tags: string[];
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.description,
+    url: pageUrl(`/blog/${post.slug}`),
+    mainEntityOfPage: pageUrl(`/blog/${post.slug}`),
+    image: abs(DEFAULT_OG_IMAGE),
+    datePublished: post.pubDate.toISOString(),
+    dateModified: (post.updatedDate ?? post.pubDate).toISOString(),
+    author: { '@type': 'Organization', name: post.author, url: SITE_URL },
+    publisher: { '@id': `${SITE_URL}/#organization` },
+    keywords: ['indie game dev', 'Unity', 'devlog', ...post.tags].join(', '),
+  };
+}

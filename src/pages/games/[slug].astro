@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { games, statusLabel, badgeClass } from '../../data';
+import { breadcrumbLd, videoGameLd } from '../../seo';
 
 export function getStaticPaths() {
   return games.map((game, i) => ({
@@ -17,8 +18,14 @@ const { game, prev, next } = Astro.props;
 ---
 
 <BaseLayout
-  title={`${game.title} — Leekon Studio`}
-  description={`${game.title}: ${game.blurb}`}
+  title={`${game.title} — ${game.genre} Indie Game (${game.platforms.join(', ')}) | Leekon Studio`}
+  description={`${game.title} is a ${game.genre.toLowerCase()} indie game made in Unity by Leekon Studio. ${game.blurb}`}
+  image={game.cover ?? game.heroArt}
+  imageAlt={`${game.title} — ${game.tagline}`}
+  jsonLd={[
+    breadcrumbLd([{ name: 'Games', path: '/work' }, { name: game.title, path: `/games/${game.slug}` }]),
+    videoGameLd(game),
+  ]}
 >
   <!-- KEY ART BANNER -->
   <section
