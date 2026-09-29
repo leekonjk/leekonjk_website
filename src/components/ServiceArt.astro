@@ -1,0 +1,204 @@
+---
+// Spot illustration for a service row, keyed by the service's icon name.
+// Line-art on a blueprint card; animates while the row is hovered.
+interface Props {
+  name: string;
+}
+const { name } = Astro.props;
+
+// pixel sprite for the art card (1 = body, 2 = accent, 3 = highlight)
+const sprite = [
+  '..1111..',
+  '.111111.',
+  '.131131.',
+  '.111111.',
+  '..2222..',
+  '.222222.',
+  '.2.22.2.',
+  '..1..1..',
+];
+---
+
+<div class="sa" aria-hidden="true">
+  <svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg">
+    <path class="sa-corners" d="M4 14V4h10M186 4h10v10M196 126v10h-10M14 136H4v-10" />
+
+    {name === 'code' && (
+      <g>
+        <rect class="sa-panel" x="24" y="22" width="152" height="96" rx="3" />
+        <path class="sa-line" d="M24 36h152" />
+        <circle class="sa-dot" cx="33" cy="29" r="2.2" />
+        <circle class="sa-dim" cx="41" cy="29" r="2.2" />
+        <circle class="sa-dim" cx="49" cy="29" r="2.2" />
+        <text class="sa-label" x="168" y="32" text-anchor="end">Player.cs</text>
+        <g class="sa-code">
+          <rect class="sa-bar" x="34" y="46" width="36" height="4" />
+          <rect class="sa-bar-acc" x="74" y="46" width="30" height="4" />
+          <rect class="sa-bar" x="42" y="58" width="58" height="4" />
+          <rect class="sa-bar" x="42" y="70" width="24" height="4" />
+          <rect class="sa-bar-acc" x="70" y="70" width="44" height="4" />
+          <rect class="sa-bar" x="50" y="82" width="70" height="4" />
+          <rect class="sa-bar" x="42" y="94" width="40" height="4" />
+          <rect class="sa-bar" x="34" y="106" width="14" height="4" />
+        </g>
+        <rect class="sa-cursor" x="52" y="105" width="2" height="7" />
+        <g class="sa-chip">
+          <rect x="128" y="96" width="40" height="15" rx="2" />
+          <text x="148" y="106.5" text-anchor="middle">BUILD ▶</text>
+        </g>
+      </g>
+    )}
+
+    {name === 'gamepad' && (
+      <g>
+        <g class="sa-grid">
+          {Array.from({ length: 9 }, (_, i) => <path d={`M${24 + i * 19} 22v96`} />)}
+          {Array.from({ length: 6 }, (_, i) => <path d={`M24 ${22 + i * 19.2}h152`} />)}
+        </g>
+        <rect class="sa-block" x="24" y="98" width="57" height="20" />
+        <rect class="sa-block" x="100" y="79" width="38" height="12" />
+        <rect class="sa-block" x="138" y="50" width="38" height="12" />
+        <path class="sa-path" d="M40 92 Q 70 50 110 74 Q 132 34 156 44" />
+        <circle class="sa-start" cx="40" cy="92" r="5" />
+        <path class="sa-line" d="M160 50V26" />
+        <path class="sa-flag" d="M160 26l12 4-12 4z" />
+        <path class="sa-danger" d="M84 118l5-8 5 8 5-8 5 8 5-8 5 8" />
+        <text class="sa-label" x="28" y="34">LVL 1-3</text>
+      </g>
+    )}
+
+    {name === 'spark' && (
+      <g>
+        <rect class="sa-panel" x="24" y="22" width="84" height="96" rx="3" />
+        <g transform="translate(34 36)">
+          {sprite.map((row, y) =>
+            row.split('').map((c, x) =>
+              c === '.' ? null : (
+                <rect
+                  class={c === '2' ? 'sa-px-acc' : c === '3' ? 'sa-px-hi' : 'sa-px'}
+                  x={x * 8}
+                  y={y * 8}
+                  width="7.2"
+                  height="7.2"
+                />
+              )
+            )
+          )}
+        </g>
+        <g class="sa-swatches">
+          <rect class="sa-sw1" x="122" y="22" width="16" height="16" />
+          <rect class="sa-sw2" x="142" y="22" width="16" height="16" />
+          <rect class="sa-sw3" x="162" y="22" width="16" height="16" />
+        </g>
+        <path class="sa-pen" d="M122 110 C 132 60, 170 110, 176 58" />
+        <path class="sa-handle" d="M122 110 L 128 80 M176 58 L 168 88" />
+        <rect class="sa-node" x="119" y="107" width="6" height="6" />
+        <rect class="sa-node" x="173" y="55" width="6" height="6" />
+        <circle class="sa-dot" cx="128" cy="80" r="2.5" />
+        <circle class="sa-dot" cx="168" cy="88" r="2.5" />
+      </g>
+    )}
+
+    {name === 'refresh' && (
+      <g>
+        <path class="sa-axis" d="M28 22v96h150" />
+        <g class="sa-gridh">
+          <path d="M28 46h150M28 70h150M28 94h150" />
+        </g>
+        <g class="sa-bars">
+          <rect x="38" y="100" width="12" height="18" />
+          <rect x="62" y="92" width="12" height="26" />
+          <rect x="86" y="96" width="12" height="22" />
+          <rect x="110" y="80" width="12" height="38" />
+          <rect x="134" y="70" width="12" height="48" />
+          <rect x="158" y="56" width="12" height="62" />
+        </g>
+        <path class="sa-area" d="M44 90 L68 78 L92 82 L116 60 L140 48 L164 30 L164 118 L44 118Z" />
+        <path class="sa-trend" d="M44 90 L68 78 L92 82 L116 60 L140 48 L164 30" />
+        <circle class="sa-start" cx="164" cy="30" r="4" />
+        <g class="sa-chip">
+          <rect x="34" y="26" width="40" height="15" rx="2" />
+          <text x="54" y="36.5" text-anchor="middle">v1.4 ↑</text>
+        </g>
+      </g>
+    )}
+  </svg>
+</div>
+
+<style>
+  .sa {
+    border: 1px solid var(--line);
+    background:
+      radial-gradient(circle at 1px 1px, var(--line-2) 1px, transparent 0) 0 0 / 12px 12px,
+      var(--bg-2);
+    transition: border-color 0.35s ease;
+  }
+  .sa svg { display: block; width: 100%; height: auto; }
+
+  .sa-corners { fill: none; stroke: var(--muted); stroke-width: 1; opacity: 0.6; }
+  .sa-panel { fill: var(--bg); stroke: var(--line-2); }
+  .sa-line, .sa-axis { stroke: var(--line-2); fill: none; }
+  .sa-dot { fill: var(--acc); }
+  .sa-dim { fill: var(--line-2); }
+  .sa-label { font-family: var(--mono); font-size: 7px; letter-spacing: 0.08em; fill: var(--muted); }
+  .sa-bar { fill: var(--text-soft); opacity: 0.35; }
+  .sa-bar-acc { fill: var(--acc); opacity: 0.85; }
+  .sa-cursor { fill: var(--acc); animation: sa-blink 1s steps(1) infinite; }
+  .sa-chip rect { fill: var(--acc-soft); stroke: var(--acc); }
+  .sa-chip text { font-family: var(--mono); font-size: 6.5px; letter-spacing: 0.08em; fill: var(--acc); }
+
+  .sa-grid path, .sa-gridh path { stroke: var(--line); fill: none; }
+  .sa-block { fill: var(--bg-3); stroke: var(--line-2); }
+  .sa-path {
+    fill: none;
+    stroke: var(--acc);
+    stroke-width: 1.5;
+    stroke-dasharray: 3 5;
+    stroke-linecap: round;
+  }
+  .sa-start { fill: var(--acc); }
+  .sa-flag { fill: var(--acc); }
+  .sa-danger { fill: none; stroke: var(--muted); stroke-width: 1; }
+
+  .sa-px { fill: var(--text-soft); }
+  .sa-px-hi { fill: var(--bg); }
+  .sa-px-acc { fill: var(--acc); }
+  .sa-sw1 { fill: var(--acc); }
+  .sa-sw2 { fill: var(--text-soft); }
+  .sa-sw3 { fill: var(--bg-3); stroke: var(--line-2); }
+  .sa-pen { fill: none; stroke: var(--text); stroke-width: 1.4; }
+  .sa-handle { fill: none; stroke: var(--muted); stroke-width: 0.8; }
+  .sa-node { fill: var(--bg); stroke: var(--text); }
+
+  .sa-bars rect { fill: var(--bg-3); stroke: var(--line-2); }
+  .sa-area { fill: var(--acc-soft); }
+  .sa-trend { fill: none; stroke: var(--acc); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+
+  /* hover motion: the parent .service row drives it */
+  .sa-path, .sa-trend, .sa-pen { stroke-dashoffset: 0; }
+  .sa-trend, .sa-pen { stroke-dasharray: 220; }
+  :global(.service:hover) .sa { border-color: var(--acc); }
+  :global(.service:hover) .sa-path { animation: sa-march 1s linear infinite; }
+  :global(.service:hover) .sa-trend,
+  :global(.service:hover) .sa-pen { animation: sa-draw 1.2s cubic-bezier(0.3, 0.7, 0.2, 1); }
+  :global(.service:hover) .sa-code rect { animation: sa-type 0.9s ease both; transform-origin: left; transform-box: fill-box; }
+  :global(.service:hover) .sa-code rect:nth-child(2) { animation-delay: 0.05s; }
+  :global(.service:hover) .sa-code rect:nth-child(3) { animation-delay: 0.1s; }
+  :global(.service:hover) .sa-code rect:nth-child(4) { animation-delay: 0.15s; }
+  :global(.service:hover) .sa-code rect:nth-child(5) { animation-delay: 0.2s; }
+  :global(.service:hover) .sa-code rect:nth-child(6) { animation-delay: 0.25s; }
+  :global(.service:hover) .sa-code rect:nth-child(7) { animation-delay: 0.3s; }
+  :global(.service:hover) .sa-code rect:nth-child(8) { animation-delay: 0.35s; }
+  :global(.service:hover) .sa-bars rect { animation: sa-grow 0.8s cubic-bezier(0.3, 0.7, 0.2, 1) both; transform-origin: bottom; transform-box: fill-box; }
+  :global(.service:hover) .sa-px-acc { animation: sa-blink 0.8s steps(1) 2; }
+
+  @keyframes sa-blink { 50% { opacity: 0; } }
+  @keyframes sa-march { to { stroke-dashoffset: -16; } }
+  @keyframes sa-draw { from { stroke-dashoffset: 220; } to { stroke-dashoffset: 0; } }
+  @keyframes sa-type { from { transform: scaleX(0); } }
+  @keyframes sa-grow { from { transform: scaleY(0); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sa * { animation: none !important; }
+  }
+</style>

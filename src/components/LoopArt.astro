@@ -1,0 +1,98 @@
+---
+// "Build → Play → Tune" loop — the studio's working rhythm as a diagram.
+// Three nodes on a ring, a runner dot orbiting, "fun?" check in the middle.
+const R = 110;
+const C = 160;
+const nodes = [
+  { label: 'BUILD', sub: 'prototype', a: -90 },
+  { label: 'PLAY', sub: 'every day', a: 30 },
+  { label: 'TUNE', sub: 'cut / keep', a: 150 },
+].map((n) => {
+  const rad = (n.a * Math.PI) / 180;
+  return { ...n, x: C + R * Math.cos(rad), y: C + R * Math.sin(rad) };
+});
+
+// arcs between nodes, leaving a gap around each node
+const arc = (a0: number, a1: number) => {
+  const p = (deg: number) => {
+    const r = (deg * Math.PI) / 180;
+    return `${(C + R * Math.cos(r)).toFixed(1)} ${(C + R * Math.sin(r)).toFixed(1)}`;
+  };
+  return `M${p(a0)} A${R} ${R} 0 0 1 ${p(a1)}`;
+};
+const arcs = [arc(-90 + 16, 30 - 16), arc(30 + 16, 150 - 16), arc(150 + 16, 270 - 16)];
+---
+
+<figure class="loop" aria-hidden="true">
+  <svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="loop-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 1L8 5L0 9" class="loop-arrowhead" />
+      </marker>
+    </defs>
+
+    <circle class="loop-ring-outer" cx={C} cy={C} r="148" />
+    <circle class="loop-ring-inner" cx={C} cy={C} r="62" />
+    {Array.from({ length: 36 }, (_, i) => {
+      const r = (i * 10 * Math.PI) / 180;
+      const r1 = i % 3 === 0 ? 140 : 144;
+      return (
+        <path
+          class="loop-tick"
+          d={`M${C + r1 * Math.cos(r)} ${C + r1 * Math.sin(r)}L${C + 148 * Math.cos(r)} ${C + 148 * Math.sin(r)}`}
+        />
+      );
+    })}
+
+    {arcs.map((d) => <path class="loop-arc" d={d} marker-end="url(#loop-arrow)" />)}
+
+    <g class="loop-runner">
+      <circle cx={C} cy={C - R} r="10" class="loop-runner-glow" />
+      <circle cx={C} cy={C - R} r="4.5" class="loop-runner-dot" />
+    </g>
+
+    {nodes.map((n) => (
+      <g>
+        <circle class="loop-node" cx={n.x} cy={n.y} r="14" />
+        <circle class="loop-node-core" cx={n.x} cy={n.y} r="4" />
+        <text class="loop-label" x={n.x} y={n.a === -90 ? n.y - 24 : n.y + 32} text-anchor="middle">{n.label}</text>
+        <text class="loop-sub" x={n.x} y={n.a === -90 ? n.y - 12.5 : n.y + 44} text-anchor="middle">{n.sub}</text>
+      </g>
+    ))}
+
+    <text class="loop-center" x={C} y={C - 2} text-anchor="middle">fun?</text>
+    <text class="loop-center-sub" x={C} y={C + 16} text-anchor="middle">
+      <tspan class="loop-yes">if yes → ship</tspan>
+    </text>
+  </svg>
+</figure>
+
+<style>
+  .loop { margin: 0; max-width: 340px; }
+  .loop svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .loop-ring-outer { fill: none; stroke: var(--line); }
+  .loop-ring-inner { fill: var(--bg-2); stroke: var(--line-2); stroke-dasharray: 2 4; }
+  .loop-tick { stroke: var(--line-2); }
+  .loop-arc { fill: none; stroke: var(--text-soft); stroke-width: 1.2; opacity: 0.6; }
+  .loop-arrowhead { fill: none; stroke: var(--text-soft); stroke-width: 1.4; }
+  .loop-node { fill: var(--bg); stroke: var(--acc); stroke-width: 1.2; }
+  .loop-node-core { fill: var(--acc); }
+  .loop-label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; fill: var(--text); }
+  .loop-sub { font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.06em; fill: var(--muted); }
+  .loop-center { font-family: var(--display); font-weight: 800; font-size: 30px; fill: var(--text); letter-spacing: -0.02em; }
+  .loop-center-sub { font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.08em; fill: var(--acc); }
+  .loop-runner-dot { fill: var(--acc); }
+  .loop-runner-glow { fill: var(--acc); opacity: 0.2; }
+  .loop-runner {
+    transform-origin: 160px 160px;
+    animation: loop-spin 9s linear infinite;
+  }
+  .loop-yes { animation: loop-blink 3s steps(1) infinite; }
+
+  @keyframes loop-spin { to { transform: rotate(360deg); } }
+  @keyframes loop-blink { 0%, 60% { opacity: 1; } 61%, 100% { opacity: 0.25; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .loop * { animation: none !important; }
+  }
+</style>
