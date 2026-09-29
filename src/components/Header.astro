@@ -4,10 +4,10 @@ const isActive = (href: string) =>
   href === '/' ? pathname === '/' : pathname.startsWith(href);
 
 const links = [
-  { href: '/work', label: 'Games' },
-  { href: '/services', label: 'Services' },
-  { href: '/about', label: 'Studio' },
-  { href: '/blog', label: 'Devlog' },
+  { href: '/work/', label: 'Games' },
+  { href: '/services/', label: 'Services' },
+  { href: '/about/', label: 'Studio' },
+  { href: '/blog/', label: 'Devlog' },
 ];
 ---
 
@@ -34,7 +34,7 @@ const links = [
           <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
         </svg>
       </button>
-      <a href="/contact" class="btn">Start a project</a>
+      <a href="/contact/" class="btn">Start a project</a>
     </nav>
   </div>
 </header>

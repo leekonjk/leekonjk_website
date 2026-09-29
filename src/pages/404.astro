@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page Not Found — Leekon Studio"
+  description="This page doesn't exist. Browse Leekon Studio's indie Unity games, services and devlog instead."
+  noindex
+>
+  <section class="section" style="padding-top: clamp(3rem, 6vw, 6rem);">
+    <div class="wrap">
+      <p class="eyebrow">Error 404</p>
+      <h1 class="display" style="font-size: var(--step-4); margin-block: 1rem 1.5rem;">
+        Game over.<br /><span class="grad-text">This level doesn't exist.</span>
+      </h1>
+      <p class="muted" style="max-width: 42ch;">
+        The page you're after moved or never shipped. Try one of these instead.
+      </p>
+      <div class="hero__actions" style="margin-top: 2rem;">
+        <a href="/" class="btn">Back to home</a>
+        <a href="/work/" class="btn btn--ghost">Our games</a>
+        <a href="/blog/" class="btn btn--ghost">Devlog</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
