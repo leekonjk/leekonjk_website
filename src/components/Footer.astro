@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import { games } from '../data';
 const year = new Date().getFullYear();
 ---
 
@@ -17,25 +18,32 @@ const year = new Date().getFullYear();
         </div>
       </div>
 
-      <nav class="footer__col" aria-label="Studio">
-        <h4>Studio</h4>
+      <nav class="footer__col" aria-label="Games">
+        <h4>Games</h4>
         <ul>
-          <li><a href="/work">Games</a></li>
-          <li><a href="/services">Services</a></li>
-          <li><a href="/about">Studio</a></li>
-          <li><a href="/blog">Devlog</a></li>
+          {games.map((g) => <li><a href={`/games/${g.slug}/`}>{g.title}</a></li>)}
         </ul>
       </nav>
 
-      <div class="footer__col">
-        <h4>Get in touch</h4>
+      <nav class="footer__col" aria-label="Studio">
+        <h4>Studio</h4>
         <ul>
+          <li><a href="/work">All games</a></li>
+          <li><a href="/services">Services</a></li>
+          <li><a href="/about">About the studio</a></li>
           <li><a href="/contact">Start a project</a></li>
-          <li><a href="mailto:contact@leekon.studio">contact@leekon.studio</a></li>
-          <li><a href="https://www.linkedin.com/" rel="me noopener" target="_blank">LinkedIn</a></li>
-          <li><a href="https://www.instagram.com/" rel="me noopener" target="_blank">Instagram</a></li>
         </ul>
-      </div>
+      </nav>
+
+      <nav class="footer__col" aria-label="Resources">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="/blog">Devlog</a></li>
+          <li><a href="/rss.xml">RSS feed</a></li>
+          <li><a href="/services#faq">FAQ</a></li>
+          <li><a href="mailto:contact@leekon.studio">contact@leekon.studio</a></li>
+        </ul>
+      </nav>
     </div>
 
     <div class="footer__bottom">

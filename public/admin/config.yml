@@ -28,6 +28,20 @@ collections:
       - { label: "Publish date", name: "pubDate", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
       - { label: "Updated date", name: "updatedDate", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, required: false }
       - { label: "Author", name: "author", widget: "string", default: "Leekon Studio" }
+      - { label: "Category", name: "category", widget: "select", options: ["Devlog", "Guides", "Business", "Studio"], default: "Devlog" }
       - { label: "Tags", name: "tags", widget: "list", default: [], required: false }
+      - { label: "Featured (lead story on /blog)", name: "featured", widget: "boolean", default: false, required: false }
+      - { label: "Cover image", name: "cover", widget: "image", required: false }
+      - { label: "Cover alt text", name: "coverAlt", widget: "string", required: false }
+      - { label: "Placeholder colour 1", name: "g1", widget: "color", default: "#5c2a1f", required: false }
+      - { label: "Placeholder colour 2", name: "g2", widget: "color", default: "#1d2a4a", required: false }
+      - { label: "Placeholder glyph", name: "glyph", widget: "string", required: false }
+      - label: "FAQ (shows as Google rich result)"
+        name: "faqs"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Question", name: "q", widget: "string" }
+          - { label: "Answer", name: "a", widget: "text" }
       - { label: "Draft", name: "draft", widget: "boolean", default: false }
       - { label: "Body", name: "body", widget: "markdown" }

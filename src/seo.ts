@@ -130,6 +130,10 @@ export function blogPostingLd(post: {
   updatedDate?: Date;
   author: string;
   tags: string[];
+  category?: string;
+  cover?: string;
+  /** Estimated reading time in minutes. */
+  minutes?: number;
 }) {
   return {
     '@context': 'https://schema.org',
@@ -138,11 +142,14 @@ export function blogPostingLd(post: {
     description: post.description,
     url: pageUrl(`/blog/${post.slug}`),
     mainEntityOfPage: pageUrl(`/blog/${post.slug}`),
-    image: abs(DEFAULT_OG_IMAGE),
+    image: abs(post.cover ?? DEFAULT_OG_IMAGE),
     datePublished: post.pubDate.toISOString(),
     dateModified: (post.updatedDate ?? post.pubDate).toISOString(),
     author: { '@type': 'Organization', name: post.author, url: SITE_URL },
     publisher: { '@id': `${SITE_URL}/#organization` },
+    articleSection: post.category,
+    timeRequired: post.minutes ? `PT${post.minutes}M` : undefined,
+    inLanguage: 'en',
     keywords: ['indie game dev', 'Unity', 'devlog', ...post.tags].join(', '),
   };
 }

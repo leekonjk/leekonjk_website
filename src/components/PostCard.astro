@@ -1,0 +1,45 @@
+---
+// One devlog card, two shapes:
+//   <PostCard post={p} />           → grid card (cover on top)
+//   <PostCard post={p} featured />  → large horizontal lead story
+import Icon from './Icon.astro';
+import { readingTime, fmtDate, type Post } from '../blog';
+
+interface Props {
+  post: Post;
+  featured?: boolean;
+  /** Heading level — h2 on the blog index lead, h3 everywhere else. */
+  as?: 'h2' | 'h3';
+}
+const { post, featured = false, as: Heading = 'h3' } = Astro.props;
+const { data } = post;
+const mins = readingTime(post.body);
+const glyph = data.glyph ?? data.title.replace(/[^A-Za-z0-9]/g, '').charAt(0).toUpperCase();
+---
+
+<a
+  href={`/blog/${post.slug}/`}
+  class:list={['post-card', { 'post-card--featured': featured }]}
+  data-reveal
+  data-category={data.category}
+  style={`--g1:${data.g1}; --g2:${data.g2};`}
+>
+  <div class:list={['post-card__cover', { 'post-card__cover--art': data.cover }]}>
+    {data.cover ? (
+      <img class="post-card__img" src={data.cover} alt={data.coverAlt ?? ''} loading="lazy" decoding="async" />
+    ) : (
+      <span class="post-card__glyph" aria-hidden="true">{glyph}</span>
+    )}
+    <span class="post-card__chip">{data.category}</span>
+  </div>
+  <div class="post-card__body">
+    <div class="post-card__meta mono">
+      <time datetime={data.pubDate.toISOString()}>{fmtDate(data.pubDate)}</time>
+      <span aria-hidden="true">·</span>
+      <span>{mins} min read</span>
+    </div>
+    <Heading class="post-card__title">{data.title}</Heading>
+    <p>{data.description}</p>
+    <span class="post-card__cta">Read {featured ? 'the story' : 'more'} <Icon name="arrow" /></span>
+  </div>
+</a>

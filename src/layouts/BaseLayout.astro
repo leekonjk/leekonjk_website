@@ -264,6 +264,14 @@ const schemas = [organizationLd, ...(Astro.url.pathname === '/' ? [websiteLd] : 
               cover?.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`);
             });
           });
+          // spotlight glow on .spot cards
+          document.querySelectorAll<HTMLElement>('.spot').forEach((el) => {
+            el.addEventListener('pointermove', (e) => {
+              const r = el.getBoundingClientRect();
+              el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+              el.style.setProperty('--my', `${e.clientY - r.top}px`);
+            });
+          });
         }
 
         // FAQ accordion

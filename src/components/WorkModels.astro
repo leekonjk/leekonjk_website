@@ -1,0 +1,36 @@
+---
+// "Ways to work with us" — three engagement cards, the middle one highlighted.
+import Icon from './Icon.astro';
+import { workModels } from '../data';
+---
+
+<section class="section" style="padding-top: 0;">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <p class="eyebrow">Work models</p>
+      <div class="sec-head__row">
+        <h2>Ways to work with us</h2>
+        <a href="/contact" class="link">Get a quote</a>
+      </div>
+    </div>
+    <div class="models">
+      {workModels.map((m) => (
+        <article class:list={['model', 'spot', { 'model--hi': m.highlight }]} data-reveal>
+          {m.highlight && <span class="model__flag mono">Most chosen</span>}
+          <div class="model__top">
+            <span class="service__icon-box"><Icon name={m.icon} /></span>
+            <span class="mono">{m.time}</span>
+          </div>
+          <h3>{m.title}</h3>
+          <p>{m.body}</p>
+          <ul class="model__points">
+            {m.points.map((pt) => <li>{pt}</li>)}
+          </ul>
+          <a href="/contact" class:list={['btn', { 'btn--ghost': !m.highlight }]}>
+            Talk to us <Icon name="arrow" />
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

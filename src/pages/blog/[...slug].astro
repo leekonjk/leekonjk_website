@@ -1,68 +1,241 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getCollection } from 'astro:content';
-import { breadcrumbLd, blogPostingLd } from '../../seo';
+import PostCard from '../../components/PostCard.astro';
+import Icon from '../../components/Icon.astro';
+import { getPosts, readingTime, fmtDate, relatedPosts, type Post } from '../../blog';
+import { breadcrumbLd, blogPostingLd, faqLd, pageUrl } from '../../seo';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog', ({ data }) => !data.draft);
-  return posts.map((post) => ({
+  const posts = await getPosts();
+  return posts.map((post, i) => ({
     params: { slug: post.slug },
-    props: { post },
+    // posts are newest-first: "newer" is the previous index, "older" the next
+    props: { post, newer: posts[i - 1], older: posts[i + 1], all: posts },
   }));
 }
 
-const { post } = Astro.props;
-const { Content } = await post.render();
-
-const fmt = (d: Date) =>
-  d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+interface Props {
+  post: Post;
+  newer?: Post;
+  older?: Post;
+  all: Post[];
+}
+const { post, newer, older, all } = Astro.props;
+const { data } = post;
+const { Content, headings } = await post.render();
+const toc = headings.filter((h) => h.depth === 2);
+const mins = readingTime(post.body);
+const related = relatedPosts(post, all);
+const url = pageUrl(`/blog/${post.slug}`);
+const shareText = encodeURIComponent(data.title);
+const shareUrl = encodeURIComponent(url);
 ---
 
 <BaseLayout
-  title={`${post.data.title} — Leekon Studio Devlog`}
-  description={post.data.description}
+  title={`${data.title} — Leekon Studio Devlog`}
+  description={data.description}
+  image={data.cover}
+  imageAlt={data.coverAlt}
   type="article"
-  publishedTime={post.data.pubDate}
+  publishedTime={data.pubDate}
   jsonLd={[
-    breadcrumbLd([{ name: 'Devlog', path: '/blog' }, { name: post.data.title, path: `/blog/${post.slug}` }]),
-    blogPostingLd({ slug: post.slug, ...post.data }),
+    breadcrumbLd([{ name: 'Devlog', path: '/blog' }, { name: data.title, path: `/blog/${post.slug}` }]),
+    blogPostingLd({ slug: post.slug, minutes: mins, ...data }),
+    ...(data.faqs.length ? [faqLd(data.faqs)] : []),
   ]}
 >
-  <article class="section" style="padding-top: clamp(3rem, 6vw, 5rem);">
-    <div class="wrap">
-      <div class="article">
-        <header class="article__header">
-          <a href="/blog" class="link">← Devlog</a>
-          <div class="post-item__meta" style="flex-direction:row; gap:1.2rem; margin-top:1.5rem;">
-            <time class="mono" datetime={post.data.pubDate.toISOString()}>
-              {fmt(post.data.pubDate)}
-            </time>
-            <span class="mono">{post.data.author}</span>
-          </div>
-          <h1 class="article__title">{post.data.title}</h1>
-          <p class="lead" style="color: var(--muted); max-width: 60ch;">{post.data.description}</p>
-        </header>
+  <article>
+    <header class="post-hero" style={`--g1:${data.g1}; --g2:${data.g2};`}>
+      <div class="wrap post-hero__inner">
+        <nav class="crumbs mono" aria-label="Breadcrumb">
+          <a href="/">Home</a><span aria-hidden="true">/</span>
+          <a href="/blog">Devlog</a><span aria-hidden="true">/</span>
+          <span aria-current="page">{data.category}</span>
+        </nav>
+        <h1 class="post-hero__title">{data.title}</h1>
+        <p class="post-hero__dek">{data.description}</p>
+        <div class="post-hero__meta mono">
+          <span class="post-card__chip post-card__chip--static">{data.category}</span>
+          <span>By {data.author}</span>
+          <time datetime={data.pubDate.toISOString()}>{fmtDate(data.pubDate, 'long')}</time>
+          {data.updatedDate && (
+            <span>Updated <time datetime={data.updatedDate.toISOString()}>{fmtDate(data.updatedDate, 'long')}</time></span>
+          )}
+          <span>{mins} min read</span>
+        </div>
+      </div>
+      {data.cover && (
+        <div class="wrap">
+          <img class="post-hero__cover" src={data.cover} alt={data.coverAlt ?? ''} decoding="async" />
+        </div>
+      )}
+    </header>
 
+    <div class="wrap post-layout">
+      <aside class="post-aside">
+        {toc.length > 1 && (
+          <nav class="toc" aria-label="On this page">
+            <p class="mono">On this page</p>
+            <ol>
+              {toc.map((h) => (
+                <li><a href={`#${h.slug}`} data-toc={h.slug}>{h.text}</a></li>
+              ))}
+              {data.faqs.length > 0 && <li><a href="#faq" data-toc="faq">FAQ</a></li>}
+            </ol>
+          </nav>
+        )}
+        <div class="share">
+          <p class="mono">Share</p>
+          <div class="share__row">
+            <a href={`https://twitter.com/intent/tweet?text=${shareText}&url=${shareUrl}`} target="_blank" rel="noopener" aria-label="Share on X">
+              <Icon name="x" />
+            </a>
+            <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`} target="_blank" rel="noopener" aria-label="Share on LinkedIn">
+              <Icon name="linkedin" />
+            </a>
+            <a href={`https://www.reddit.com/submit?url=${shareUrl}&title=${shareText}`} target="_blank" rel="noopener" aria-label="Share on Reddit">
+              <Icon name="reddit" />
+            </a>
+            <button type="button" class="share__copy" data-copy={url} aria-label="Copy link">
+              <Icon name="link" />
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="post-main">
         <div class="article__body">
           <Content />
         </div>
 
-        {post.data.tags.length > 0 && (
-          <div class="service__tags" style="margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1.5rem;">
-            {post.data.tags.map((t) => <span class="tag">{t}</span>)}
+        {data.faqs.length > 0 && (
+          <section class="post-faq" aria-labelledby="faq">
+            <h2 id="faq">Frequently asked questions</h2>
+            <div class="faq">
+              {data.faqs.map((f) => (
+                <div class="faq-item">
+                  <button class="faq-q" aria-expanded="false">
+                    <span>{f.q}</span>
+                    <span class="faq-icon" aria-hidden="true">[+]</span>
+                  </button>
+                  <div class="faq-a"><div><p>{f.a}</p></div></div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {data.tags.length > 0 && (
+          <div class="service__tags post-tags">
+            {data.tags.map((t) => <span class="tag">#{t}</span>)}
           </div>
+        )}
+
+        <div class="author-box">
+          <span class="author-box__mark" aria-hidden="true">L<span>▸</span></span>
+          <div>
+            <p class="mono">Written by</p>
+            <p class="author-box__name">{data.author}</p>
+            <p>
+              An independent game studio in Islamabad building original Unity games for PC,
+              mobile and web — and helping other teams ship theirs.
+              <a href="/about">About the studio</a>.
+            </p>
+          </div>
+        </div>
+
+        {(newer || older) && (
+          <nav class="post-pager" aria-label="More posts">
+            {older ? (
+              <a href={`/blog/${older.slug}/`}>
+                <span class="mono">← Older</span>
+                <span>{older.data.title}</span>
+              </a>
+            ) : <span />}
+            {newer && (
+              <a href={`/blog/${newer.slug}/`} class="post-pager__next">
+                <span class="mono">Newer →</span>
+                <span>{newer.data.title}</span>
+              </a>
+            )}
+          </nav>
         )}
       </div>
     </div>
   </article>
 
+  {related.length > 0 && (
+    <section class="section" style="padding-top: 0;">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <p class="eyebrow">Keep reading</p>
+          <div class="sec-head__row">
+            <h2>Related entries</h2>
+            <a href="/blog" class="link">All entries</a>
+          </div>
+        </div>
+        <div class="post-grid">
+          {related.map((p) => <PostCard post={p} />)}
+        </div>
+      </div>
+    </section>
+  )}
+
   <section class="section panel-ink" style="padding-block: clamp(3rem,6vw,5rem);">
     <div class="wrap">
-      <div class="cta-block" data-reveal>
-        <p class="eyebrow">Enjoyed this?</p>
-        <h2 style="font-size: var(--step-3);">Let's make a game.</h2>
-        <a href="/contact" class="btn">Start a project <span class="arrow">→</span></a>
+      <div class="cta-block cta-block--split" data-reveal>
+        <div>
+          <p class="eyebrow">Enjoyed this?</p>
+          <h2 style="font-size: var(--step-3);">Let's make a game.</h2>
+        </div>
+        <div class="cta-block__side">
+          <p class="muted" style="max-width: 40ch;">
+            Prototype, full production, or a strike team inside yours — we reply
+            within two working days.
+          </p>
+          <a href="/contact" class="btn">Start a project <Icon name="arrow" /></a>
+        </div>
       </div>
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  const bindPost = () => {
+    // copy-link button
+    document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(btn.dataset.copy ?? location.href);
+          btn.classList.add('is-done');
+          btn.setAttribute('aria-label', 'Link copied');
+          setTimeout(() => {
+            btn.classList.remove('is-done');
+            btn.setAttribute('aria-label', 'Copy link');
+          }, 1800);
+        } catch {}
+      });
+    });
+
+    // highlight the TOC entry for the section being read
+    const links = new Map(
+      [...document.querySelectorAll<HTMLAnchorElement>('[data-toc]')].map((a) => [a.dataset.toc!, a])
+    );
+    if (!links.size || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          links.forEach((a) => a.removeAttribute('aria-current'));
+          links.get(e.target.id)?.setAttribute('aria-current', 'true');
+        }
+      },
+      { rootMargin: '-15% 0px -70% 0px' }
+    );
+    links.forEach((_, id) => {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+  };
+  document.addEventListener('astro:page-load', bindPost);
+</script>

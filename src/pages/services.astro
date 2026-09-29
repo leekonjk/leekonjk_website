@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FAQ from '../components/FAQ.astro';
+import WorkModels from '../components/WorkModels.astro';
 import Icon from '../components/Icon.astro';
 import { services } from '../data';
 import { breadcrumbLd, pageUrl, SITE_URL } from '../seo';
@@ -96,6 +97,8 @@ const process = [
       </div>
     </div>
   </section>
+
+  <WorkModels />
 
   <FAQ />
 

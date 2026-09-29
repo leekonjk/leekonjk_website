@@ -3,7 +3,11 @@ title: "Devlog 001 — why we started Leekon"
 description: "A small independent game studio, built around one belief: the best games come from teams that stay close to the play."
 pubDate: 2026-06-18
 author: "Leekon Studio"
-tags: ["studio", "devlog"]
+category: "Studio"
+tags: ["studio", "devlog", "indie game studio"]
+g1: "#7a2d1d"
+g2: "#3d1b4f"
+glyph: "01"
 draft: false
 ---
 

@@ -79,6 +79,32 @@ export const services: Service[] = [
   },
 ];
 
+/** How clients can hire us — shown on the homepage and services page. */
+export const workModels = [
+  {
+    icon: 'flag',
+    title: 'Fixed-price prototype',
+    time: '2–4 weeks',
+    body: 'One mechanic, grey-boxed and playable. You get a build in your hands and a clear keep / twist / kill call before committing to production.',
+    points: ['Fixed scope & price', 'Weekly playable builds', 'Go / no-go report'],
+  },
+  {
+    icon: 'users',
+    title: 'Full production',
+    time: 'Milestone-based',
+    body: 'We own the game end to end — design, code, art, launch — quoted per milestone after a one-week discovery, so the number never surprises you.',
+    points: ['Discovery week first', 'Milestone billing', 'Store launch included'],
+    highlight: true,
+  },
+  {
+    icon: 'handshake',
+    title: 'Co-development',
+    time: 'Monthly',
+    body: 'A dedicated Leekon crew slots into your team as a feature, porting, or LiveOps squad — working in your repo, your tools, your sprint rhythm.',
+    points: ['Dedicated developers', 'Your pipeline & tools', 'Scale up or down monthly'],
+  },
+];
+
 export const games: Game[] = [
   {
     no: '01',

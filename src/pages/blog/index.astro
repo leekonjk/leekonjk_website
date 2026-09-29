@@ -1,58 +1,131 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getCollection } from 'astro:content';
-import { breadcrumbLd } from '../../seo';
+import PostCard from '../../components/PostCard.astro';
+import Icon from '../../components/Icon.astro';
+import { getPosts } from '../../blog';
+import { breadcrumbLd, pageUrl } from '../../seo';
 
-const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
-);
-
-const fmt = (d: Date) =>
-  d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+const posts = await getPosts();
+// Lead story: newest post marked `featured`, else simply the newest.
+const lead = posts.find((p) => p.data.featured) ?? posts[0];
+const rest = posts.filter((p) => p !== lead);
+// only categories that exist in the grid below the lead
+const categories = [...new Set(rest.map((p) => p.data.category))];
 ---
 
 <BaseLayout
   title="Indie Game Devlog — Unity Tips & Design Notes | Leekon Studio"
-  description="The Leekon Studio indie game devlog — Unity tips, game design notes, prototyping, tech deep-dives, and what we learn building our own games."
-  jsonLd={[breadcrumbLd([{ name: 'Devlog', path: '/blog' }])]}
+  description="The Leekon Studio indie game devlog — Unity tips, game design notes, prototyping, budgets, and what we learn building our own games."
+  jsonLd={[
+    breadcrumbLd([{ name: 'Devlog', path: '/blog' }]),
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Blog',
+      name: 'Leekon Studio Devlog',
+      url: pageUrl('/blog'),
+      blogPost: posts.map((p) => ({
+        '@type': 'BlogPosting',
+        headline: p.data.title,
+        url: pageUrl(`/blog/${p.slug}`),
+        datePublished: p.data.pubDate.toISOString(),
+      })),
+    },
+  ]}
 >
-  <section class="section" style="padding-top: clamp(3rem, 6vw, 6rem); padding-bottom: clamp(2rem, 4vw, 3.5rem);">
+  <section class="section page-head">
     <div class="wrap">
       <p class="eyebrow" data-reveal>Devlog</p>
-      <h1 class="display" style="font-size: var(--step-4); margin-block: 1rem 1.5rem;" data-reveal>
-        Field <span class="grad-text">notes</span>
-      </h1>
+      <div class="page-head__row">
+        <h1 class="display" data-reveal>
+          Field <span class="grad-text">notes</span>
+        </h1>
+        <a href="/rss.xml" class="link" data-reveal>RSS feed</a>
+      </div>
       <p class="lead" data-reveal>
-        Logs from the trenches — design calls, tech deep-dives, and what we're
-        learning as we build.
+        Logs from the trenches — design calls, Unity deep-dives, budgets, and
+        what we're learning as we build.
       </p>
     </div>
   </section>
 
   <section style="padding-bottom: var(--section);">
     <div class="wrap">
-      {posts.length === 0 ? (
+      {!lead ? (
         <p class="mono" style="border-top:1px solid var(--line-2); padding-top:2rem;">
           No entries yet — check back soon.
         </p>
       ) : (
-        <div class="post-list">
-          {posts.map((post) => (
-            <a href={`/blog/${post.slug}/`} class="post-item" data-reveal>
-              <div class="post-item__meta">
-                <time class="mono" datetime={post.data.pubDate.toISOString()}>
-                  {fmt(post.data.pubDate)}
-                </time>
-                {post.data.tags[0] && <span class="mono">{post.data.tags[0]}</span>}
+        <>
+          <PostCard post={lead} featured as="h2" />
+
+          {rest.length > 0 && (
+            <>
+              <div class="blog-bar" data-reveal>
+                <span class="mono">Latest entries</span>
+                {categories.length > 1 && (
+                  <div class="filter" role="group" aria-label="Filter posts by category">
+                    <button class="filter__btn" aria-pressed="true" data-filter="all">All</button>
+                    {categories.map((c) => (
+                      <button class="filter__btn" aria-pressed="false" data-filter={c}>{c}</button>
+                    ))}
+                  </div>
+                )}
               </div>
-              <div>
-                <h3>{post.data.title}</h3>
-                <p style="margin-top:0.6rem;">{post.data.description}</p>
+
+              <div class="post-grid" data-post-grid>
+                {rest.map((p) => <PostCard post={p} />)}
               </div>
-            </a>
-          ))}
-        </div>
+              <p class="mono post-grid__empty" hidden data-post-empty>
+                Nothing in this category yet.
+              </p>
+            </>
+          )}
+        </>
       )}
     </div>
   </section>
+
+  <section class="section panel-ink">
+    <div class="wrap">
+      <div class="cta-block cta-block--split" data-reveal>
+        <div>
+          <p class="eyebrow">Building something?</p>
+          <h2>Talk to the people who wrote this.</h2>
+        </div>
+        <div class="cta-block__side">
+          <p class="muted" style="max-width: 40ch;">
+            Every post here comes out of real production work. If you want that
+            thinking on your game, tell us about it.
+          </p>
+          <a href="/contact" class="btn">Start a project <Icon name="arrow" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
+
+<script>
+  // Category filter — progressive: without JS every post simply shows.
+  const bindFilter = () => {
+    const btns = document.querySelectorAll<HTMLButtonElement>('.filter__btn');
+    const cards = document.querySelectorAll<HTMLElement>('[data-post-grid] .post-card');
+    const empty = document.querySelector<HTMLElement>('[data-post-empty]');
+    btns.forEach((btn) =>
+      btn.addEventListener('click', () => {
+        const f = btn.dataset.filter;
+        btns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        let shown = 0;
+        cards.forEach((c) => {
+          const on = f === 'all' || c.dataset.category === f;
+          c.hidden = !on;
+          if (on) {
+            c.classList.add('is-in');
+            shown++;
+          }
+        });
+        if (empty) empty.hidden = shown > 0;
+      })
+    );
+  };
+  document.addEventListener('astro:page-load', bindFilter);
+</script>
