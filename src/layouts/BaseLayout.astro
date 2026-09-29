@@ -40,6 +40,9 @@ const {
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
 // Site-wide identity goes on every page; the homepage also declares the WebSite.
+// Search Console / Bing Webmaster ownership tokens (set in Vercel env vars).
+const googleVerify = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
+const bingVerify = import.meta.env.PUBLIC_BING_SITE_VERIFICATION;
 const schemas = [organizationLd, ...(Astro.url.pathname === '/' ? [websiteLd] : []), ...jsonLd];
 ---
 
@@ -80,6 +83,8 @@ const schemas = [organizationLd, ...(Astro.url.pathname === '/' ? [websiteLd] : 
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={imageAlt} />
+    {googleVerify && <meta name="google-site-verification" content={googleVerify} />}
+    {bingVerify && <meta name="msvalidate.01" content={bingVerify} />}
     <meta name="application-name" content={STUDIO_NAME} />
     <meta name="apple-mobile-web-app-title" content="Leekon" />
 
