@@ -1,0 +1,163 @@
+---
+// Product film of the site itself — a 22s tour with chapter jumps.
+const chapters = [
+  { t: 0, label: 'Home' },
+  { t: 3, label: 'Games & services' },
+  { t: 8, label: 'Layerfall' },
+  { t: 12, label: 'Every page' },
+  { t: 15.5, label: 'Press start' },
+];
+const stamp = (s: number) => `00:${String(Math.floor(s)).padStart(2, '0')}`;
+---
+
+<section class="section panel-ink tour" id="site-tour">
+  <div class="wrap tour__grid">
+    <div class="tour__copy" data-reveal>
+      <p class="eyebrow"><span class="tour__new">New</span> Site tour</p>
+      <h2>The whole studio, <span class="grad-text">one site.</span></h2>
+      <p class="muted">
+        Six games, four services, a devlog and a contact form that says
+        "Press start" — a 22-second walk through the new leekon.studio.
+      </p>
+      <ol class="tour__chapters" aria-label="Jump to a chapter">
+        {chapters.map((c, i) => (
+          <li>
+            <button type="button" data-t={c.t} aria-current={i === 0 ? 'true' : undefined}>
+              <span class="mono">{stamp(c.t)}</span>
+              <span>{c.label}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <figure class="tour__frame" data-reveal>
+      <div class="tour__bar" aria-hidden="true">
+        <span></span><span></span><span></span>
+        <em>leekon.studio</em>
+      </div>
+      <div class="tour__screen">
+        <video
+          class="tour__video"
+          src="/video/site-tour.mp4"
+          poster="/video/site-tour-poster.webp"
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          aria-label="Leekon Studio website tour: home, games, Layerfall, every page, and the contact form"
+        ></video>
+        <button class="tour__sound" type="button" aria-pressed="false">
+          <span class="tour__sound-dot" aria-hidden="true"></span>
+          <span class="tour__sound-label">Sound off</span>
+        </button>
+        <span class="tour__progress" aria-hidden="true"><i></i></span>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .tour { border-block: 1px solid #1f2229; }
+  .tour__grid { display: grid; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  @media (min-width: 980px) { .tour__grid { grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr); } }
+
+  .tour__copy { display: grid; gap: 1.3rem; justify-items: start; }
+  .tour__copy h2 { font-family: var(--display); font-size: var(--step-3); letter-spacing: -0.02em; line-height: 1.05; color: #f3f2ee; }
+  .tour__copy .muted { max-width: 38ch; }
+  .tour__new {
+    padding: 0.2rem 0.45rem; margin-right: 0.35rem;
+    background: var(--acc); color: #0c0d10; font-weight: 700; letter-spacing: 0.1em;
+  }
+
+  .tour__chapters { list-style: none; padding: 0; width: 100%; max-width: 26rem; margin-top: 0.4rem; border-top: 1px solid #23262d; }
+  .tour__chapters li { border-bottom: 1px solid #23262d; }
+  .tour__chapters button {
+    width: 100%; display: flex; align-items: center; gap: 1.1rem;
+    padding: 0.8rem 0.2rem; background: none; border: 0; text-align: left;
+    color: #a6abb6; font-size: var(--step-0); transition: color 0.2s ease, padding 0.2s ease;
+  }
+  .tour__chapters .mono { font-size: 0.78rem; letter-spacing: 0.08em; color: #6f7480; transition: color 0.2s ease; }
+  .tour__chapters button:hover { color: #f3f2ee; padding-left: 0.5rem; }
+  .tour__chapters button[aria-current='true'] { color: #f3f2ee; }
+  .tour__chapters button[aria-current='true'] .mono { color: var(--acc-ink); }
+
+  .tour__frame {
+    margin: 0; border: 1px solid #2d313a; border-radius: 12px; overflow: hidden; background: #16181d;
+    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.55), 0 0 90px rgba(255, 92, 66, 0.08);
+  }
+  .tour__bar { position: relative; display: flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px; border-bottom: 1px solid #23262d; }
+  .tour__bar span { width: 10px; height: 10px; border-radius: 50%; background: #2f333b; }
+  .tour__bar em {
+    position: absolute; left: 50%; transform: translateX(-50%);
+    font: 500 0.75rem/1 var(--sans); font-style: normal; color: #a6abb6;
+    padding: 0.35rem 1.4rem; border-radius: 6px; background: #0c0d10; border: 1px solid #262930;
+  }
+  .tour__screen { position: relative; aspect-ratio: 16 / 9; background: #090a0c; }
+  .tour__video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .tour__progress { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(255, 255, 255, 0.08); }
+  .tour__progress i { display: block; height: 100%; width: 0; background: var(--acc); }
+
+  .tour__sound {
+    position: absolute; right: clamp(0.6rem, 1.6vw, 1rem); bottom: clamp(0.7rem, 1.8vw, 1.1rem);
+    display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.5rem 0.85rem;
+    font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: #f1f2f5; background: rgba(9, 10, 12, 0.72); border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(6px); cursor: pointer; transition: border-color 0.2s ease;
+  }
+  .tour__sound:hover { border-color: var(--acc); }
+  .tour__sound-dot { width: 7px; height: 7px; border-radius: 50%; background: #6f7480; }
+  .tour__sound[aria-pressed='true'] .tour__sound-dot { background: var(--acc); }
+</style>
+
+<script>
+  // Site tour: autoplay muted on screen, chapter jumps, sound toggle, progress bar.
+  const bindTour = () => {
+    const root = document.getElementById('site-tour');
+    const video = root?.querySelector<HTMLVideoElement>('.tour__video');
+    const sound = root?.querySelector<HTMLButtonElement>('.tour__sound');
+    const bar = root?.querySelector<HTMLElement>('.tour__progress i');
+    const chapters = [...(root?.querySelectorAll<HTMLButtonElement>('.tour__chapters button') ?? [])];
+    if (!root || !video || !sound || !bar) return;
+
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) video.controls = true;
+
+    new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          if (!reduced) video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.4 }
+    ).observe(video);
+
+    video.addEventListener('timeupdate', () => {
+      const t = video.currentTime;
+      if (video.duration) bar.style.width = `${(t / video.duration) * 100}%`;
+      let active = 0;
+      chapters.forEach((c, i) => { if (t >= Number(c.dataset.t)) active = i; });
+      chapters.forEach((c, i) => (i === active ? c.setAttribute('aria-current', 'true') : c.removeAttribute('aria-current')));
+    });
+
+    chapters.forEach((c) =>
+      c.addEventListener('click', () => {
+        video.currentTime = Number(c.dataset.t);
+        video.play().catch(() => {});
+      })
+    );
+
+    sound.addEventListener('click', () => {
+      video.muted = !video.muted;
+      if (!video.muted) {
+        video.currentTime = 0;
+        video.play().catch(() => {});
+      }
+      sound.setAttribute('aria-pressed', String(!video.muted));
+      sound.querySelector('.tour__sound-label')!.textContent = video.muted ? 'Sound off' : 'Sound on';
+    });
+  };
+  document.addEventListener('astro:page-load', bindTour);
+</script>

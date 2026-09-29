@@ -5,6 +5,7 @@ import Icon from '../components/Icon.astro';
 import GameCard from '../components/GameCard.astro';
 import PostCard from '../components/PostCard.astro';
 import WorkModels from '../components/WorkModels.astro';
+import SiteTour from '../components/SiteTour.astro';
 import { getPosts } from '../blog';
 import { services, games, stats, techMarquee } from '../data';
 
@@ -172,8 +173,11 @@ const posts = (await getPosts()).slice(0, 3);
   <!-- WORK MODELS -->
   <WorkModels />
 
+  <!-- SITE TOUR (product film) -->
+  <SiteTour />
+
   <!-- STUDIO TEASER + STATS -->
-  <section class="section" style="padding-top: 0;">
+  <section class="section">
     <div class="wrap split">
       <div data-reveal>
         <p class="eyebrow">The studio</p>
