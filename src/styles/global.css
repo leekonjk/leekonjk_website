@@ -954,6 +954,23 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 800; line-height: 1.0
 .article__body th { font-family: var(--mono); font-size: var(--step--1); font-weight: 400; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); border-bottom-color: var(--line-2); white-space: nowrap; }
 .article__body td:first-child { color: var(--text); font-weight: 500; }
 
+/* "play it" box for posts about one of our games */
+.game-promo {
+  display: grid;
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  border: 1px solid color-mix(in srgb, var(--acc) 45%, var(--line));
+  background:
+    radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--g1) 22%, transparent), transparent 60%),
+    var(--bg-2);
+}
+@media (min-width: 640px) { .game-promo { grid-template-columns: 0.9fr 1.1fr; } }
+.game-promo__img { width: 100%; height: 100%; min-height: 200px; object-fit: cover; }
+.game-promo__body { display: grid; gap: 0.7rem; align-content: center; padding: clamp(1.3rem, 3vw, 1.8rem); }
+.game-promo__body p:not(.mono):not(.game-promo__title) { color: var(--text-soft); font-size: 0.95rem; }
+.game-promo__title { font-family: var(--display); font-weight: 800; font-size: var(--step-2); line-height: 1; }
+.game-promo__actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.4rem; }
+.game-promo .btn { padding: 0.85em 1.2em; }
+
 .post-faq { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
 .post-faq h2 { font-size: var(--step-2); margin-bottom: 1.2rem; scroll-margin-top: 96px; }
 .post-tags { margin-top: 2.5rem; }

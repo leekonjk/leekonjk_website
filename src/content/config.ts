@@ -20,6 +20,8 @@ const blog = defineCollection({
     g1: z.string().default('#5c2a1f'),
     g2: z.string().default('#1d2a4a'),
     glyph: z.string().optional(),
+    /** Slug of a game in src/data.ts — adds a "play it" box with its store link. */
+    game: z.string().optional(),
     /** Rendered at the end of the post and emitted as FAQPage schema for rich results. */
     faqs: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
     draft: z.boolean().default(false),

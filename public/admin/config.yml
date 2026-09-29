@@ -36,6 +36,7 @@ collections:
       - { label: "Placeholder colour 1", name: "g1", widget: "color", default: "#5c2a1f", required: false }
       - { label: "Placeholder colour 2", name: "g2", widget: "color", default: "#1d2a4a", required: false }
       - { label: "Placeholder glyph", name: "glyph", widget: "string", required: false }
+      - { label: "About game (adds a 'play it' box)", name: "game", widget: "select", options: ["layerfall", "void-drift", "emberfall", "lumen", "gridlock", "nova-post"], required: false }
       - label: "FAQ (shows as Google rich result)"
         name: "faqs"
         widget: "list"

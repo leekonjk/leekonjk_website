@@ -134,6 +134,8 @@ export function blogPostingLd(post: {
   cover?: string;
   /** Estimated reading time in minutes. */
   minutes?: number;
+  /** Slug of the game the post is about. */
+  game?: string;
 }) {
   return {
     '@context': 'https://schema.org',
@@ -149,6 +151,7 @@ export function blogPostingLd(post: {
     publisher: { '@id': `${SITE_URL}/#organization` },
     articleSection: post.category,
     timeRequired: post.minutes ? `PT${post.minutes}M` : undefined,
+    about: post.game ? { '@id': `${pageUrl(`/games/${post.game}`)}#game` } : undefined,
     inLanguage: 'en',
     keywords: ['indie game dev', 'Unity', 'devlog', ...post.tags].join(', '),
   };

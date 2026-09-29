@@ -2,6 +2,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { games, statusLabel, badgeClass } from '../../data';
 import { breadcrumbLd, videoGameLd } from '../../seo';
+import PostCard from '../../components/PostCard.astro';
+import { getPosts } from '../../blog';
 
 export function getStaticPaths() {
   return games.map((game, i) => ({
@@ -15,6 +17,7 @@ export function getStaticPaths() {
 }
 
 const { game, prev, next } = Astro.props;
+const devlog = (await getPosts()).filter((p) => p.data.game === game.slug);
 ---
 
 <BaseLayout
@@ -122,6 +125,23 @@ const { game, prev, next } = Astro.props;
   </section>
 
   <!-- PAGER -->
+  {devlog.length > 0 && (
+    <section class="section" style="padding-top: 0;">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <p class="eyebrow">Devlog</p>
+          <div class="sec-head__row">
+            <h2>Behind {game.title}</h2>
+            <a href="/blog" class="link">All entries</a>
+          </div>
+        </div>
+        <div class="post-grid">
+          {devlog.map((p) => <PostCard post={p} />)}
+        </div>
+      </div>
+    </section>
+  )}
+
   <section style="padding-bottom: var(--section);">
     <div class="wrap">
       <div class="game-pager" data-reveal>
