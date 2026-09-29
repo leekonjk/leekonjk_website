@@ -77,8 +77,37 @@ const fmt = (d: Date) =>
     </div>
   </div>
 
+  <!-- SHOWREEL -->
+  <section class="section showreel" id="showreel">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">Showreel</p>
+        <div class="sec-head__row">
+          <h2>Leekon in 20 seconds</h2>
+          <span class="mono muted">Stop-motion · 00:20</span>
+        </div>
+      </div>
+      <figure class="reel" data-reveal>
+        <video
+          class="reel__video"
+          src="/video/showreel.mp4"
+          poster="/video/showreel-poster.webp"
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          aria-label="Leekon Studio stop-motion showreel"
+        ></video>
+        <button class="reel__sound" type="button" aria-pressed="false">
+          <span class="reel__sound-dot" aria-hidden="true"></span>
+          <span class="reel__sound-label">Sound off</span>
+        </button>
+      </figure>
+    </div>
+  </section>
+
   <!-- GAMES -->
-  <section class="section" id="games">
+  <section class="section" id="games" style="padding-top: 0;">
     <div class="wrap">
       <div class="sec-head" data-reveal>
         <p class="eyebrow">Selected titles</p>
@@ -212,3 +241,73 @@ const fmt = (d: Date) =>
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .reel {
+    position: relative;
+    margin: 0;
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+  }
+  .reel__video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .reel__sound {
+    position: absolute;
+    right: clamp(0.75rem, 2vw, 1.25rem);
+    bottom: clamp(0.75rem, 2vw, 1.25rem);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.55rem 0.9rem;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #f1f2f5;
+    background: rgba(9, 10, 12, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(6px);
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+  .reel__sound:hover { border-color: var(--acc); }
+  .reel__sound-dot { width: 7px; height: 7px; border-radius: 50%; background: #6f7480; }
+  .reel__sound[aria-pressed='true'] .reel__sound-dot { background: var(--acc); }
+</style>
+
+<script>
+  // Showreel: autoplay muted while on screen, pause when off screen; sound toggle.
+  const bindReel = () => {
+    const reel = document.querySelector<HTMLElement>('.reel');
+    const video = reel?.querySelector('video');
+    const btn = reel?.querySelector<HTMLButtonElement>('.reel__sound');
+    if (!reel || !video || !btn) return;
+
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) video.controls = true;
+
+    new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          if (!reduced) video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.4 }
+    ).observe(video);
+
+    btn.addEventListener('click', () => {
+      video.muted = !video.muted;
+      if (!video.muted) {
+        video.currentTime = 0;
+        video.play().catch(() => {});
+      }
+      btn.setAttribute('aria-pressed', String(!video.muted));
+      btn.querySelector('.reel__sound-label')!.textContent = video.muted ? 'Sound off' : 'Sound on';
+    });
+  };
+  document.addEventListener('astro:page-load', bindReel);
+</script>
