@@ -96,7 +96,7 @@ visitor, so you can just hit reply.
    | `CONTACT_TO_EMAIL` | `you@gmail.com` |
    | `CONTACT_FROM_EMAIL` | `Leekon Studio <contact@leekon.studio>` |
 
-**Receiving mail at `hello@leekon.studio`:** Resend's inbound
+**Receiving mail at `contact@leekon.studio`:** Resend's inbound
 ([resend.com/emails/receiving](https://resend.com/emails/receiving)) only works
 after you add the **MX record** Resend gives you for receiving to your domain's
 DNS. Received mail then shows in that dashboard (or forward it with a webhook).

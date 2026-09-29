@@ -26,7 +26,7 @@ import Icon from '../components/Icon.astro';
         <dl>
           <div>
             <dt><Icon name="mail" /> Email</dt>
-            <dd><a href="mailto:hello@leekon.studio">hello@leekon.studio</a></dd>
+            <dd><a href="mailto:contact@leekon.studio">contact@leekon.studio</a></dd>
           </div>
           <div>
             <dt><Icon name="pin" /> Studio</dt>
@@ -120,7 +120,7 @@ import Icon from '../components/Icon.astro';
         }
       } catch (err) {
         status.dataset.state = 'err';
-        status.textContent = 'Something went wrong. Email hello@leekon.studio.';
+        status.textContent = 'Something went wrong. Email contact@leekon.studio.';
       } finally {
         btn?.removeAttribute('disabled');
       }
