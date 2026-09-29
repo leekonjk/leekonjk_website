@@ -94,7 +94,7 @@ visitor, so you can just hit reply.
    |----------|---------|
    | `RESEND_API_KEY` | `re_...` |
    | `CONTACT_TO_EMAIL` | `you@gmail.com` |
-   | `CONTACT_FROM_EMAIL` | `Leekon Studio <hello@leekon.studio>` |
+   | `CONTACT_FROM_EMAIL` | `Leekon Studio <contact@leekon.studio>` |
 
 **Receiving mail at `hello@leekon.studio`:** Resend's inbound
 ([resend.com/emails/receiving](https://resend.com/emails/receiving)) only works
