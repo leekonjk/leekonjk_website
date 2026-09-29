@@ -4,6 +4,8 @@
 //   <GameCard game={g} tags="genre" /> → compact card, genre tag only
 //   <GameCard game={g} />            → full card, genre + platform tags
 import Icon from './Icon.astro';
+import GameCoverArt from './GameCoverArt.astro';
+import { hasCoverArt } from '../gameArt';
 import { statusLabel, badgeClass, type Game } from '../data';
 
 interface Props {
@@ -23,6 +25,8 @@ const { game, featured = false, tags = 'full' } = Astro.props;
   <div class:list={['game-card__cover', { 'game-card__cover--art': game.cover }]}>
     {game.cover ? (
       <img class="game-card__img" src={game.cover} alt={`${game.title} key art`} loading="lazy" decoding="async" />
+    ) : hasCoverArt(game.slug) ? (
+      <GameCoverArt game={game} class="game-card__scene" />
     ) : (
       <span class="game-card__glyph" aria-hidden="true">{game.glyph}</span>
     )}

@@ -1,0 +1,194 @@
+---
+// Illustrated cover for games that don't have key art yet. One small scene
+// per title, keyed by slug; check hasCoverArt() before rendering.
+import type { Game } from '../data';
+import { coverTints } from '../gameArt';
+
+interface Props {
+  game: Game;
+  class?: string;
+}
+const { game, class: klass = '' } = Astro.props;
+const [a, b] = coverTints[game.slug] ?? ['#ff5c42', '#ffffff'];
+const id = `gc-${game.slug}`;
+
+// deterministic star field
+const stars = Array.from({ length: 26 }, (_, i) => ({
+  x: (i * 97 + game.slug.length * 13) % 320,
+  y: (i * 53 + game.slug.length * 7) % 120,
+  r: i % 5 === 0 ? 1.2 : 0.7,
+}));
+---
+
+<svg
+  class:list={['gc', klass]}
+  viewBox="0 0 320 200"
+  preserveAspectRatio="xMidYMid slice"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+  style={`--gc-a:${a}; --gc-b:${b};`}
+>
+  <defs>
+    <radialGradient id={`${id}-glow`} cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color={a} stop-opacity="0.6" />
+      <stop offset="100%" stop-color={a} stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id={`${id}-fade`} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color={a} stop-opacity="0.9" />
+      <stop offset="100%" stop-color={b} stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  {game.slug === 'void-drift' && (
+    <g>
+      {stars.map((s) => <circle class="gc-star" cx={s.x} cy={s.y * 0.8} r={s.r} />)}
+      <ellipse cx="160" cy="104" rx="140" ry="26" fill={`url(#${id}-glow)`} />
+      <path class="gc-horizon" d="M0 104H320" />
+      {/* perspective floor */}
+      {Array.from({ length: 13 }, (_, i) => {
+        const x = -120 + i * 47;
+        return <path class="gc-floor" d={`M160 104L${x} 200`} />;
+      })}
+      {[112, 124, 142, 168, 200].map((y) => <path class="gc-floor" d={`M0 ${y}H320`} />)}
+      {/* track edges */}
+      <path class="gc-neon" d="M146 104L70 200M174 104L250 200" />
+      <path class="gc-dash" d="M160 108V200" />
+      {/* ship */}
+      <g class="gc-bob">
+        <path d="M160 150l-22 24 22-6 22 6z" fill={a} />
+        <path d="M160 150l-8 17h16z" fill="#fff" opacity="0.8" />
+        <path d="M150 176l10 18 10-18" fill={`url(#${id}-fade)`} opacity="0.8" />
+      </g>
+    </g>
+  )}
+
+  {game.slug === 'emberfall' && (
+    <g>
+      {stars.slice(0, 12).map((s) => <circle class="gc-star" cx={s.x} cy={s.y * 0.6} r={s.r} />)}
+      <circle cx="210" cy="84" r="80" fill={`url(#${id}-glow)`} />
+      {/* volcano */}
+      <path d="M110 200L190 78h40l80 122z" fill="#1b0f0d" stroke={a} stroke-opacity="0.35" />
+      <path d="M190 78h40l-6 10c-8 4-20 4-28 0z" fill={a} />
+      <path d="M204 86c4 20-10 40-2 60s-6 34 0 54" fill="none" stroke={a} stroke-width="3" opacity="0.8" />
+      {/* smoke */}
+      <path d="M210 70c-10-14 8-20 0-34s10-18 4-30" fill="none" stroke="#fff" stroke-opacity="0.12" stroke-width="8" stroke-linecap="round" />
+      {/* hill + tower */}
+      <path d="M0 200V150c40-18 90-14 130 10v40z" fill="#120b0a" stroke="#fff" stroke-opacity="0.08" />
+      <g fill="#0c0c0e" stroke={b} stroke-opacity="0.6">
+        <rect x="46" y="104" width="26" height="46" />
+        <path d="M42 104h34v-8h-6v5h-5v-5h-6v5h-5v-5h-6v5h-6z" />
+      </g>
+      <rect x="55" y="118" width="8" height="10" fill={b} />
+      {/* embers */}
+      <g class="gc-embers" fill={b}>
+        <circle cx="180" cy="120" r="1.6" /><circle cx="240" cy="100" r="1.2" /><circle cx="150" cy="80" r="1.4" />
+        <circle cx="270" cy="130" r="1" /><circle cx="120" cy="120" r="1.2" /><circle cx="226" cy="54" r="1.6" />
+      </g>
+    </g>
+  )}
+
+  {game.slug === 'lumen' && (
+    <g>
+      <rect x="0" y="150" width="320" height="50" fill="#0a1412" />
+      <path d="M0 150H320" stroke={a} stroke-opacity="0.25" />
+      {/* blocks */}
+      <g fill="#0f1d1a" stroke={a} stroke-opacity="0.3">
+        <rect x="30" y="112" width="38" height="38" /><rect x="68" y="130" width="24" height="20" />
+        <rect x="236" y="96" width="44" height="54" /><rect x="198" y="126" width="38" height="24" />
+      </g>
+      {/* light source */}
+      <circle cx="40" cy="36" r="34" fill={`url(#${id}-glow)`} />
+      <circle cx="40" cy="36" r="6" fill="#fff" />
+      {/* beam: source → prism → target */}
+      <path class="gc-beam" d="M40 36L160 96L258 60" />
+      <path d="M40 36L160 96L258 60" fill="none" stroke={a} stroke-width="10" stroke-opacity="0.12" stroke-linejoin="round" />
+      <g class="gc-spin">
+        <path d="M160 78l16 18-16 18-16-18z" fill="#0c0c0e" stroke="#fff" stroke-width="1.4" />
+      </g>
+      <circle cx="258" cy="60" r="18" fill={`url(#${id}-glow)`} />
+      <rect x="252" y="54" width="12" height="12" fill="none" stroke={b} stroke-width="1.4" transform="rotate(45 258 60)" />
+      {/* climber silhouette */}
+      <rect x="110" y="132" width="8" height="18" fill="#e9fff8" />
+      <rect x="110" y="124" width="8" height="8" fill="#e9fff8" />
+      <path d="M118 150l40 0" stroke="#000" stroke-opacity="0.4" stroke-width="3" />
+    </g>
+  )}
+
+  {game.slug === 'gridlock' && (
+    <g transform="translate(70 22)">
+      <rect x="-6" y="-6" width="168" height="168" rx="6" fill="#0b141c" stroke={a} stroke-opacity="0.35" />
+      {Array.from({ length: 36 }, (_, i) => (
+        <rect x={(i % 6) * 26 + 2} y={Math.floor(i / 6) * 26 + 2} width="22" height="22" rx="3" fill="#fff" fill-opacity="0.03" />
+      ))}
+      <g fill="#13283a" stroke={a} stroke-opacity="0.55">
+        <rect x="2" y="2" width="48" height="22" rx="3" />
+        <rect x="106" y="2" width="22" height="48" rx="3" />
+        <rect x="80" y="80" width="22" height="74" rx="3" />
+        <rect x="2" y="106" width="74" height="22" rx="3" />
+        <rect x="132" y="80" width="22" height="48" rx="3" />
+      </g>
+      {/* key block + exit */}
+      <g class="gc-slide">
+        <rect x="28" y="54" width="48" height="22" rx="3" fill={b} />
+        <path d="M44 65h16m-5-5l5 5-5 5" stroke="#08131b" stroke-width="2" fill="none" />
+      </g>
+      <path d="M162 52v26" stroke={b} stroke-width="3" />
+      <path class="gc-dash" d="M84 65H150" style={`stroke:${b}`} />
+      <text x="0" y="176" class="gc-label">MOVES 07 / PAR 09</text>
+    </g>
+  )}
+
+  {game.slug === 'nova-post' && (
+    <g>
+      {stars.map((s) => <circle class="gc-star" cx={s.x} cy={s.y * 1.5} r={s.r} />)}
+      <circle cx="120" cy="150" r="90" fill={`url(#${id}-glow)`} opacity="0.5" />
+      {/* planet */}
+      <circle cx="120" cy="170" r="70" fill="#141a2c" stroke={b} stroke-opacity="0.5" />
+      <path d="M62 150c30 10 80 10 118-6" fill="none" stroke={b} stroke-opacity="0.25" />
+      {/* cottage */}
+      <g transform="translate(104 78)">
+        <rect x="0" y="16" width="32" height="24" fill="#1d2440" stroke="#fff" stroke-opacity="0.5" />
+        <path d="M-4 18L16 0l20 18z" fill={a} />
+        <rect x="12" y="26" width="8" height="14" fill="#0c0c0e" />
+        <rect x="23" y="22" width="6" height="6" fill={a} />
+        <rect x="24" y="2" width="5" height="10" fill="#1d2440" />
+      </g>
+      {/* orbit + envelope */}
+      <ellipse cx="160" cy="110" rx="130" ry="36" fill="none" stroke="#fff" stroke-opacity="0.15" stroke-dasharray="3 6" transform="rotate(-12 160 110)" />
+      <g class="gc-bob" transform="translate(232 54)">
+        <path d="M-40 16h26M-34 24h20M-44 8h24" stroke={a} stroke-opacity="0.6" stroke-linecap="round" />
+        <rect x="0" y="0" width="40" height="28" rx="2" fill="#f4efe6" />
+        <path d="M0 0l20 16L40 0" fill="none" stroke="#c9bfae" stroke-width="1.4" />
+        <circle cx="32" cy="22" r="3" fill={a} />
+      </g>
+    </g>
+  )}
+</svg>
+
+<style>
+  .gc { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .gc-star { fill: #fff; opacity: 0.45; }
+  .gc-horizon { stroke: var(--gc-b); stroke-opacity: 0.6; }
+  .gc-floor { stroke: var(--gc-a); stroke-opacity: 0.22; fill: none; }
+  .gc-neon { stroke: var(--gc-b); stroke-width: 2; fill: none; filter: drop-shadow(0 0 4px var(--gc-b)); }
+  .gc-dash { stroke: #fff; stroke-opacity: 0.5; stroke-width: 1.5; stroke-dasharray: 6 8; fill: none; animation: gc-dash 0.8s linear infinite; }
+  .gc-beam { fill: none; stroke: var(--gc-a); stroke-width: 2; stroke-linejoin: round; filter: drop-shadow(0 0 3px var(--gc-a)); }
+  .gc-label { font-family: var(--mono); font-size: 8px; letter-spacing: 0.12em; fill: #fff; fill-opacity: 0.45; }
+
+  .gc-bob { animation: gc-bob 3s ease-in-out infinite; }
+  .gc-spin { animation: gc-spin 6s linear infinite; transform-box: fill-box; transform-origin: center; }
+  .gc-embers circle { animation: gc-rise 4s linear infinite; }
+  .gc-embers circle:nth-child(2n) { animation-delay: -1.5s; animation-duration: 5s; }
+  .gc-embers circle:nth-child(3n) { animation-delay: -3s; }
+  .gc-slide { animation: gc-slide 3.5s cubic-bezier(0.6, 0, 0.2, 1) infinite; }
+
+  @keyframes gc-dash { to { stroke-dashoffset: -14; } }
+  @keyframes gc-bob { 50% { translate: 0 -4px; } }
+  @keyframes gc-spin { to { rotate: 360deg; } }
+  @keyframes gc-rise { from { translate: 0 0; opacity: 1; } to { translate: 0 -60px; opacity: 0; } }
+  @keyframes gc-slide { 0%, 25% { translate: 0 0; } 60%, 85% { translate: 52px 0; } 100% { translate: 0 0; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gc * { animation: none !important; }
+  }
+</style>

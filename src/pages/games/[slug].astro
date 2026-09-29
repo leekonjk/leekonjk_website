@@ -3,6 +3,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { games, statusLabel, badgeClass } from '../../data';
 import { breadcrumbLd, videoGameLd } from '../../seo';
 import PostCard from '../../components/PostCard.astro';
+import GameCoverArt from '../../components/GameCoverArt.astro';
+import { hasCoverArt } from '../../gameArt';
 import { getPosts } from '../../blog';
 
 export function getStaticPaths() {
@@ -37,6 +39,8 @@ const devlog = (await getPosts()).filter((p) => p.data.game === game.slug);
   >
     {game.heroArt ? (
       <img class="game-hero__img" src={game.heroArt} alt="" aria-hidden="true" decoding="async" fetchpriority="high" />
+    ) : hasCoverArt(game.slug) ? (
+      <div class="game-hero__scene"><GameCoverArt game={game} /></div>
     ) : (
       <span class="game-hero__glyph" aria-hidden="true">{game.glyph}</span>
     )}

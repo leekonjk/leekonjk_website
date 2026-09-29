@@ -5,6 +5,10 @@ import Icon from '../components/Icon.astro';
 import GameCard from '../components/GameCard.astro';
 import PostCard from '../components/PostCard.astro';
 import WorkModels from '../components/WorkModels.astro';
+import HeroArt from '../components/HeroArt.astro';
+import ServiceArt from '../components/ServiceArt.astro';
+import LoopArt from '../components/LoopArt.astro';
+import ControllerArt from '../components/ControllerArt.astro';
 import { getPosts } from '../blog';
 import { services, games, stats, techMarquee } from '../data';
 
@@ -36,6 +40,7 @@ const posts = (await getPosts()).slice(0, 3);
         <span class="hero__line"><span class="grad-text">games</span></span>
         <span class="hero__line"><span class="out">worth finishing.</span></span>
       </h1>
+      <div class="hero__art"><HeroArt /></div>
       <div class="hero__actions" data-reveal>
         <a href="/work" class="btn">Play our games <Icon name="play" /></a>
         <a href="/contact" class="btn btn--ghost">Start a project <Icon name="arrow" /></a>
@@ -163,6 +168,7 @@ const posts = (await getPosts()).slice(0, 3);
                 </div>
               </div>
             </div>
+            <div class="service__art"><ServiceArt name={s.icon} /></div>
           </article>
         ))}
       </div>
@@ -175,8 +181,9 @@ const posts = (await getPosts()).slice(0, 3);
   <!-- STUDIO TEASER + STATS -->
   <section class="section" style="padding-top: 0;">
     <div class="wrap split">
-      <div data-reveal>
+      <div class="studio-aside" data-reveal>
         <p class="eyebrow">The studio</p>
+        <LoopArt />
       </div>
       <div data-reveal>
         <p class="lead" style="font-size: var(--step-2); max-width: 26ch; color: var(--text);">
@@ -225,7 +232,8 @@ const posts = (await getPosts()).slice(0, 3);
 
   <!-- CTA -->
   <section class="section panel-ink">
-    <div class="wrap">
+    <div class="wrap cta-split">
+      <div class="cta-art" data-reveal><ControllerArt /></div>
       <div class="cta-block" data-reveal>
         <p class="eyebrow">Start a project</p>
         <h2>Got a game in&nbsp;you?</h2>
