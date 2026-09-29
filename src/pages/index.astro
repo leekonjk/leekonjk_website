@@ -5,12 +5,14 @@ import Icon from '../components/Icon.astro';
 import GameCard from '../components/GameCard.astro';
 import PostCard from '../components/PostCard.astro';
 import WorkModels from '../components/WorkModels.astro';
+import SiteTour from '../components/SiteTour.astro';
 import HeroArt from '../components/HeroArt.astro';
 import ServiceArt from '../components/ServiceArt.astro';
 import LoopArt from '../components/LoopArt.astro';
 import ControllerArt from '../components/ControllerArt.astro';
 import { getPosts } from '../blog';
-import { services, games, stats, techMarquee } from '../data';
+import { services, games, stats, techMarquee, showreel, siteTour } from '../data';
+import { videoObjectLd } from '../seo';
 
 const featured = games[0];
 const rest = games.slice(1);
@@ -18,7 +20,7 @@ const rest = games.slice(1);
 const posts = (await getPosts()).slice(0, 3);
 ---
 
-<BaseLayout>
+<BaseLayout jsonLd={[videoObjectLd(showreel, '/', 'showreel'), videoObjectLd(siteTour, '/', 'site-tour')]}>
   <!-- HERO -->
   <section class="hero">
     <HeroCanvas />
@@ -93,8 +95,8 @@ const posts = (await getPosts()).slice(0, 3);
       <figure class="reel" data-reveal>
         <video
           class="reel__video"
-          src="/video/showreel.mp4"
-          poster="/video/showreel-poster.webp"
+          src={showreel.src}
+          poster={showreel.poster}
           muted
           loop
           playsinline
@@ -178,8 +180,11 @@ const posts = (await getPosts()).slice(0, 3);
   <!-- WORK MODELS -->
   <WorkModels />
 
+  <!-- SITE TOUR (product film) -->
+  <SiteTour />
+
   <!-- STUDIO TEASER + STATS -->
-  <section class="section" style="padding-top: 0;">
+  <section class="section">
     <div class="wrap split">
       <div class="studio-aside" data-reveal>
         <p class="eyebrow">The studio</p>
