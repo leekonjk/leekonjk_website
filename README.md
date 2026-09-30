@@ -133,25 +133,38 @@ to keep a post hidden until it's ready.
 
 ### Option B — the visual panel at `/admin` (Decap CMS)
 
-For a browser-based editor (no touching files), this project includes
-[Decap CMS](https://decapcms.org) at `yoursite.com/admin`. Hitting **Publish**
-there commits a Markdown file to your repo, which triggers a Vercel rebuild.
+A browser-based editor at **[leekon.studio/admin](https://leekon.studio/admin)**
+([Decap CMS](https://decapcms.org)) — no touching files. The preview pane is a
+live **SEO checker**: a Google snippet preview plus a checklist scored against
+the post's focus keyword (keyword in title / description / URL / intro / a
+heading, title and description length, 600+ words, internal and external
+links, cover alt text, FAQ).
 
-**One-time setup:** the GitHub backend needs an OAuth login handshake so the
-panel can authenticate you.
+**One-time setup** (login runs through `api/auth.js` + `api/callback.js`):
 
-1. In `public/admin/config.yml`, set `repo:` to your `username/leekon-studio`.
-2. Set up the OAuth handshake. Two common routes:
-   - **Decap's docs → "GitHub backend"** walk through creating a GitHub OAuth
-     app and a tiny OAuth provider. A ready-made one can be deployed as a Vercel
-     serverless function in a few minutes.
-   - Or switch to a provider like [Sveltia CMS](https://github.com/sveltia/sveltia-cms)
-     or a hosted service if you prefer.
+1. GitHub → **Settings → Developer settings → OAuth Apps → New OAuth App**
+   - Homepage URL: `https://leekon.studio`
+   - Authorization callback URL: `https://leekon.studio/api/callback`
+2. Copy the **Client ID**, generate a **Client secret**, and add both in
+   Vercel → Project → Settings → Environment Variables as
+   `GITHUB_OAUTH_CLIENT_ID` and `GITHUB_OAUTH_CLIENT_SECRET`. Redeploy.
+3. Open `/admin` and click **Login with GitHub**. Anyone with write access to
+   the repo can log in.
 
-Until that OAuth step is done, use **Option A** — it needs nothing extra.
+**Writing a post:**
 
-> Not sure you need `/admin`? Many solo studios skip it and just use Option A.
-> You can delete the `public/admin/` folder if you don't want the panel.
+1. **New Post**. Set the **focus keyword** first — the phrase you want to rank
+   for — then the title (it becomes the URL, and can't change after the first
+   save) and a 120–160 character meta description.
+2. Write in the pre-filled outline. Watch the checklist in the preview pane and
+   aim for green.
+3. **Save** → set status to **In review**. This opens a pull request, and
+   Vercel posts a preview link on it — check the post there.
+4. **Ready** → **Publish**. The PR merges into `main` and the post is live in
+   a minute or two.
+
+Images upload to `public/uploads/blog/` — use 1200×630 JPG/WebP under ~300 KB,
+and always fill in the alt text (the build fails without it when a cover is set).
 
 ---
 

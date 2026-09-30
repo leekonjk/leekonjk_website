@@ -35,8 +35,9 @@ const shareUrl = encodeURIComponent(url);
 ---
 
 <BaseLayout
-  title={`${data.title} — Leekon Studio Devlog`}
+  title={data.seoTitle ?? `${data.title} — Leekon Studio Devlog`}
   description={data.description}
+  noindex={data.noindex}
   image={data.cover}
   imageAlt={data.coverAlt}
   type="article"
