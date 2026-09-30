@@ -128,16 +128,16 @@ const posts = (await getAllEntries()).slice(0, 3);
       </div>
 
       <!-- secondary titles — swipeable rail -->
-      <div class="rail" data-rail>
-        <div class="rail__head">
+      <div class="shelf" data-rail>
+        <div class="shelf__head">
           <span class="mono">More from the studio · {rest.length} titles</span>
-          <div class="rail__nav">
-            <button class="rail__btn" type="button" data-rail-prev aria-label="Previous games"><Icon name="chevronLeft" /></button>
-            <button class="rail__btn" type="button" data-rail-next aria-label="Next games"><Icon name="chevron" /></button>
+          <div class="shelf__nav">
+            <button class="shelf__btn" type="button" data-rail-prev aria-label="Previous games"><Icon name="chevronLeft" /></button>
+            <button class="shelf__btn" type="button" data-rail-next aria-label="Next games"><Icon name="chevron" /></button>
           </div>
         </div>
-        <div class="rail__track" data-rail-track tabindex="0" aria-label="More games">
-          {rest.map((g) => <div class="rail__item"><GameCard game={g} tags="genre" /></div>)}
+        <div class="shelf__track" data-rail-track tabindex="0" aria-label="More games">
+          {rest.map((g) => <div class="shelf__item"><GameCard game={g} tags="genre" /></div>)}
         </div>
       </div>
     </div>
@@ -331,7 +331,7 @@ const posts = (await getAllEntries()).slice(0, 3);
       const prev = rail.querySelector<HTMLButtonElement>('[data-rail-prev]');
       const next = rail.querySelector<HTMLButtonElement>('[data-rail-next]');
       if (!track || !prev || !next) return;
-      const step = () => (track.querySelector<HTMLElement>('.rail__item')?.offsetWidth ?? 300) + 16;
+      const step = () => (track.querySelector<HTMLElement>('.shelf__item')?.offsetWidth ?? 300) + 16;
       const sync = () => {
         prev.disabled = track.scrollLeft < 4;
         next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4;

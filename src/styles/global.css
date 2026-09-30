@@ -1137,9 +1137,9 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 800; line-height: 1.0
 .post-pager__next { text-align: right; }
 
 /* ---------- games rail (swipeable carousel) ---------- */
-.rail__head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
-.rail__nav { display: flex; gap: 0.5rem; }
-.rail__btn {
+.shelf__head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.shelf__nav { display: flex; gap: 0.5rem; }
+.shelf__btn {
   display: grid;
   place-items: center;
   width: 44px; height: 44px;
@@ -1148,10 +1148,10 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 800; line-height: 1.0
   color: var(--text);
   transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease, opacity 0.25s ease;
 }
-.rail__btn:hover:not(:disabled) { border-color: var(--acc); color: var(--acc); background: var(--acc-soft); }
-.rail__btn:disabled { opacity: 0.35; cursor: default; }
-.rail__btn .icon { width: 18px; height: 18px; }
-.rail__track {
+.shelf__btn:hover:not(:disabled) { border-color: var(--acc); color: var(--acc); background: var(--acc-soft); }
+.shelf__btn:disabled { opacity: 0.35; cursor: default; }
+.shelf__btn .icon { width: 18px; height: 18px; }
+.shelf__track {
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: minmax(260px, 84%);
@@ -1162,13 +1162,13 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 800; line-height: 1.0
   scrollbar-width: none;
   padding-bottom: 0.25rem;
 }
-.rail__track::-webkit-scrollbar { display: none; }
-@media (min-width: 640px) { .rail__track { grid-auto-columns: calc((100% - 1rem) / 2); } }
-@media (min-width: 1000px) { .rail__track { grid-auto-columns: calc((100% - 2rem) / 3); } }
-.rail__item { scroll-snap-align: start; display: grid; }
-.rail__item .game-card { grid-template-rows: auto 1fr; }
+.shelf__track::-webkit-scrollbar { display: none; }
+@media (min-width: 640px) { .shelf__track { grid-auto-columns: calc((100% - 1rem) / 2); } }
+@media (min-width: 1000px) { .shelf__track { grid-auto-columns: calc((100% - 2rem) / 3); } }
+.shelf__item { scroll-snap-align: start; display: grid; }
+.shelf__item .game-card { grid-template-rows: auto 1fr; }
 /* cards inside the rail are already visible — skip the scroll-reveal fade */
-.rail__item [data-reveal] { opacity: 1; transform: none; }
+.shelf__item [data-reveal] { opacity: 1; transform: none; }
 
 /* ---------- work models ---------- */
 .models { display: grid; gap: clamp(1rem, 2vw, 1.4rem); }
