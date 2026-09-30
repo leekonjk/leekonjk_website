@@ -37,15 +37,18 @@ export const organizationLd = {
   image: abs(DEFAULT_OG_IMAGE),
   email: 'contact@leekon.studio',
   description:
-    'Leekon Studio is an indie Unity game studio from Islamabad making original games for PC, Android, iOS and Web, and offering Unity game development services.',
+    'Leekon Studio is an indie Unity game studio from Islamabad, Pakistan, making original games for PC, Android, iOS and Web, and offering Unity game development services.',
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Islamabad',
+    addressRegion: 'Islamabad Capital Territory',
     addressCountry: 'PK',
   },
+  areaServed: ['Pakistan', 'Worldwide'],
   slogan: 'Indie Unity Game Studio',
   knowsAbout: [
     'Indie Unity game studio',
+    'Game development in Pakistan',
     'Indie game development',
     'Unity',
     'C#',
