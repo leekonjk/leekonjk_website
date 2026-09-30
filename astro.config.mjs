@@ -31,8 +31,26 @@ const newest = (prefix) =>
     .at(-1);
 // Index pages change whenever a post in them does.
 const indexDates = { '/': newest('/'), '/blog/': newest('/blog/'), '/devlog/': newest('/devlog/') };
+// Listing pages built from posts: /blog/category/<slug>/ and /devlog/game/<slug>/.
+// Each gets the date of its newest post; a category with one post is noindex (too thin).
+const listings = {};
+for (const [path, fm] of Object.entries(frontmatter)) {
+  if (/^draft:\s*true\b/m.test(fm)) continue;
+  const field = (key) => fm.match(new RegExp(`^${key}:\\s*['"]?([\\w-]+)`, 'm'))?.[1];
+  const listing = path.startsWith('/blog/')
+    ? `/blog/category/${(field('category') ?? 'Studio').toLowerCase()}/`
+    : `/devlog/game/${field('game')}/`;
+  const entry = (listings[listing] ??= { count: 0, date: undefined });
+  entry.count++;
+  if (postDates[path] && (!entry.date || postDates[path] > entry.date)) entry.date = postDates[path];
+}
+for (const [path, { date }] of Object.entries(listings)) indexDates[path] = date;
+const thinListings = Object.keys(listings).filter((path) => path.startsWith('/blog/category/') && listings[path].count < 2);
 // Posts marked `noindex: true` in the CMS stay out of the sitemap too.
-const noindexPosts = Object.keys(frontmatter).filter((path) => /^noindex:\s*true\b/m.test(frontmatter[path]));
+const noindexPosts = [
+  ...Object.keys(frontmatter).filter((path) => /^noindex:\s*true\b/m.test(frontmatter[path])),
+  ...thinListings,
+];
 
 // Static site — deploys to Vercel with zero config, no adapter needed.
 export default defineConfig({

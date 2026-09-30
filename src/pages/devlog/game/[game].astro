@@ -1,0 +1,129 @@
+---
+// One crawlable devlog page per game (or "studio"): /devlog/game/layerfall/.
+// Only built for tracks that have at least one entry.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Icon from '../../../components/Icon.astro';
+import PostCard from '../../../components/PostCard.astro';
+import StageRail from '../../../components/StageRail.astro';
+import { getDevlog, type DevlogEntry } from '../../../blog';
+import { games, statusLabel, badgeClass, type Game } from '../../../data';
+import { breadcrumbLd, pageUrl } from '../../../seo';
+
+export async function getStaticPaths() {
+  const entries = await getDevlog();
+  const tracks: { slug: string; game?: Game }[] = [{ slug: 'studio' }, ...games.map((game) => ({ slug: game.slug, game }))];
+  return tracks
+    .map(({ slug, game }) => ({
+      params: { game: slug },
+      props: { game, entries: entries.filter((e) => e.data.game === slug) },
+    }))
+    .filter(({ props }) => props.entries.length > 0);
+}
+
+interface Props {
+  game?: Game;
+  entries: DevlogEntry[];
+}
+const { game, entries } = Astro.props;
+const name = game?.title ?? 'Studio process';
+const path = `/devlog/game/${game?.slug ?? 'studio'}`;
+const description = game
+  ? `The ${game.title} devlog: follow this ${game.genre.toLowerCase()} game from idea to launch — every update from Leekon Studio, stage by stage.`
+  : 'How Leekon Studio makes every game: notes on our process from idea and grey-box prototype to production, polish and launch.';
+---
+
+<BaseLayout
+  title={game ? `${game.title} Devlog — Development Timeline | Leekon Studio` : 'How We Make Games — Studio Process Devlog | Leekon Studio'}
+  description={description}
+  image={game?.cover}
+  imageAlt={game?.cover ? `${game.title} key art` : undefined}
+  jsonLd={[
+    breadcrumbLd([{ name: 'Devlog', path: '/devlog' }, { name, path }]),
+    {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: `${name} devlog`,
+      description,
+      url: pageUrl(path),
+      about: game ? { '@id': `${pageUrl(`/games/${game.slug}`)}#game` } : undefined,
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: entries.map((e, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: e.data.title,
+          url: pageUrl(`/devlog/${e.slug}`),
+        })),
+      },
+    },
+  ]}
+>
+  <section class="section page-head">
+    <div class="wrap">
+      <nav class="crumbs mono" aria-label="Breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">/</span>
+        <a href="/devlog/">Devlog</a><span aria-hidden="true">/</span>
+        <span aria-current="page">{name}</span>
+      </nav>
+      <h1 class="display" style="font-size: var(--step-3);" data-reveal>
+        {game ? <>{game.title}{' '}<span class="grad-text">devlog</span></> : <>How we{' '}<span class="grad-text">make games</span></>}
+      </h1>
+      <p class="lead" data-reveal>
+        {game ? `${game.tagline} ${game.blurb}` : 'Every Leekon game walks the same road: idea, prototype, production, polish, launch. These are our notes on how we do each step.'}
+      </p>
+    </div>
+  </section>
+
+  <section style="padding-bottom: var(--section);">
+    <div class="wrap devlog-tracks">
+      <article class="track" data-reveal style={game ? `--g1:${game.g1}; --g2:${game.g2};` : undefined}>
+        <header class="track__head">
+          <div>
+            <p class="mono">{game ? `${game.genre} · ${game.platforms.join(' / ')}` : 'How we make every game'}</p>
+            <h2 class="track__title">Development timeline</h2>
+          </div>
+          {game && (
+            <div class="track__side">
+              <span class={`badge ${badgeClass[game.status]}`}>
+                <span class="dot" aria-hidden="true"></span>{statusLabel[game.status]}
+              </span>
+              <a href={`/games/${game.slug}/`} class="link">Game page</a>
+            </div>
+          )}
+        </header>
+        <StageRail game={game} entries={entries} />
+      </article>
+
+      <div>
+        <div class="sec-head" data-reveal>
+          <p class="eyebrow">All entries</p>
+          <div class="sec-head__row">
+            <h2>{entries.length} {entries.length === 1 ? 'update' : 'updates'} so far</h2>
+            <a href="/devlog/" class="link">All game devlogs</a>
+          </div>
+        </div>
+        <div class="post-grid">
+          {entries.map((e) => <PostCard post={e} />)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section panel-ink">
+    <div class="wrap">
+      <div class="cta-block cta-block--split" data-reveal>
+        <div>
+          <p class="eyebrow">Building something?</p>
+          <h2>Put this process on your game.</h2>
+        </div>
+        <div class="cta-block__side">
+          <p class="muted" style="max-width: 40ch;">
+            The same prototype-first pipeline is how we build games for other
+            teams. Tell us what you're making.
+          </p>
+          <a href="/contact/" class="btn">Start a project <Icon name="arrow" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

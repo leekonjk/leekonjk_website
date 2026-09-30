@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../../components/PostCard.astro';
 import Icon from '../../components/Icon.astro';
 import RssSubscribe from '../../components/RssSubscribe.astro';
-import { getPosts } from '../../blog';
+import { getPosts, CATEGORIES } from '../../blog';
 import { breadcrumbLd, pageUrl } from '../../seo';
 
 const posts = await getPosts();
@@ -11,7 +11,7 @@ const posts = await getPosts();
 const lead = posts.find((p) => p.data.featured) ?? posts[0];
 // The grid lists every post. Its copy of the lead stays hidden until a filter
 // or search is active, so the default view has no duplicate.
-const categories = [...new Set(posts.map((p) => p.data.category))];
+const categories = CATEGORIES.filter((c) => posts.some((p) => p.data.category === c.name));
 ---
 
 <BaseLayout
@@ -71,12 +71,13 @@ const categories = [...new Set(posts.map((p) => p.data.category))];
                   <input type="search" placeholder="Search articles…" aria-label="Search articles" autocomplete="off" data-post-search />
                 </label>
                 {categories.length > 1 && (
-                  <div class="filter" role="group" aria-label="Filter posts by category">
-                    <button class="filter__btn" aria-pressed="true" data-filter="all">All</button>
+                  <nav class="filter" aria-label="Filter posts by category">
+                    {/* Real links so crawlers reach each category page; JS filters in place. */}
+                    <a class="filter__btn" href="/blog/" aria-current="true" data-filter="all">All</a>
                     {categories.map((c) => (
-                      <button class="filter__btn" aria-pressed="false" data-filter={c}>{c}</button>
+                      <a class="filter__btn" href={`/blog/category/${c.slug}/`} data-filter={c.name}>{c.name}</a>
                     ))}
-                  </div>
+                  </nav>
                 )}
               </div>
 
@@ -120,7 +121,7 @@ const categories = [...new Set(posts.map((p) => p.data.category))];
   // Category filter + search — progressive: without JS the default view shows.
   const bindFilter = () => {
     const list = document.querySelector<HTMLElement>('[data-blog-list]');
-    const btns = document.querySelectorAll<HTMLButtonElement>('.filter__btn');
+    const btns = document.querySelectorAll<HTMLAnchorElement>('.filter__btn');
     const cards = document.querySelectorAll<HTMLElement>('[data-post-grid] .post-card');
     const empty = document.querySelector<HTMLElement>('[data-post-empty]');
     const input = document.querySelector<HTMLInputElement>('[data-post-search]');
@@ -149,9 +150,11 @@ const categories = [...new Set(posts.map((p) => p.data.category))];
     };
 
     btns.forEach((btn) =>
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', (e) => {
+        // stay on the page and filter; the href is for crawlers and no-JS visitors
+        e.preventDefault();
         category = btn.dataset.filter ?? 'all';
-        btns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        btns.forEach((b) => (b === btn ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
         apply();
       })
     );

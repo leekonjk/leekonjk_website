@@ -137,7 +137,7 @@ const articles = (await getPosts()).filter((p) => p.data.game === game.slug);
         <p class="eyebrow">Devlog</p>
         <div class="sec-head__row">
           <h2>Behind {game.title}</h2>
-          <a href={`/devlog/#${game.slug}`} class="link">Full timeline</a>
+          <a href={devlog.length > 0 ? `/devlog/game/${game.slug}/` : `/devlog/#${game.slug}`} class="link">Full timeline</a>
         </div>
       </div>
       <div class="track" data-reveal>
