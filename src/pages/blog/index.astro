@@ -9,9 +9,9 @@ import { breadcrumbLd, pageUrl } from '../../seo';
 const posts = await getPosts();
 // Lead story: newest post marked `featured`, else simply the newest.
 const lead = posts.find((p) => p.data.featured) ?? posts[0];
-const rest = posts.filter((p) => p !== lead);
-// only categories that exist in the grid below the lead
-const categories = [...new Set(rest.map((p) => p.data.category))];
+// The grid lists every post. Its copy of the lead stays hidden until a filter
+// or search is active, so the default view has no duplicate.
+const categories = [...new Set(posts.map((p) => p.data.category))];
 ---
 
 <BaseLayout
@@ -57,13 +57,19 @@ const categories = [...new Set(rest.map((p) => p.data.category))];
           No entries yet — check back soon.
         </p>
       ) : (
-        <>
+        <div class="blog-list" data-blog-list>
           <PostCard post={lead} featured as="h2" />
 
-          {rest.length > 0 && (
+          {posts.length > 1 && (
             <>
               <div class="blog-bar" data-reveal>
                 <span class="mono">Latest articles</span>
+                <label class="blog-search">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
+                  </svg>
+                  <input type="search" placeholder="Search articles…" aria-label="Search articles" autocomplete="off" data-post-search />
+                </label>
                 {categories.length > 1 && (
                   <div class="filter" role="group" aria-label="Filter posts by category">
                     <button class="filter__btn" aria-pressed="true" data-filter="all">All</button>
@@ -75,14 +81,14 @@ const categories = [...new Set(rest.map((p) => p.data.category))];
               </div>
 
               <div class="post-grid" data-post-grid>
-                {rest.map((p) => <PostCard post={p} />)}
+                {posts.map((p) => <PostCard post={p} lead={p === lead} />)}
               </div>
               <p class="mono post-grid__empty" hidden data-post-empty>
-                Nothing in this category yet.
+                No articles match — try another word or category.
               </p>
             </>
           )}
-        </>
+        </div>
       )}
 
       <div id="subscribe" class="blog-subscribe">
@@ -111,27 +117,55 @@ const categories = [...new Set(rest.map((p) => p.data.category))];
 </BaseLayout>
 
 <script>
-  // Category filter — progressive: without JS every post simply shows.
+  // Category filter + search — progressive: without JS the default view shows.
   const bindFilter = () => {
+    const list = document.querySelector<HTMLElement>('[data-blog-list]');
     const btns = document.querySelectorAll<HTMLButtonElement>('.filter__btn');
     const cards = document.querySelectorAll<HTMLElement>('[data-post-grid] .post-card');
     const empty = document.querySelector<HTMLElement>('[data-post-empty]');
+    const input = document.querySelector<HTMLInputElement>('[data-post-search]');
+    if (!list) return;
+
+    let category = 'all';
+    const apply = () => {
+      const words = (input?.value ?? '').toLowerCase().split(/\s+/).filter(Boolean);
+      const active = category !== 'all' || words.length > 0;
+      // filtering: hide the big lead card and let its grid copy compete like the rest
+      list.classList.toggle('is-filtered', active);
+      let shown = 0;
+      cards.forEach((c) => {
+        const text = c.dataset.search ?? '';
+        const on =
+          (active || !c.hasAttribute('data-lead')) &&
+          (category === 'all' || c.dataset.category === category) &&
+          words.every((w) => text.includes(w));
+        c.hidden = !on;
+        if (on) {
+          c.classList.add('is-in');
+          shown++;
+        }
+      });
+      if (empty) empty.hidden = shown > 0;
+    };
+
     btns.forEach((btn) =>
       btn.addEventListener('click', () => {
-        const f = btn.dataset.filter;
+        category = btn.dataset.filter ?? 'all';
         btns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-        let shown = 0;
-        cards.forEach((c) => {
-          const on = f === 'all' || c.dataset.category === f;
-          c.hidden = !on;
-          if (on) {
-            c.classList.add('is-in');
-            shown++;
-          }
-        });
-        if (empty) empty.hidden = shown > 0;
+        apply();
       })
     );
+    input?.addEventListener('input', apply);
+    input?.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        input.value = '';
+        apply();
+      }
+    });
+    // shareable searches: /blog/?q=unity
+    const q = new URLSearchParams(location.search).get('q');
+    if (q && input) input.value = q;
+    apply();
   };
   document.addEventListener('astro:page-load', bindFilter);
 </script>

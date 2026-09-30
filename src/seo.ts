@@ -68,6 +68,12 @@ export const websiteLd = {
   url: `${SITE_URL}/`,
   inLanguage: 'en',
   publisher: { '@id': `${SITE_URL}/#organization` },
+  // Lets Google offer a search box for the blog (/blog/?q=… filters the list).
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: { '@type': 'EntryPoint', urlTemplate: `${SITE_URL}/blog/?q={search_term_string}` },
+    'query-input': 'required name=search_term_string',
+  },
 };
 
 export function breadcrumbLd(items: { name: string; path: string }[]) {

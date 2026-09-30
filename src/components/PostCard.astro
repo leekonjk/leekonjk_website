@@ -10,12 +10,16 @@ interface Props {
   featured?: boolean;
   /** Heading level — h2 on the blog index lead, h3 everywhere else. */
   as?: 'h2' | 'h3';
+  /** Grid copy of the lead story — hidden until a filter or search is active. */
+  lead?: boolean;
 }
-const { post, featured = false, as: Heading = 'h3' } = Astro.props;
+const { post, featured = false, as: Heading = 'h3', lead = false } = Astro.props;
 const { data } = post;
 const mins = readingTime(post.body);
 const label = entryLabel(post);
 const glyph = data.glyph ?? data.title.replace(/[^A-Za-z0-9]/g, '').charAt(0).toUpperCase();
+// Text the blog search matches against.
+const search = [data.title, data.description, label, ...data.tags].join(' ').toLowerCase();
 ---
 
 <a
@@ -23,6 +27,8 @@ const glyph = data.glyph ?? data.title.replace(/[^A-Za-z0-9]/g, '').charAt(0).to
   class:list={['post-card', { 'post-card--featured': featured }]}
   data-reveal
   data-category={label}
+  data-search={search}
+  data-lead={lead ? '' : undefined}
   style={`--g1:${data.g1}; --g2:${data.g2};`}
 >
   <div class:list={['post-card__cover', { 'post-card__cover--art': data.cover }]}>
