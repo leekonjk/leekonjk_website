@@ -16,7 +16,11 @@ export const ALT_NAMES = ['Leekon', 'Leekon Games', 'Leekonjk', 'Leakon', 'Leako
  * Official profiles. Add real LinkedIn / Instagram / GitHub / Steam / Google Play /
  * App Store URLs here once they exist — they tie the brand together for Google.
  */
-export const SAME_AS = ['https://leekonjk.itch.io', 'https://github.com/leekonjk'];
+export const SAME_AS = [
+  'https://leekonjk.itch.io',
+  'https://github.com/leekonjk',
+  'https://www.instagram.com/leekon.studio/',
+];
 
 const abs = (path: string) => new URL(path, SITE_URL).toString();
 /** Page URL in the same trailing-slash form as the canonical tags and sitemap. */
