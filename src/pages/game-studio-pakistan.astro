@@ -1,0 +1,158 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GameCard from '../components/GameCard.astro';
+import { games, services } from '../data';
+import { breadcrumbLd, faqLd, pageUrl, SITE_URL } from '../seo';
+
+// Landing page for "game studio in Pakistan" / "indie game studio Islamabad" searches.
+const faqs = [
+  {
+    q: 'Is Leekon Studio a game studio in Pakistan?',
+    a: 'Yes. Leekon Studio is an independent Unity game studio based in Islamabad, Pakistan. We make our own original games for PC, Android, iOS and Web, and build games for clients worldwide.',
+  },
+  {
+    q: 'Which game engine does Leekon use?',
+    a: 'We build every game in Unity with C#. That covers PC, Android, iOS and WebGL builds from one codebase, using the same tooling on our own games and on client projects.',
+  },
+  {
+    q: 'Do you work with clients outside Pakistan?',
+    a: 'Yes. We work remotely in English with studios and founders anywhere, from Pakistan Standard Time (UTC+5), and sign your NDA before you share the idea.',
+  },
+  {
+    q: 'Can I hire a Unity developer in Islamabad for my game?',
+    a: 'Yes. You can hire us for a fixed-price prototype, full production, or as a co-development team inside your studio. Tell us about the game on the contact page and we reply within two working days.',
+  },
+];
+
+const featured = games.slice(0, 3);
+---
+
+<BaseLayout
+  title="Indie Game Studio in Pakistan — Unity Developers | Leekon"
+  description="Leekon Studio is an indie game studio in Islamabad, Pakistan. We make original Unity games for PC and mobile and offer Unity game development for clients worldwide."
+  jsonLd={[
+    breadcrumbLd([{ name: 'Game Studio in Pakistan', path: '/game-studio-pakistan' }]),
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      '@id': `${pageUrl('/game-studio-pakistan')}#webpage`,
+      url: pageUrl('/game-studio-pakistan'),
+      name: 'Indie Game Studio in Pakistan — Leekon Studio',
+      about: { '@id': `${SITE_URL}/#organization` },
+      inLanguage: 'en',
+    },
+    faqLd(faqs),
+  ]}
+>
+  <section class="section" style="padding-top: clamp(3rem, 6vw, 6rem); padding-bottom: clamp(2rem, 4vw, 3.5rem);">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>Islamabad, Pakistan</p>
+      <h1 class="display" style="font-size: var(--step-4); margin-block: 1rem 1.5rem; max-width: 20ch;" data-reveal>
+        An indie <span class="grad-text">game studio</span> in Pakistan
+      </h1>
+      <p class="lead" data-reveal>
+        Leekon Studio is a small, independent Unity game studio in Islamabad.
+        We make our own games for PC and mobile, and build games for teams
+        around the world.
+      </p>
+    </div>
+  </section>
+
+  <section style="padding-bottom: var(--section);">
+    <div class="wrap split">
+      <div data-reveal>
+        <p class="eyebrow">Who we are</p>
+      </div>
+      <div class="prose" style="font-size: var(--step-1); line-height: 1.5; color: var(--text-soft);" data-reveal>
+        <p>
+          Pakistan's game industry is growing fast, with studios in Lahore,
+          Karachi and Islamabad shipping to players everywhere. Most of them
+          make hyper-casual mobile games for publishers. Leekon is different:
+          we are an indie studio making original, design-led games, starting
+          with <a href="/games/layerfall/">Layerfall</a>, a co-op extraction
+          game for PC.
+        </p>
+        <p>
+          Everything we build is made in Unity with C#. The team designs,
+          codes and draws its own games, and plays the build every week. We
+          test on real low-end Android phones, the ones most players in
+          Pakistan and South Asia actually use, so our games run at 60 fps
+          where it matters.
+        </p>
+        <p>
+          We also take on a few client projects at a time. If you need a Unity
+          game development team in Pakistan for a prototype, a full game or
+          a port, see our <a href="/services/">Unity game development
+          services</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="border-top: 1px solid var(--line);">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">Our games</p>
+        <h2>Games made in Islamabad</h2>
+      </div>
+      <div class="games">
+        {featured.map((g) => <GameCard game={g} />)}
+      </div>
+      <p style="margin-top: 2rem;" data-reveal><a href="/work/" class="btn">See all our games <span class="arrow">→</span></a></p>
+    </div>
+  </section>
+
+  <section class="section" style="border-top: 1px solid var(--line);">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">What we do</p>
+        <h2>Unity game development from Pakistan</h2>
+      </div>
+      <div class="services">
+        {services.map((s) => (
+          <article class="service" data-reveal>
+            <span class="service__no">({s.no})</span>
+            <div class="service__body">
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">Questions</p>
+        <h2>FAQ</h2>
+      </div>
+      <div class="faq">
+        {faqs.map((f) => (
+          <div class="faq-item" data-reveal>
+            <button class="faq-q" aria-expanded="false">
+              <span>{f.q}</span>
+              <span class="faq-icon" aria-hidden="true">[+]</span>
+            </button>
+            <div class="faq-a">
+              <div>
+                <p>{f.a}</p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section panel-ink">
+    <div class="wrap">
+      <div class="cta-block" data-reveal>
+        <p class="eyebrow">Work with us</p>
+        <h2>Building a game? Let's talk.</h2>
+        <a href="/contact/" class="btn">Start a project <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
