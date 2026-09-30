@@ -1,7 +1,7 @@
 {
-  "name": "Leekon Studio — Indie Game Studio",
+  "name": "Leekon Studio — Indie Unity Game Studio",
   "short_name": "Leekon",
-  "description": "Leekon Studio is an indie game studio making original Unity games for PC, Android, iOS and Web.",
+  "description": "Leekon Studio is an indie Unity game studio making original games for PC, Android, iOS and Web.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0b0b0c",
