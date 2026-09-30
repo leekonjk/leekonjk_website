@@ -1,0 +1,103 @@
+---
+// Devlog RSS subscribe field — feed URL with a copy button plus one-click
+// "open in reader" links. `compact` is the slim version for the post sidebar.
+import Icon from './Icon.astro';
+import { SITE_URL } from '../seo';
+
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+
+const feed = new URL('/rss.xml', SITE_URL).toString();
+const enc = encodeURIComponent(feed);
+const readers = [
+  { name: 'Feedly', href: `https://feedly.com/i/subscription/feed/${enc}` },
+  { name: 'Inoreader', href: `https://www.inoreader.com/?add_feed=${enc}` },
+  { name: 'NewsBlur', href: `https://www.newsblur.com/?url=${enc}` },
+];
+---
+
+{compact ? (
+  <div class="rss rss--compact">
+    <p class="mono">Follow the devlog</p>
+    <div class="rss__field">
+      <span class="rss__badge" aria-hidden="true"><Icon name="rss" /></span>
+      <input class="rss__url" type="text" value={feed} readonly aria-label="RSS feed URL" data-rss-url />
+      <button type="button" class="rss__copy" data-rss-copy={feed} aria-label="Copy RSS feed URL">
+        <Icon name="copy" />
+      </button>
+    </div>
+    <a href="/rss.xml" class="rss__open mono">Open feed <Icon name="external" /></a>
+  </div>
+) : (
+  <section class="rss" aria-labelledby="rss-title" data-reveal>
+    <div class="rss__intro">
+      <p class="eyebrow">Subscribe</p>
+      <h2 id="rss-title" class="rss__title">Never miss an <span class="grad-text">entry.</span></h2>
+      <p class="muted">
+        No inbox, no algorithm. Drop our feed into any RSS reader and new devlog
+        posts arrive the moment they ship.
+      </p>
+    </div>
+
+    <div class="rss__panel">
+      <label class="mono" for="rss-feed-url">Feed URL</label>
+      <div class="rss__field">
+        <span class="rss__badge" aria-hidden="true"><Icon name="rss" /></span>
+        <input id="rss-feed-url" class="rss__url" type="text" value={feed} readonly data-rss-url />
+        <button type="button" class="rss__copy rss__copy--wide" data-rss-copy={feed} aria-label="Copy RSS feed URL">
+          <Icon name="copy" /><span data-rss-label>Copy</span>
+        </button>
+      </div>
+      <p class="rss__status mono" role="status" aria-live="polite" data-rss-status></p>
+
+      <div class="rss__readers">
+        <span class="mono">Add to</span>
+        {readers.map((r) => (
+          <a href={r.href} class="filter__btn" target="_blank" rel="noopener nofollow">{r.name}</a>
+        ))}
+        <a href="/rss.xml" class="filter__btn">Raw XML</a>
+      </div>
+    </div>
+  </section>
+)}
+
+<script>
+  const bindRss = () => {
+    // select the whole URL on focus so it's easy to copy by hand too
+    document.querySelectorAll<HTMLInputElement>('[data-rss-url]').forEach((input) => {
+      input.addEventListener('focus', () => input.select());
+    });
+    document.querySelectorAll<HTMLButtonElement>('[data-rss-copy]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const status = btn.closest('.rss')?.querySelector<HTMLElement>('[data-rss-status]');
+        const label = btn.querySelector<HTMLElement>('[data-rss-label]');
+        try {
+          await navigator.clipboard.writeText(btn.dataset.rssCopy!);
+          btn.classList.add('is-done');
+          btn.setAttribute('aria-label', 'Feed URL copied');
+          if (label) label.textContent = 'Copied';
+          if (status) {
+            status.dataset.state = 'ok';
+            status.textContent = 'Copied — paste it into your reader.';
+          }
+          setTimeout(() => {
+            btn.classList.remove('is-done');
+            btn.setAttribute('aria-label', 'Copy RSS feed URL');
+            if (label) label.textContent = 'Copy';
+            if (status) status.textContent = '';
+          }, 2200);
+        } catch {
+          // clipboard blocked — fall back to selecting the text
+          btn.parentElement?.querySelector<HTMLInputElement>('[data-rss-url]')?.select();
+          if (status) {
+            status.dataset.state = 'hint';
+            status.textContent = 'Press Ctrl/⌘ + C to copy.';
+          }
+        }
+      });
+    });
+  };
+  document.addEventListener('astro:page-load', bindRss);
+</script>

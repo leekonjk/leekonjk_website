@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../../components/PostCard.astro';
 import Icon from '../../components/Icon.astro';
+import RssSubscribe from '../../components/RssSubscribe.astro';
 import { getPosts } from '../../blog';
 import { breadcrumbLd, pageUrl } from '../../seo';
 
@@ -39,7 +40,7 @@ const categories = [...new Set(rest.map((p) => p.data.category))];
         <h1 class="display" data-reveal>
           Field <span class="grad-text">notes</span>
         </h1>
-        <a href="/rss.xml" class="link" data-reveal>RSS feed</a>
+        <a href="#subscribe" class="link" data-reveal>Subscribe via RSS</a>
       </div>
       <p class="lead" data-reveal>
         Logs from the trenches — design calls, Unity deep-dives, budgets, and
@@ -82,6 +83,10 @@ const categories = [...new Set(rest.map((p) => p.data.category))];
           )}
         </>
       )}
+
+      <div id="subscribe" class="blog-subscribe">
+        <RssSubscribe />
+      </div>
     </div>
   </section>
 
