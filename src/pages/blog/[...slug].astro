@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../../components/PostCard.astro';
 import Icon from '../../components/Icon.astro';
+import RssSubscribe from '../../components/RssSubscribe.astro';
 import { getPosts, readingTime, fmtDate, relatedPosts, type Post } from '../../blog';
 import { breadcrumbLd, blogPostingLd, faqLd, pageUrl } from '../../seo';
 import { games, statusLabel } from '../../data';
@@ -106,6 +107,7 @@ const shareUrl = encodeURIComponent(url);
             </button>
           </div>
         </div>
+        <RssSubscribe compact />
       </aside>
 
       <div class="post-main">
