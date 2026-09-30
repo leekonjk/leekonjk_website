@@ -1,48 +1,151 @@
 # Decap CMS configuration — the visual blog panel at /admin
 #
-# This writes Markdown files straight into src/content/blog/ and commits them
-# to your GitHub repo. Vercel then rebuilds automatically, so a post you hit
-# "Publish" on here is live in a minute or two.
+# Log in with GitHub at leekon.studio/admin. Every post is saved as Markdown in
+# src/content/blog/ and goes through an editorial workflow:
+#   Drafts → In review (opens a pull request + Vercel preview) → Ready → Publish
+# Publishing merges the PR into main and Vercel rebuilds the site.
 #
-# SETUP (one time): the GitHub backend needs an OAuth handshake so the panel
-# can log you in. The quickest route is Decap's hosted OAuth or a small Vercel
-# OAuth function — see the README section "The blog panel (/admin)".
+# The right-hand preview pane is a live SEO checker (see index.html).
+# Login runs through /api/auth + /api/callback — see README "The blog panel".
 
 backend:
   name: github
-  repo: your-username/leekon-studio   # <-- change to your GitHub repo
+  repo: leekonjk/leekonjk_website
   branch: main
+  base_url: https://leekon.studio
+  auth_endpoint: api/auth
+  commit_messages:
+    create: "blog: create “{{slug}}”"
+    update: "blog: update “{{slug}}”"
+    delete: "blog: delete “{{slug}}”"
+    uploadMedia: "blog: upload “{{path}}”"
+    deleteMedia: "blog: delete “{{path}}”"
 
-media_folder: "public/uploads"        # where uploaded images are stored
-public_folder: "/uploads"             # how those images are referenced on the site
+publish_mode: editorial_workflow
+
+site_url: https://leekon.studio
+display_url: https://leekon.studio
+logo_url: /icon-192.png
+
+media_folder: "public/uploads/blog"   # where uploaded images are stored
+public_folder: "/uploads/blog"        # how those images are referenced on the site
+
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: "-"
 
 collections:
   - name: "blog"
     label: "Devlog posts"
+    label_singular: "Post"
+    description: "Write, preview and publish devlog posts. Aim for a fully green SEO checklist in the preview pane before sending a post to review."
     folder: "src/content/blog"
     create: true
-    slug: "{{slug}}"
+    slug: "{{slug}}"                  # URL is built from the title — keep titles short and keyword-led
+    preview_path: "blog/{{slug}}/"
+    summary: "{{title}} — {{pubDate}}"
+    sortable_fields: ["pubDate", "title", "category"]
+    view_filters:
+      - { label: "Drafts", field: "draft", pattern: true }
+      - { label: "Featured", field: "featured", pattern: true }
+    view_groups:
+      - { label: "Category", field: "category" }
     fields:
-      - { label: "Title", name: "title", widget: "string" }
-      - { label: "Description", name: "description", widget: "text" }
+      # ── SEO ──────────────────────────────────────────────
+      - label: "Focus keyword"
+        name: "focusKeyword"
+        widget: "string"
+        required: false
+        hint: "The one search phrase this post should rank for, e.g. “indie unity game studio” or “unity mobile optimization”. The checker scores the post against it. Not shown on the site."
+      - label: "Title (H1)"
+        name: "title"
+        widget: "string"
+        pattern: ["^.{10,70}$", "Keep the title between 10 and 70 characters."]
+        hint: "Put the focus keyword near the start. This also becomes the URL (leekon.studio/blog/your-title) — it can't change after the first save, so pick it carefully."
+      - label: "SEO title"
+        name: "seoTitle"
+        widget: "string"
+        required: false
+        pattern: ["^.{0,60}$", "Google cuts titles after ~60 characters."]
+        hint: "Overrides the browser/Google title. Leave empty to use “Title — Leekon Studio Devlog”."
+      - label: "Meta description"
+        name: "description"
+        widget: "text"
+        pattern: ["^[\\s\\S]{70,160}$", "Write 70–160 characters (120–160 is ideal)."]
+        hint: "The grey text under your link in Google. Include the focus keyword and a reason to click. 120–160 characters."
+
+      # ── Publishing ───────────────────────────────────────
       - { label: "Publish date", name: "pubDate", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
-      - { label: "Updated date", name: "updatedDate", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, required: false }
+      - label: "Updated date"
+        name: "updatedDate"
+        widget: "datetime"
+        format: "YYYY-MM-DD"
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        required: false
+        hint: "Set this when you meaningfully refresh an old post — Google rewards updated content."
       - { label: "Author", name: "author", widget: "string", default: "Leekon Studio" }
       - { label: "Category", name: "category", widget: "select", options: ["Devlog", "Guides", "Business", "Studio"], default: "Devlog" }
-      - { label: "Tags", name: "tags", widget: "list", default: [], required: false }
+      - label: "Tags"
+        name: "tags"
+        widget: "list"
+        default: []
+        required: false
+        hint: "3–6 lowercase tags, reuse existing ones: unity, indie games, indie game studio, game design, devlog, mobile games, optimization, pc games, co-op games."
       - { label: "Featured (lead story on /blog)", name: "featured", widget: "boolean", default: false, required: false }
-      - { label: "Cover image", name: "cover", widget: "image", required: false }
-      - { label: "Cover alt text", name: "coverAlt", widget: "string", required: false }
+      - label: "Hide from Google (noindex)"
+        name: "noindex"
+        widget: "boolean"
+        default: false
+        required: false
+        hint: "Only for short announcements or thin posts you don't want in search results."
+      - { label: "Draft (hidden on the site)", name: "draft", widget: "boolean", default: false }
+
+      # ── Images ───────────────────────────────────────────
+      - label: "Cover image"
+        name: "cover"
+        widget: "image"
+        required: false
+        hint: "1200×630 JPG or WebP, under ~300 KB. Used on the card and when the post is shared."
+      - label: "Cover alt text"
+        name: "coverAlt"
+        widget: "string"
+        required: false
+        hint: "Required if you add a cover. Describe the image in plain words; mention the game name where relevant."
       - { label: "Placeholder colour 1", name: "g1", widget: "color", default: "#5c2a1f", required: false }
       - { label: "Placeholder colour 2", name: "g2", widget: "color", default: "#1d2a4a", required: false }
-      - { label: "Placeholder glyph", name: "glyph", widget: "string", required: false }
+      - { label: "Placeholder glyph", name: "glyph", widget: "string", required: false, hint: "One letter shown on the card when there's no cover." }
       - { label: "About game (adds a 'play it' box)", name: "game", widget: "select", options: ["layerfall", "void-drift", "emberfall", "lumen", "gridlock", "nova-post"], required: false }
+
+      # ── Content ──────────────────────────────────────────
       - label: "FAQ (shows as Google rich result)"
         name: "faqs"
         widget: "list"
         required: false
+        hint: "2–4 real questions people search for. Answers of 1–3 sentences."
         fields:
           - { label: "Question", name: "q", widget: "string" }
           - { label: "Answer", name: "a", widget: "text" }
-      - { label: "Draft", name: "draft", widget: "boolean", default: false }
-      - { label: "Body", name: "body", widget: "markdown" }
+      - label: "Body"
+        name: "body"
+        widget: "markdown"
+        hint: "Start with ## for section headings (the title is already the H1). Aim for 600+ words, link to 2+ pages on leekon.studio and 1+ useful outside source."
+        default: |
+          Open with 2–3 sentences that answer the reader's question and use the focus keyword once.
+
+          ## The problem
+
+          What were you trying to do, and why does it matter to other Unity developers or players?
+
+          ## What we tried
+
+          Show the work: screenshots, numbers, code snippets. Link to a related post or game page, e.g. [our games](/work/).
+
+          ## What worked
+
+          The concrete takeaway. Use a list if there are steps.
+
+          ## What's next
+
+          Close with what's coming, and point readers somewhere: [play our games](/work/) or [start a project](/contact/).

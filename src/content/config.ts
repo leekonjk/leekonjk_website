@@ -4,6 +4,10 @@ const blog = defineCollection({
   type: 'content',
   schema: z.object({
     title: z.string(),
+    /** Overrides the <title> tag (Google shows ~60 chars). Defaults to "Title — Leekon Studio Devlog". */
+    seoTitle: z.string().max(70).optional(),
+    /** The phrase the post targets. Only used by the SEO checker in /admin. */
+    focusKeyword: z.string().optional(),
     description: z.string(),
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
@@ -25,6 +29,11 @@ const blog = defineCollection({
     /** Rendered at the end of the post and emitted as FAQPage schema for rich results. */
     faqs: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
     draft: z.boolean().default(false),
+    /** Keep the post live but out of search results. */
+    noindex: z.boolean().default(false),
+  }).refine((d) => !d.cover || !!d.coverAlt?.trim(), {
+    message: 'Add coverAlt (alt text) whenever a cover image is set.',
+    path: ['coverAlt'],
   }),
 });
 
