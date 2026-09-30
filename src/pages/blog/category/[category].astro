@@ -1,0 +1,113 @@
+---
+// One crawlable page per blog category: /blog/category/guides/ etc.
+// The filter links on /blog/ point here (JS filters in place for visitors).
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PostCard from '../../../components/PostCard.astro';
+import Icon from '../../../components/Icon.astro';
+import { getPosts, CATEGORIES, type Post } from '../../../blog';
+import { breadcrumbLd, pageUrl } from '../../../seo';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return CATEGORIES.map((category) => ({
+    params: { category: category.slug },
+    props: { category, posts: posts.filter((p) => p.data.category === category.name) },
+  })).filter(({ props }) => props.posts.length > 0);
+}
+
+interface Props {
+  category: (typeof CATEGORIES)[number];
+  posts: Post[];
+}
+const { category, posts } = Astro.props;
+const path = `/blog/category/${category.slug}`;
+const others = CATEGORIES.filter((c) => c.slug !== category.slug);
+---
+
+<BaseLayout
+  title={`${category.title} | Leekon Studio Blog`}
+  description={category.description}
+  // A category with a single article is too thin to index on its own.
+  noindex={posts.length < 2}
+  jsonLd={[
+    breadcrumbLd([{ name: 'Blog', path: '/blog' }, { name: category.name, path }]),
+    {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: category.title,
+      description: category.description,
+      url: pageUrl(path),
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: posts.map((p, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: p.data.title,
+          url: pageUrl(`/blog/${p.slug}`),
+        })),
+      },
+    },
+  ]}
+>
+  <section class="section page-head">
+    <div class="wrap">
+      <nav class="crumbs mono" aria-label="Breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">/</span>
+        <a href="/blog/">Blog</a><span aria-hidden="true">/</span>
+        <span aria-current="page">{category.name}</span>
+      </nav>
+      <h1 class="display" style="font-size: var(--step-3);" data-reveal>{category.title}</h1>
+      <p class="lead" data-reveal>{category.description}</p>
+    </div>
+  </section>
+
+  <section style="padding-bottom: var(--section);">
+    <div class="wrap">
+      <div class="blog-bar" data-reveal>
+        <span class="mono">{posts.length} {posts.length === 1 ? 'article' : 'articles'}</span>
+        <nav class="filter" aria-label="Blog categories">
+          <a class="filter__btn" href="/blog/">All</a>
+          {CATEGORIES.map((c) => (
+            <a
+              class="filter__btn"
+              href={`/blog/category/${c.slug}/`}
+              aria-current={c.slug === category.slug ? 'page' : undefined}
+            >{c.name}</a>
+          ))}
+        </nav>
+      </div>
+
+      <div class="post-grid">
+        {posts.map((p) => <PostCard post={p} as="h2" />)}
+      </div>
+
+      <p class="muted" style="margin-top: clamp(2rem, 4vw, 3rem);">
+        More from the blog:
+        {others.map((c, i) => (
+          <>
+            <a href={`/blog/category/${c.slug}/`} class="link">{c.title}</a>{i < others.length - 1 ? ' · ' : ''}
+          </>
+        ))}
+        {' · '}<a href="/devlog/" class="link">Game devlogs</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section panel-ink">
+    <div class="wrap">
+      <div class="cta-block cta-block--split" data-reveal>
+        <div>
+          <p class="eyebrow">Building something?</p>
+          <h2>Talk to the people who wrote this.</h2>
+        </div>
+        <div class="cta-block__side">
+          <p class="muted" style="max-width: 40ch;">
+            Every post here comes out of real production work. If you want that
+            thinking on your game, tell us about it.
+          </p>
+          <a href="/contact/" class="btn">Start a project <Icon name="arrow" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

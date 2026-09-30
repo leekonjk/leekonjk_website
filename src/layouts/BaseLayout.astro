@@ -109,6 +109,9 @@ const schemas = [organizationLd, ...(Astro.url.pathname === '/' ? [websiteLd] : 
             theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
           }
           document.documentElement.dataset.theme = theme;
+          // Scroll-reveal only hides content once JS is known to run, so crawlers
+          // and no-JS visitors always get fully visible pages.
+          document.documentElement.classList.add('js');
         };
         apply();
         document.addEventListener('astro:after-swap', apply);
@@ -214,8 +217,18 @@ const schemas = [organizationLd, ...(Astro.url.pathname === '/' ? [websiteLd] : 
           groups.set(parent, n + 1);
         }
         if ('IntersectionObserver' in window && els.length) {
+          // Observers report every target once right after observe(). If that never
+          // happens (background tab, headless renderer), show everything rather
+          // than leave the page blank to a crawler.
+          let reported = false;
+          setTimeout(() => {
+            if (reported) return;
+            io.disconnect();
+            els.forEach((el) => el.classList.add('is-in'));
+          }, 2500);
           const io = new IntersectionObserver(
             (entries) => {
+              reported = true;
               for (const e of entries) {
                 if (e.isIntersecting) {
                   e.target.classList.add('is-in');

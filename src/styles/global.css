@@ -859,7 +859,7 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 800; line-height: 1.0
   transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
 }
 .filter__btn:hover { border-color: var(--acc); color: var(--acc); }
-.filter__btn[aria-pressed="true"] { background: var(--acc); border-color: var(--acc); color: #fff; }
+.filter__btn[aria-pressed="true"], .filter__btn[aria-current] { background: var(--acc); border-color: var(--acc); color: #fff; }
 
 /* blog search */
 .blog-search {
@@ -1168,7 +1168,7 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 800; line-height: 1.0
 .shelf__item { scroll-snap-align: start; display: grid; }
 .shelf__item .game-card { grid-template-rows: auto 1fr; }
 /* cards inside the rail are already visible — skip the scroll-reveal fade */
-.shelf__item [data-reveal] { opacity: 1; transform: none; }
+.js .shelf__item [data-reveal] { opacity: 1; transform: none; }
 
 /* ---------- work models ---------- */
 .models { display: grid; gap: clamp(1rem, 2vw, 1.4rem); }
@@ -1319,8 +1319,9 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 800; line-height: 1.0
 }
 
 /* ---------- reveal ---------- */
-[data-reveal] { opacity: 0; transform: translateY(20px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
-[data-reveal].is-in { opacity: 1; transform: none; }
+/* hidden only under .js (set in <head>) — without JS everything stays visible */
+.js [data-reveal] { opacity: 0; transform: translateY(20px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.js [data-reveal].is-in { opacity: 1; transform: none; }
 
 /* ---------- scroll progress ---------- */
 .progress-bar {
@@ -1739,7 +1740,7 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 800; line-height: 1.0
 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-  [data-reveal] { opacity: 1; transform: none; }
+  .js [data-reveal] { opacity: 1; transform: none; }
   .marquee__track { animation: none !important; }
   .hero__line > span { transform: none; animation: none !important; }
   .cursor-ring, .progress-bar { display: none; }

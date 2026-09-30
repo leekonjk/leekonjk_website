@@ -26,6 +26,28 @@ export const STAGE_NOTES: Record<Stage, string> = {
 
 const newestFirst = <T extends Entry>(a: T, b: T) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf();
 
+/** Blog categories, each with its own crawlable page at /blog/category/<slug>/. */
+export const CATEGORIES = [
+  {
+    name: 'Guides',
+    slug: 'guides',
+    title: 'Unity Game Dev Guides',
+    description: 'Practical Unity guides from Leekon Studio — optimisation, tooling and techniques we use to ship indie games on PC and mobile.',
+  },
+  {
+    name: 'Business',
+    slug: 'business',
+    title: 'The Business of Indie Games',
+    description: 'Budgets, costs and planning for game projects — what it really takes to fund and ship a game, from an indie Unity game studio.',
+  },
+  {
+    name: 'Studio',
+    slug: 'studio',
+    title: 'Inside an Indie Unity Game Studio',
+    description: 'Notes from inside Leekon Studio — how a small indie Unity game studio in Islamabad works, decides and builds its games.',
+  },
+] as const;
+
 /** Published blog articles, newest first. */
 export async function getPosts(): Promise<Post[]> {
   return (await getCollection('blog', ({ data }) => !data.draft)).sort(newestFirst);

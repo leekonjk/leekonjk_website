@@ -59,7 +59,7 @@ const tracks = games
             <p class="mono">How we make every game</p>
             <h2 class="track__title">The Leekon process</h2>
           </div>
-          <a href="/about/" class="link">About the studio</a>
+          {studio.length > 0 && <a href="/devlog/game/studio/" class="link">All process notes</a>}
         </header>
         <StageRail entries={studio} />
       </article>
@@ -75,6 +75,7 @@ const tracks = games
               <span class={`badge ${badgeClass[game.status]}`}>
                 <span class="dot" aria-hidden="true"></span>{statusLabel[game.status]}
               </span>
+              {entries.length > 0 && <a href={`/devlog/game/${game.slug}/`} class="link">Full devlog</a>}
               <a href={`/games/${game.slug}/`} class="link">Game page</a>
             </div>
           </header>
