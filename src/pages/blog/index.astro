@@ -15,14 +15,14 @@ const categories = [...new Set(rest.map((p) => p.data.category))];
 ---
 
 <BaseLayout
-  title="Indie Game Devlog — Unity Tips & Design Notes | Leekon Studio"
-  description="The Leekon Studio indie game devlog — Unity tips, game design notes, prototyping, budgets, and what we learn building our own games."
+  title="Indie Game Dev Blog — Unity Guides & Studio Notes | Leekon Studio"
+  description="The Leekon Studio blog — Unity guides, game development costs, and notes from running an indie Unity game studio. Game-by-game updates live in the devlog."
   jsonLd={[
-    breadcrumbLd([{ name: 'Devlog', path: '/blog' }]),
+    breadcrumbLd([{ name: 'Blog', path: '/blog' }]),
     {
       '@context': 'https://schema.org',
       '@type': 'Blog',
-      name: 'Leekon Studio Devlog',
+      name: 'Leekon Studio Blog',
       url: pageUrl('/blog'),
       blogPost: posts.map((p) => ({
         '@type': 'BlogPosting',
@@ -35,7 +35,7 @@ const categories = [...new Set(rest.map((p) => p.data.category))];
 >
   <section class="section page-head">
     <div class="wrap">
-      <p class="eyebrow" data-reveal>Devlog</p>
+      <p class="eyebrow" data-reveal>Blog</p>
       <div class="page-head__row">
         <h1 class="display" data-reveal>
           Field <span class="grad-text">notes</span>
@@ -43,8 +43,9 @@ const categories = [...new Set(rest.map((p) => p.data.category))];
         <a href="#subscribe" class="link" data-reveal>Subscribe via RSS</a>
       </div>
       <p class="lead" data-reveal>
-        Logs from the trenches — design calls, Unity deep-dives, budgets, and
-        what we're learning as we build.
+        Unity guides, budgets, and notes from running an indie game studio.
+        Following a game from idea to launch? That lives in the
+        <a href="/devlog/" class="link">devlog</a>.
       </p>
     </div>
   </section>
@@ -62,7 +63,7 @@ const categories = [...new Set(rest.map((p) => p.data.category))];
           {rest.length > 0 && (
             <>
               <div class="blog-bar" data-reveal>
-                <span class="mono">Latest entries</span>
+                <span class="mono">Latest articles</span>
                 {categories.length > 1 && (
                   <div class="filter" role="group" aria-label="Filter posts by category">
                     <button class="filter__btn" aria-pressed="true" data-filter="all">All</button>

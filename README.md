@@ -107,8 +107,18 @@ Google Workspace for the MX records instead.
 
 ## 5. Publishing blog posts
 
-Posts live in `src/content/blog/` as Markdown files. There are **two ways** to
-publish.
+There are two kinds of post, each a Markdown file:
+
+- **Blog articles** (`src/content/blog/` → `/blog/`): guides, business and
+  studio notes. `category` is one of `Guides`, `Business` or `Studio`.
+- **Devlog entries** (`src/content/devlog/` → `/devlog/`): one update on one
+  game. Each entry needs `game` (a slug from `src/data.ts`, or `studio` for
+  process notes) and `stage` (`Idea`, `Prototype`, `Production`, `Polish`,
+  `Launch` or `Post-launch`), plus an optional `gallery` of screenshots. `/devlog/`
+  draws every game's lifecycle timeline from these, and each game page shows
+  its own.
+
+There are **two ways** to publish.
 
 ### Option A — write a Markdown file (works immediately, no setup)
 

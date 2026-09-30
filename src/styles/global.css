@@ -478,6 +478,7 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 800; line-height: 1.0
 }
 .sec-head h2 { font-family: var(--display); font-size: var(--step-3); letter-spacing: -0.02em; }
 .sec-head__row { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
+.sec-head__links { display: flex; gap: 1.5rem; }
 .sec-head p { color: var(--muted); max-width: 48ch; font-size: var(--step-0); }
 
 /* ---------- game cards ---------- */
@@ -1583,6 +1584,122 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 800; line-height: 1.0
   .cta-block { order: 1; }
   .cta-art { max-width: 480px; justify-self: end; }
 }
+
+/* ---------- devlog: lifecycle tracks ---------- */
+.devlog-tracks { display: grid; gap: clamp(1.5rem, 3vw, 2.2rem); }
+.track {
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+  padding: clamp(1.2rem, 3vw, 2rem);
+}
+.track__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  padding-bottom: clamp(1.2rem, 2.5vw, 1.6rem);
+  margin-bottom: clamp(1.2rem, 2.5vw, 1.6rem);
+  border-bottom: 1px solid var(--line);
+}
+.track__head .mono { color: var(--muted); }
+.track__title { font-size: var(--step-2); margin-top: 0.35rem; }
+.track__side { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.track__side .badge { position: static; }
+
+/* the rail: a vertical timeline on phones, five columns on wide screens */
+.rail { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.rail__step { position: relative; padding: 0 0 1.4rem 1.9rem; min-width: 0; }
+.rail__step::before { /* connector */
+  content: "";
+  position: absolute;
+  left: 6px; top: 1rem; bottom: 0;
+  width: 2px;
+  background: var(--line-2);
+}
+.rail__step:last-child::before { display: none; }
+.rail__step.is-done::before { background: var(--acc); }
+.rail__head { display: flex; align-items: center; gap: 0.6rem; min-height: 1.4rem; }
+.rail__dot {
+  position: absolute;
+  left: 0; top: 0.2rem;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--line-2);
+  background: var(--bg-2);
+}
+.rail__step.is-done .rail__dot { background: var(--acc); border-color: var(--acc); }
+.rail__step.is-now .rail__dot { border-color: var(--acc); box-shadow: 0 0 0 5px var(--acc-soft); background: var(--bg-2); }
+.rail__step.is-now .rail__dot::after {
+  content: ""; position: absolute; inset: 2px; border-radius: 50%; background: var(--acc);
+  animation: pulse 2.6s ease-in-out infinite;
+}
+.rail__name { font-family: var(--mono); font-size: var(--step--1); text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-soft); }
+.rail__step.is-done .rail__name, .rail__step.is-now .rail__name, .rail__step.is-open .rail__name { color: var(--text); }
+.rail__now {
+  font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 0.25em 0.6em; background: var(--acc-soft); color: var(--acc);
+  border: 1px solid color-mix(in srgb, var(--acc) 35%, transparent);
+}
+.rail__note { margin-top: 0.5rem; color: var(--text-soft); font-size: 0.92rem; line-height: 1.45; max-width: 34ch; }
+.rail__empty { margin-top: 0.7rem; font-family: var(--mono); font-size: var(--step--1); color: var(--muted); }
+.rail__step.is-next .rail__empty { opacity: 0.7; }
+.rail__entries { list-style: none; margin: 0.8rem 0 0; padding: 0; display: grid; gap: 0.7rem; }
+
+.rail-entry {
+  display: grid;
+  gap: 0.6rem;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  padding: 0.6rem;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+.rail-entry:hover { border-color: var(--acc); transform: translateY(-2px); }
+.rail-entry__thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(130% 130% at 18% 10%, color-mix(in srgb, var(--g1) 55%, #0c0c0e) 0%, #0c0c0e 62%),
+    radial-gradient(130% 130% at 86% 96%, color-mix(in srgb, var(--g2) 55%, #0c0c0e) 0%, transparent 60%),
+    #0c0c0e;
+}
+.rail-entry__thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.rail-entry__thumb span { font-family: var(--display); font-weight: 900; font-size: 3rem; color: rgba(255, 255, 255, 0.12); }
+.rail-entry__body { display: grid; gap: 0.3rem; }
+.rail-entry__body time { color: var(--muted); }
+.rail-entry__title { font-family: var(--display); font-weight: 800; font-size: 1rem; line-height: 1.2; }
+.rail-entry:hover .rail-entry__title { color: var(--acc); }
+.rail-entry__gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.3rem; }
+.rail-entry__gallery img { width: 100%; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--line); }
+.rail-entry__gallery span { display: grid; place-items: center; font-family: var(--mono); font-size: var(--step--1); color: var(--text-soft); border: 1px solid var(--line); }
+
+@media (min-width: 900px) {
+  .rail { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.2rem; }
+  .rail__step { padding: 1.6rem 0 0; }
+  .rail__step::before { left: 7px; right: -1.2rem; top: 6px; bottom: auto; width: auto; height: 2px; }
+  .rail__dot { top: 0; }
+  .rail__head { min-height: 0; }
+}
+
+/* compact rail on game pages: stages + entry titles only */
+.rail--compact .rail__step { padding-bottom: 1rem; }
+.rail--compact .rail-entry { padding: 0.5rem 0.6rem; }
+.rail--compact .rail-entry__title { font-size: 0.92rem; }
+
+/* devlog entry gallery */
+.post-gallery { margin-top: clamp(2rem, 4vw, 3rem); }
+.post-gallery h2 { font-size: var(--step-2); margin-bottom: 1rem; }
+.post-gallery__grid { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); }
+.post-gallery figure { margin: 0; display: grid; gap: 0.4rem; }
+.post-gallery img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border: 1px solid var(--line); transition: border-color 0.3s ease; }
+.post-gallery a:hover img { border-color: var(--acc); }
+.post-gallery figcaption { color: var(--muted); }
+
+/* long headlines step down a size so they don't stack into 3+ giant lines */
+.post-hero__title--long { font-size: var(--step-3); max-width: 26ch; line-height: 1.06; }
 
 /* ---------- a11y ---------- */
 :focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }

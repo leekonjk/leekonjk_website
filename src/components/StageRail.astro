@@ -1,0 +1,76 @@
+---
+// A game's lifecycle — Idea → Prototype → Production → Polish → Launch —
+// with its devlog entries pinned to the stage they were written in.
+//   <StageRail game={g} entries={e} />            → full track (/devlog/)
+//   <StageRail game={g} entries={e} compact />    → slim rail (game pages)
+//   <StageRail entries={e} />                     → studio-process track (no game)
+import { RAIL_STAGES, railIndex, STAGE_NOTES, fmtDate, type DevlogEntry } from '../blog';
+import type { Game, GameStatus } from '../data';
+
+interface Props {
+  game?: Game;
+  entries: DevlogEntry[];
+  compact?: boolean;
+}
+const { game, entries, compact = false } = Astro.props;
+
+// Where the game is now: its latest logged stage, never behind its public status.
+const statusStage: Record<GameStatus, number> = { prototype: 1, 'in-dev': 2, released: 4 };
+const current = game
+  ? Math.max(statusStage[game.status], ...entries.map((e) => railIndex(e.data.stage)))
+  : -1;
+
+const steps = RAIL_STAGES.map((stage, i) => ({
+  stage,
+  state: current < 0 ? 'open' : i < current ? 'done' : i === current ? 'now' : 'next',
+  // oldest first inside a stage, so the column reads top-down in time order
+  entries: entries.filter((e) => railIndex(e.data.stage) === i).reverse(),
+}));
+const glyphOf = (e: DevlogEntry) =>
+  e.data.glyph ?? e.data.title.replace(/[^A-Za-z0-9]/g, '').charAt(0).toUpperCase();
+---
+
+<ol class:list={['rail', { 'rail--compact': compact }]} aria-label={`${game?.title ?? 'Studio'} lifecycle`}>
+  {steps.map(({ stage, state, entries }) => (
+    <li class={`rail__step is-${state}`} aria-current={state === 'now' ? 'step' : undefined}>
+      <div class="rail__head">
+        <span class="rail__dot" aria-hidden="true"></span>
+        <span class="rail__name">{stage}</span>
+        {state === 'now' && <span class="rail__now">Now</span>}
+      </div>
+      {!game && !compact && <p class="rail__note">{STAGE_NOTES[stage]}</p>}
+
+      {entries.length > 0 ? (
+        <ul class="rail__entries">
+          {entries.map((e) => (
+            <li>
+              <a class="rail-entry" href={`/devlog/${e.slug}/`} style={`--g1:${e.data.g1}; --g2:${e.data.g2};`}>
+                {!compact && (
+                  <span class="rail-entry__thumb">
+                    {e.data.cover ? (
+                      <img src={e.data.cover} alt="" loading="lazy" decoding="async" />
+                    ) : (
+                      <span aria-hidden="true">{glyphOf(e)}</span>
+                    )}
+                  </span>
+                )}
+                <span class="rail-entry__body">
+                  <time class="mono" datetime={e.data.pubDate.toISOString()}>{fmtDate(e.data.pubDate)}</time>
+                  <span class="rail-entry__title">{e.data.title}</span>
+                </span>
+                {!compact && e.data.gallery.length > 0 && (
+                  <span class="rail-entry__gallery" aria-hidden="true">
+                    {e.data.gallery.slice(0, 3).map((g) => <img src={g.src} alt="" loading="lazy" decoding="async" />)}
+                    {e.data.gallery.length > 3 && <span>+{e.data.gallery.length - 3}</span>}
+                  </span>
+                )}
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        !compact && <p class="rail__empty">{state === 'next' ? 'Coming up' : 'No log yet'}</p>
+      )}
+    </li>
+  ))}
+</ol>

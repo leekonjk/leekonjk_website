@@ -1,12 +1,12 @@
 ---
-// One devlog card, two shapes:
+// One blog/devlog card, two shapes:
 //   <PostCard post={p} />           → grid card (cover on top)
 //   <PostCard post={p} featured />  → large horizontal lead story
 import Icon from './Icon.astro';
-import { readingTime, fmtDate, type Post } from '../blog';
+import { readingTime, fmtDate, entryPath, entryLabel, type Entry } from '../blog';
 
 interface Props {
-  post: Post;
+  post: Entry;
   featured?: boolean;
   /** Heading level — h2 on the blog index lead, h3 everywhere else. */
   as?: 'h2' | 'h3';
@@ -14,14 +14,15 @@ interface Props {
 const { post, featured = false, as: Heading = 'h3' } = Astro.props;
 const { data } = post;
 const mins = readingTime(post.body);
+const label = entryLabel(post);
 const glyph = data.glyph ?? data.title.replace(/[^A-Za-z0-9]/g, '').charAt(0).toUpperCase();
 ---
 
 <a
-  href={`/blog/${post.slug}/`}
+  href={entryPath(post)}
   class:list={['post-card', { 'post-card--featured': featured }]}
   data-reveal
-  data-category={data.category}
+  data-category={label}
   style={`--g1:${data.g1}; --g2:${data.g2};`}
 >
   <div class:list={['post-card__cover', { 'post-card__cover--art': data.cover }]}>
@@ -30,7 +31,7 @@ const glyph = data.glyph ?? data.title.replace(/[^A-Za-z0-9]/g, '').charAt(0).to
     ) : (
       <span class="post-card__glyph" aria-hidden="true">{glyph}</span>
     )}
-    <span class="post-card__chip">{data.category}</span>
+    <span class="post-card__chip">{label}</span>
   </div>
   <div class="post-card__body">
     <div class="post-card__meta mono">

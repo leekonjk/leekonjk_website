@@ -3,7 +3,8 @@ title: "Grey boxes first: how we prototype"
 description: "Before a single polished asset exists, the game has to be fun with cubes. Here's the prototyping loop we run on every new idea."
 pubDate: 2026-07-02
 author: "Leekon Studio"
-category: "Devlog"
+game: "studio"
+stage: "Prototype"
 tags: ["devlog", "process", "prototyping", "game design"]
 g1: "#2f5c3a"
 g2: "#1d2f4a"

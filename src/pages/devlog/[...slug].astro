@@ -1,0 +1,15 @@
+---
+import PostPage from '../../components/PostPage.astro';
+import { getDevlog, relatedPosts } from '../../blog';
+
+export async function getStaticPaths() {
+  const entries = await getDevlog();
+  return entries.map((post, i) => ({
+    params: { slug: post.slug },
+    // entries are newest-first: "newer" is the previous index, "older" the next
+    props: { post, newer: entries[i - 1], older: entries[i + 1], related: relatedPosts(post, entries) },
+  }));
+}
+---
+
+<PostPage {...Astro.props} />

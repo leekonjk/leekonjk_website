@@ -35,11 +35,15 @@ slug:
   clean_accents: true
   sanitize_replacement: "-"
 
+
+# Two collections share the same SEO fields (YAML anchors: &name defines, *name reuses).
+#   Blog articles  → src/content/blog   → leekon.studio/blog/…   (guides, business, studio notes)
+#   Devlog entries → src/content/devlog → leekon.studio/devlog/… (a game's journey, stage by stage)
 collections:
   - name: "blog"
-    label: "Devlog posts"
-    label_singular: "Post"
-    description: "Write, preview and publish devlog posts. Aim for a fully green SEO checklist in the preview pane before sending a post to review."
+    label: "Blog articles"
+    label_singular: "Article"
+    description: "Guides, business and studio articles. Game-by-game updates go in Devlog entries. Aim for a fully green SEO checklist before sending to review."
     folder: "src/content/blog"
     create: true
     slug: "{{slug}}"                  # URL is built from the title — keep titles short and keyword-led
@@ -53,31 +57,36 @@ collections:
       - { label: "Category", field: "category" }
     fields:
       # ── SEO ──────────────────────────────────────────────
-      - label: "Focus keyword"
+      - &focusKeyword
+        label: "Focus keyword"
         name: "focusKeyword"
         widget: "string"
         required: false
         hint: "The one search phrase this post should rank for, e.g. “indie unity game studio” or “unity mobile optimization”. The checker scores the post against it. Not shown on the site."
-      - label: "Title (H1)"
+      - &title
+        label: "Title (H1)"
         name: "title"
         widget: "string"
         pattern: ["^.{10,70}$", "Keep the title between 10 and 70 characters."]
-        hint: "Put the focus keyword near the start. This also becomes the URL (leekon.studio/blog/your-title) — it can't change after the first save, so pick it carefully."
-      - label: "SEO title"
+        hint: "Put the focus keyword near the start. This also becomes the URL — it can't change after the first save, so pick it carefully."
+      - &seoTitle
+        label: "SEO title"
         name: "seoTitle"
         widget: "string"
         required: false
         pattern: ["^.{0,60}$", "Google cuts titles after ~60 characters."]
-        hint: "Overrides the browser/Google title. Leave empty to use “Title — Leekon Studio Devlog”."
-      - label: "Meta description"
+        hint: "Overrides the browser/Google title. Leave empty to use “Title — Leekon Studio Blog/Devlog” — fill it in if the checklist says the search title is too long."
+      - &description
+        label: "Meta description"
         name: "description"
         widget: "text"
         pattern: ["^[\\s\\S]{70,160}$", "Write 70–160 characters (120–160 is ideal)."]
         hint: "The grey text under your link in Google. Include the focus keyword and a reason to click. 120–160 characters."
 
       # ── Publishing ───────────────────────────────────────
-      - { label: "Publish date", name: "pubDate", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
-      - label: "Updated date"
+      - &pubDate { label: "Publish date", name: "pubDate", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+      - &updatedDate
+        label: "Updated date"
         name: "updatedDate"
         widget: "datetime"
         format: "YYYY-MM-DD"
@@ -85,41 +94,46 @@ collections:
         time_format: false
         required: false
         hint: "Set this when you meaningfully refresh an old post — Google rewards updated content."
-      - { label: "Author", name: "author", widget: "string", default: "Leekon Studio" }
-      - { label: "Category", name: "category", widget: "select", options: ["Devlog", "Guides", "Business", "Studio"], default: "Devlog" }
-      - label: "Tags"
+      - &author { label: "Author", name: "author", widget: "string", default: "Leekon Studio" }
+      - { label: "Category", name: "category", widget: "select", options: ["Guides", "Business", "Studio"], default: "Studio" }
+      - &tags
+        label: "Tags"
         name: "tags"
         widget: "list"
         default: []
         required: false
         hint: "3–6 lowercase tags, reuse existing ones: unity, indie games, indie game studio, game design, devlog, mobile games, optimization, pc games, co-op games."
       - { label: "Featured (lead story on /blog)", name: "featured", widget: "boolean", default: false, required: false }
-      - label: "Hide from Google (noindex)"
+      - &noindex
+        label: "Hide from Google (noindex)"
         name: "noindex"
         widget: "boolean"
         default: false
         required: false
         hint: "Only for short announcements or thin posts you don't want in search results."
-      - { label: "Draft (hidden on the site)", name: "draft", widget: "boolean", default: false }
+      - &draft { label: "Draft (hidden on the site)", name: "draft", widget: "boolean", default: false }
 
       # ── Images ───────────────────────────────────────────
-      - label: "Cover image"
+      - &cover
+        label: "Cover image"
         name: "cover"
         widget: "image"
         required: false
         hint: "1200×630 JPG or WebP, under ~300 KB. Used on the card and when the post is shared."
-      - label: "Cover alt text"
+      - &coverAlt
+        label: "Cover alt text"
         name: "coverAlt"
         widget: "string"
         required: false
         hint: "Required if you add a cover. Describe the image in plain words; mention the game name where relevant."
-      - { label: "Placeholder colour 1", name: "g1", widget: "color", default: "#5c2a1f", required: false }
-      - { label: "Placeholder colour 2", name: "g2", widget: "color", default: "#1d2a4a", required: false }
-      - { label: "Placeholder glyph", name: "glyph", widget: "string", required: false, hint: "One letter shown on the card when there's no cover." }
+      - &g1 { label: "Placeholder colour 1", name: "g1", widget: "color", default: "#5c2a1f", required: false }
+      - &g2 { label: "Placeholder colour 2", name: "g2", widget: "color", default: "#1d2a4a", required: false }
+      - &glyph { label: "Placeholder glyph", name: "glyph", widget: "string", required: false, hint: "One letter shown on the card when there's no cover." }
       - { label: "About game (adds a 'play it' box)", name: "game", widget: "select", options: ["layerfall", "void-drift", "emberfall", "lumen", "gridlock", "nova-post"], required: false }
 
       # ── Content ──────────────────────────────────────────
-      - label: "FAQ (shows as Google rich result)"
+      - &faqs
+        label: "FAQ (shows as Google rich result)"
         name: "faqs"
         widget: "list"
         required: false
@@ -149,3 +163,94 @@ collections:
           ## What's next
 
           Close with what's coming, and point readers somewhere: [play our games](/work/) or [start a project](/contact/).
+
+  - name: "devlog"
+    label: "Devlog entries"
+    label_singular: "Devlog entry"
+    description: "One update on one game, pinned to the lifecycle stage it happened in (Idea → Prototype → Production → Polish → Launch). Shows on /devlog/ and on the game's page."
+    folder: "src/content/devlog"
+    media_folder: "/public/uploads/devlog"
+    public_folder: "/uploads/devlog"
+    create: true
+    slug: "{{slug}}"
+    preview_path: "devlog/{{slug}}/"
+    summary: "{{game}} · {{stage}} — {{title}}"
+    sortable_fields: ["pubDate", "title", "game", "stage"]
+    view_filters:
+      - { label: "Drafts", field: "draft", pattern: true }
+    view_groups:
+      - { label: "Game", field: "game" }
+      - { label: "Stage", field: "stage" }
+    fields:
+      - *focusKeyword
+      - *title
+      - *seoTitle
+      - *description
+
+      # ── Where it sits on the timeline ────────────────────
+      - label: "Game"
+        name: "game"
+        widget: "select"
+        options:
+          - { label: "Studio process (all games)", value: "studio" }
+          - { label: "Layerfall", value: "layerfall" }
+          - { label: "Void Drift", value: "void-drift" }
+          - { label: "Emberfall", value: "emberfall" }
+          - { label: "Lumen", value: "lumen" }
+          - { label: "Gridlock", value: "gridlock" }
+          - { label: "Nova Post", value: "nova-post" }
+        hint: "Which game's timeline this entry goes on. Pick “Studio process” for notes about how you make every game."
+      - label: "Stage"
+        name: "stage"
+        widget: "select"
+        options: ["Idea", "Prototype", "Production", "Polish", "Launch", "Post-launch"]
+        default: "Production"
+        hint: "Where the game was when this happened. The newest stage becomes the game's “Now” marker on /devlog/."
+
+      - *pubDate
+      - *updatedDate
+      - *author
+      - *tags
+      - *noindex
+      - *draft
+
+      # ── Images ───────────────────────────────────────────
+      - *cover
+      - *coverAlt
+      - label: "Gallery"
+        name: "gallery"
+        widget: "list"
+        required: false
+        hint: "Screenshots, concept art or GIFs from this stage. The first 3 show as thumbnails on the timeline."
+        fields:
+          - { label: "Image", name: "src", widget: "image" }
+          - { label: "Alt text", name: "alt", widget: "string", hint: "Describe what's in the picture." }
+          - { label: "Caption", name: "caption", widget: "string", required: false }
+      - *g1
+      - *g2
+      - *glyph
+
+      # ── Content ──────────────────────────────────────────
+      - *faqs
+      - label: "Body"
+        name: "body"
+        widget: "markdown"
+        hint: "Start with ## for section headings. Show the work: what you built, what you cut, what you learned. Link to the game page and 1+ outside source."
+        default: |
+          Open with where the game is right now and what this update is about, in 2–3 sentences.
+
+          ## What we built
+
+          The feature, mechanic or content from this stage. Add screenshots to the Gallery below.
+
+          ## What we cut or changed
+
+          Decisions, playtest results, things that didn't work.
+
+          ## What we learned
+
+          The takeaway another Unity developer could use.
+
+          ## What's next
+
+          The next milestone on the road to launch. Link to the [game page](/work/) or [the rest of the devlog](/devlog/).

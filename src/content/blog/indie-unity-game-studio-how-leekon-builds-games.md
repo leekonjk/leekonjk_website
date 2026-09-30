@@ -50,7 +50,7 @@ Every Leekon game starts as a scene full of grey cubes. No art, no sound, no men
 
 This is the most important habit we have. Polished art makes an average mechanic *feel* better in a playtest, and that false signal can cost months. With cubes there's nowhere for boredom to hide: if people replay the loop without being asked, we've found something. If they reach for their phone, we haven't, and it only cost us a week to find out.
 
-We wrote about this loop in detail in [Grey boxes first: how we prototype](/blog/finding-the-fun/).
+We wrote about this loop in detail in [Grey boxes first: how we prototype](/devlog/finding-the-fun/).
 
 ## Step 2: playable every week
 

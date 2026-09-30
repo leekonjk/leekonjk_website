@@ -40,10 +40,16 @@
             .replace(/[#>*_`~|-]/g, ' ');
         };
 
-        function checks(d, url) {
+        // "blog" or "devlog" — matches the site's URL and default <title> suffix.
+        var sectionOf = function (props) { return props.collection.get('name'); };
+        var searchTitle = function (d, section) {
+          return d.seoTitle || (d.title || 'Post title') + (section === 'devlog' ? ' — Leekon Studio Devlog' : ' — Leekon Studio Blog');
+        };
+
+        function checks(d, url, section) {
           var kw = String(d.focusKeyword || '').trim().toLowerCase();
           var title = d.title || '';
-          var seoTitle = d.seoTitle || title + ' — Leekon Studio Devlog';
+          var seoTitle = searchTitle(d, section);
           var desc = String(d.description || '').trim();
           var body = String(d.body || '');
           var text = plain(body);
@@ -79,18 +85,19 @@
           var d = entry && entry.toJS ? entry.toJS() : {};
           // Saved posts keep their filename as the URL; new ones get it from the title.
           var url = props.entry.get('slug') || slugify(d.title);
-          var list = checks(d, url);
+          var section = sectionOf(props);
+          var list = checks(d, url, section);
           var passed = list.filter(function (c) { return c.ok; }).length;
           var score = Math.round((passed / list.length) * 100);
           var grade = score >= 85 ? 'good' : score >= 60 ? 'ok' : 'bad';
-          var seoTitle = d.seoTitle || (d.title || 'Post title') + ' — Leekon Studio Devlog';
+          var seoTitle = searchTitle(d, section);
           var cover = d.cover ? props.getAsset(d.cover) : null;
 
           return h('div', { className: 'seo' },
             h('section', { className: 'panel' },
               h('p', { className: 'eyebrow' }, 'Google preview'),
               h('div', { className: 'serp' },
-                h('p', { className: 'serp-url' }, SITE + ' › blog › ' + (url || 'your-post')),
+                h('p', { className: 'serp-url' }, SITE + ' › ' + section + ' › ' + (url || 'your-post')),
                 h('p', { className: 'serp-title' }, clip(seoTitle, 60)),
                 h('p', { className: 'serp-desc' }, clip(d.description || 'Add a meta description…', 160))
               )
@@ -124,6 +131,7 @@
         }
 
         CMS.registerPreviewTemplate('blog', SeoPreview);
+        CMS.registerPreviewTemplate('devlog', SeoPreview);
         CMS.registerPreviewStyle(
           [
             'body{margin:0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1f1f1f;background:#f6f6f4}',

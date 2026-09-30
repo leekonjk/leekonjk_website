@@ -10,14 +10,14 @@ import HeroArt from '../components/HeroArt.astro';
 import ServiceArt from '../components/ServiceArt.astro';
 import LoopArt from '../components/LoopArt.astro';
 import ControllerArt from '../components/ControllerArt.astro';
-import { getPosts } from '../blog';
+import { getAllEntries } from '../blog';
 import { services, games, stats, techMarquee, showreel, siteTour } from '../data';
 import { videoObjectLd } from '../seo';
 
 const featured = games[0];
 const rest = games.slice(1);
 
-const posts = (await getPosts()).slice(0, 3);
+const posts = (await getAllEntries()).slice(0, 3);
 ---
 
 <BaseLayout jsonLd={[videoObjectLd(showreel, '/', 'showreel'), videoObjectLd(siteTour, '/', 'site-tour')]}>
@@ -223,10 +223,13 @@ const posts = (await getPosts()).slice(0, 3);
   <section class="section" style="padding-top: 0;">
     <div class="wrap">
       <div class="sec-head" data-reveal>
-        <p class="eyebrow">From the devlog</p>
+        <p class="eyebrow">From the blog &amp; devlog</p>
         <div class="sec-head__row">
           <h2>Field notes</h2>
-          <a href="/blog/" class="link">All entries</a>
+          <span class="sec-head__links">
+            <a href="/blog/" class="link">Blog</a>
+            <a href="/devlog/" class="link">Devlog</a>
+          </span>
         </div>
       </div>
       <div class="post-grid">
