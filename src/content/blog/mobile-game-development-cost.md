@@ -83,7 +83,7 @@ Development is only part of the bill. Plan for these too:
 
 ## How to spend less without shipping less
 
-1. **Prototype first.** A two-to-four-week prototype tells you whether the core mechanic is fun before you pay for art. We wrote about exactly how we do it in [Grey boxes first: how we prototype](/blog/finding-the-fun/).
+1. **Prototype first.** A two-to-four-week prototype tells you whether the core mechanic is fun before you pay for art. We wrote about exactly how we do it in [Grey boxes first: how we prototype](/devlog/finding-the-fun/).
 2. **Cut features, not quality.** Launch with the core loop and one retention feature. Add the rest when real players ask for it.
 3. **Choose an art style you can scale.** Stylised beats realistic on budget, performance and consistency.
 4. **Use one codebase.** An engine like Unity ships Android and iOS from the same project, so you are not paying for two native apps.

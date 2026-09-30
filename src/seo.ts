@@ -173,16 +173,19 @@ export function blogPostingLd(post: {
   cover?: string;
   /** Estimated reading time in minutes. */
   minutes?: number;
-  /** Slug of the game the post is about. */
+  /** Slug of the game the post is about (must have a /games/ page). */
   game?: string;
+  /** Which section the post lives in — sets its URL. */
+  section?: 'blog' | 'devlog';
 }) {
+  const url = pageUrl(`/${post.section ?? 'blog'}/${post.slug}`);
   return {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: post.title,
     description: post.description,
-    url: pageUrl(`/blog/${post.slug}`),
-    mainEntityOfPage: pageUrl(`/blog/${post.slug}`),
+    url,
+    mainEntityOfPage: url,
     image: abs(post.cover ?? DEFAULT_OG_IMAGE),
     datePublished: post.pubDate.toISOString(),
     dateModified: (post.updatedDate ?? post.pubDate).toISOString(),

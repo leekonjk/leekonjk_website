@@ -3,9 +3,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { games, statusLabel, badgeClass } from '../../data';
 import { breadcrumbLd, videoGameLd } from '../../seo';
 import PostCard from '../../components/PostCard.astro';
+import StageRail from '../../components/StageRail.astro';
 import GameCoverArt from '../../components/GameCoverArt.astro';
 import { hasCoverArt } from '../../gameArt';
-import { getPosts } from '../../blog';
+import { getPosts, getDevlog } from '../../blog';
 
 export function getStaticPaths() {
   return games.map((game, i) => ({
@@ -19,7 +20,8 @@ export function getStaticPaths() {
 }
 
 const { game, prev, next } = Astro.props;
-const devlog = (await getPosts()).filter((p) => p.data.game === game.slug);
+const devlog = (await getDevlog()).filter((p) => p.data.game === game.slug);
+const articles = (await getPosts()).filter((p) => p.data.game === game.slug);
 ---
 
 <BaseLayout
@@ -129,22 +131,25 @@ const devlog = (await getPosts()).filter((p) => p.data.game === game.slug);
   </section>
 
   <!-- PAGER -->
-  {devlog.length > 0 && (
-    <section class="section" style="padding-top: 0;">
-      <div class="wrap">
-        <div class="sec-head" data-reveal>
-          <p class="eyebrow">Devlog</p>
-          <div class="sec-head__row">
-            <h2>Behind {game.title}</h2>
-            <a href="/blog/" class="link">All entries</a>
-          </div>
-        </div>
-        <div class="post-grid">
-          {devlog.map((p) => <PostCard post={p} />)}
+  <section class="section" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">Devlog</p>
+        <div class="sec-head__row">
+          <h2>Behind {game.title}</h2>
+          <a href={`/devlog/#${game.slug}`} class="link">Full timeline</a>
         </div>
       </div>
-    </section>
-  )}
+      <div class="track" data-reveal>
+        <StageRail game={game} entries={devlog} compact />
+      </div>
+      {articles.length > 0 && (
+        <div class="post-grid" style="margin-top: clamp(1.5rem, 3vw, 2rem);">
+          {articles.map((p) => <PostCard post={p} />)}
+        </div>
+      )}
+    </div>
+  </section>
 
   <section style="padding-bottom: var(--section);">
     <div class="wrap">

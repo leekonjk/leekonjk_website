@@ -1,0 +1,8 @@
+{
+  "redirects": [
+    { "source": "/blog/finding-the-fun", "destination": "/devlog/finding-the-fun/", "permanent": true },
+    { "source": "/blog/finding-the-fun/", "destination": "/devlog/finding-the-fun/", "permanent": true },
+    { "source": "/blog/layerfall-co-op-extraction-devlog", "destination": "/devlog/layerfall-co-op-extraction-devlog/", "permanent": true },
+    { "source": "/blog/layerfall-co-op-extraction-devlog/", "destination": "/devlog/layerfall-co-op-extraction-devlog/", "permanent": true }
+  ]
+}

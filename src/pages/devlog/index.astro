@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import RssSubscribe from '../../components/RssSubscribe.astro';
+import StageRail from '../../components/StageRail.astro';
+import { getDevlog } from '../../blog';
+import { games, statusLabel, badgeClass } from '../../data';
+import { breadcrumbLd, pageUrl } from '../../seo';
+
+const entries = await getDevlog();
+const studio = entries.filter((e) => e.data.game === 'studio');
+// Every game gets a track; the ones with logged entries come first.
+const tracks = games
+  .map((game) => ({ game, entries: entries.filter((e) => e.data.game === game.slug) }))
+  .sort((a, b) => Number(b.entries.length > 0) - Number(a.entries.length > 0));
+---
+
+<BaseLayout
+  title="Indie Game Devlog — How We Make Unity Games | Leekon Studio"
+  description="The Leekon Studio devlog: follow each of our Unity games from idea to prototype, production, polish and launch, with notes and screenshots from every stage."
+  jsonLd={[
+    breadcrumbLd([{ name: 'Devlog', path: '/devlog' }]),
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Blog',
+      name: 'Leekon Studio Devlog',
+      url: pageUrl('/devlog'),
+      blogPost: entries.map((e) => ({
+        '@type': 'BlogPosting',
+        headline: e.data.title,
+        url: pageUrl(`/devlog/${e.slug}`),
+        datePublished: e.data.pubDate.toISOString(),
+      })),
+    },
+  ]}
+>
+  <section class="section page-head">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>Devlog</p>
+      <div class="page-head__row">
+        <h1 class="display" data-reveal>
+          From idea <span class="grad-text">to launch</span>
+        </h1>
+        <a href="#subscribe" class="link" data-reveal>Subscribe via RSS</a>
+      </div>
+      <p class="lead" data-reveal>
+        Every Leekon game walks the same road: idea, prototype, production,
+        polish, launch. Follow each one along the way — what we built, what we
+        cut, and what it looked like at every stage.
+      </p>
+    </div>
+  </section>
+
+  <section style="padding-bottom: var(--section);">
+    <div class="wrap devlog-tracks">
+      <article class="track" data-reveal>
+        <header class="track__head">
+          <div>
+            <p class="mono">How we make every game</p>
+            <h2 class="track__title">The Leekon process</h2>
+          </div>
+          <a href="/about/" class="link">About the studio</a>
+        </header>
+        <StageRail entries={studio} />
+      </article>
+
+      {tracks.map(({ game, entries }) => (
+        <article class="track" id={game.slug} data-reveal style={`--g1:${game.g1}; --g2:${game.g2};`}>
+          <header class="track__head">
+            <div>
+              <p class="mono">{game.genre} · {game.platforms.join(' / ')}</p>
+              <h2 class="track__title">{game.title}</h2>
+            </div>
+            <div class="track__side">
+              <span class={`badge ${badgeClass[game.status]}`}>
+                <span class="dot" aria-hidden="true"></span>{statusLabel[game.status]}
+              </span>
+              <a href={`/games/${game.slug}/`} class="link">Game page</a>
+            </div>
+          </header>
+          <StageRail game={game} entries={entries} />
+        </article>
+      ))}
+
+      <div id="subscribe" class="blog-subscribe">
+        <RssSubscribe />
+      </div>
+    </div>
+  </section>
+
+  <section class="section panel-ink">
+    <div class="wrap">
+      <div class="cta-block cta-block--split" data-reveal>
+        <div>
+          <p class="eyebrow">Building something?</p>
+          <h2>Put this process on your game.</h2>
+        </div>
+        <div class="cta-block__side">
+          <p class="muted" style="max-width: 40ch;">
+            The same prototype-first pipeline is how we build games for other
+            teams. Tell us what you're making.
+          </p>
+          <a href="/contact/" class="btn">Start a project <Icon name="arrow" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

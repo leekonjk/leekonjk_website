@@ -3,9 +3,9 @@ title: "Layerfall devlog: designing a co-op dungeon extraction game"
 description: "How we're building Layerfall, a co-op extraction game for up to four players — one rule, stacked dungeon layers, and a torch that decides how brave you feel."
 pubDate: 2026-09-22
 author: "Leekon Studio"
-category: "Devlog"
 tags: ["layerfall", "co-op games", "extraction games", "indie games", "game design", "pc games"]
 game: "layerfall"
+stage: "Production"
 cover: "/games/layerfall/key-art.webp"
 coverAlt: "Layerfall key art: climbers raiding glowing treasure chests in a dark dungeon"
 g1: "#8a5a1c"
@@ -65,6 +65,6 @@ It also means a bad run never feels completely wasted. The dungeon remembers wha
 
 ## What we're working on now
 
-Layerfall is **in development for PC**. Right now our focus is the part everything else depends on: making the push-or-pull decision feel tense on every layer, and making co-op runs readable and fair when things go wrong. The same grey-box-first approach we describe in [how we prototype](/blog/finding-the-fun/) is what got the core loop here.
+Layerfall is **in development for PC**. Right now our focus is the part everything else depends on: making the push-or-pull decision feel tense on every layer, and making co-op runs readable and fair when things go wrong. The same grey-box-first approach we describe in [how we prototype](/devlog/finding-the-fun/) is what got the core loop here.
 
 If co-op extraction is your kind of game, the best way to follow along is the [Layerfall page on itch.io](https://leekonjk.itch.io/layerfall) — that's where builds and updates land first. You can also see screenshots and the full feature list on the [Layerfall game page](/games/layerfall/).
