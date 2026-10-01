@@ -184,7 +184,40 @@ public class IdleState : IState
 }
 ```
 
-The `PlayerController` creates the states once in `Awake`, calls `Machine.ChangeState(Idle)` and then just runs `Machine.Tick()` in `Update`.
+The `PlayerController` owns the machine. It creates each state once, starts in idle, and then only ticks the current state:
+
+```csharp
+using UnityEngine;
+
+public class PlayerController : MonoBehaviour
+{
+    [SerializeField] Animator animator;
+
+    public Animator Animator => animator;
+    public StateMachine Machine { get; private set; }
+
+    public IState Idle { get; private set; }
+    public IState Run { get; private set; }
+    public IState Jump { get; private set; }
+
+    public float MoveInput => Input.GetAxisRaw("Horizontal");
+    public bool JumpPressed => Input.GetButtonDown("Jump");
+
+    void Awake()
+    {
+        Machine = new StateMachine();
+        Idle = new IdleState(this);
+        Run = new RunState(this);   // written the same way as IdleState
+        Jump = new JumpState(this);
+    }
+
+    void Start() => Machine.ChangeState(Idle);
+
+    void Update() => Machine.Tick();
+}
+```
+
+This example reads input with Unity's classic Input Manager. If your project uses the new Input System package, read the same two values from your input actions instead.
 
 The same structure works for enemy AI (patrol, chase, attack) and for the whole game (menu, playing, paused, game over).
 
@@ -223,6 +256,47 @@ public class BulletSpawner : MonoBehaviour
         Bullet bullet = pool.Get();
         bullet.transform.SetPositionAndRotation(position, rotation);
         bullet.Init(pool); // the bullet calls pool.Release(this) when it hits or times out
+    }
+}
+```
+
+The bullet keeps a reference to its pool and returns itself when its lifetime ends:
+
+```csharp
+using UnityEngine;
+using UnityEngine.Pool;
+
+public class Bullet : MonoBehaviour
+{
+    [SerializeField] float speed = 20f;
+    [SerializeField] float lifetime = 2f;
+
+    IObjectPool<Bullet> pool;
+    float timer;
+    bool released;
+
+    public void Init(IObjectPool<Bullet> owner)
+    {
+        pool = owner;
+        timer = lifetime;   // reset state every time it leaves the pool
+        released = false;
+    }
+
+    void Update()
+    {
+        transform.Translate(Vector3.forward * speed * Time.deltaTime);
+
+        timer -= Time.deltaTime;
+        if (timer <= 0f) Release();
+    }
+
+    void OnTriggerEnter(Collider other) => Release();
+
+    void Release()
+    {
+        if (released) return;   // releasing twice throws an error
+        released = true;
+        pool.Release(this);
     }
 }
 ```
@@ -310,7 +384,7 @@ public class EnemyFactory : MonoBehaviour
 }
 ```
 
-Later you can make the factory pull from an object pool, and nothing that calls `Create` has to change.
+`Enemy` here is your own enemy script on each prefab. Later you can make the factory pull from an object pool, and nothing that calls `Create` has to change.
 
 **Watch out:** if you only ever spawn one kind of thing from one place, a factory adds nothing.
 
