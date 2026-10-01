@@ -20,6 +20,7 @@ export const SAME_AS = [
   'https://leekonjk.itch.io',
   'https://github.com/leekonjk',
   'https://www.instagram.com/leekon.studio/',
+  'https://www.linkedin.com/company/leekon-studio/',
 ];
 
 /** The person behind the studio — shown on the About page and in the Organization schema. */
