@@ -1,69 +1,21 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import HeroCanvas from '../components/HeroCanvas.astro';
+import GameWorld from '../components/GameWorld.astro';
 import Icon from '../components/Icon.astro';
-import GameCard from '../components/GameCard.astro';
 import PostCard from '../components/PostCard.astro';
-import WorkModels from '../components/WorkModels.astro';
-import SiteTour from '../components/SiteTour.astro';
-import HeroArt from '../components/HeroArt.astro';
 import ServiceArt from '../components/ServiceArt.astro';
 import LoopArt from '../components/LoopArt.astro';
 import ControllerArt from '../components/ControllerArt.astro';
 import { getAllEntries } from '../blog';
-import { services, games, stats, techMarquee, showreel, siteTour } from '../data';
+import { services, stats, techMarquee, showreel } from '../data';
 import { videoObjectLd } from '../seo';
-
-const featured = games[0];
-const rest = games.slice(1);
 
 const posts = (await getAllEntries()).slice(0, 3);
 ---
 
-<BaseLayout jsonLd={[videoObjectLd(showreel, '/', 'showreel'), videoObjectLd(siteTour, '/', 'site-tour')]}>
+<BaseLayout jsonLd={[videoObjectLd(showreel, '/', 'showreel')]}>
   <!-- HERO -->
-  <section class="hero">
-    <HeroCanvas />
-    <div class="orb orb--1" aria-hidden="true"></div>
-    <div class="orb orb--2" aria-hidden="true"></div>
-    <div class="wrap hero__grid corners">
-      <span class="corner corner--tl" aria-hidden="true">+</span>
-      <span class="corner corner--tr" aria-hidden="true">+</span>
-      <span class="corner corner--bl" aria-hidden="true">+</span>
-      <span class="corner corner--br" aria-hidden="true">+</span>
-
-      <div class="hero__top">
-        <p class="eyebrow">Leekon Studio — indie Unity game studio in Pakistan</p>
-        <p class="status"><span class="dot" aria-hidden="true"></span> Open for projects — Q3 2026</p>
-      </div>
-      <h1 class="hero__title">
-        <span class="sr-only">Leekon Studio, an indie Unity game studio in Pakistan: </span>
-        <span class="hero__line"><span>We make</span></span>
-        <span class="hero__line"><span class="grad-text">games</span></span>
-        <span class="hero__line"><span class="out">worth finishing.</span></span>
-      </h1>
-      <div class="hero__art"><HeroArt /></div>
-      <div class="hero__actions" data-reveal>
-        <a href="/work/" class="btn">Play our games <Icon name="play" /></a>
-        <a href="/contact/" class="btn btn--ghost">Start a project <Icon name="arrow" /></a>
-      </div>
-      <div class="hero__meta">
-        <p class="hero__statement" data-reveal>
-          Leekon is a small indie <em>Unity</em> game studio building original games — and a
-          hired hand for teams who need one. We find the fun first, then build
-          it to last.
-        </p>
-        <div class="meta-block" data-reveal>
-          <span class="mono">Based in</span>
-          <p><a href="/game-studio-pakistan/">Islamabad, Pakistan</a><br />Shipping worldwide</p>
-        </div>
-        <div class="meta-block" data-reveal>
-          <span class="mono">Stack</span>
-          <p>Unity / C#<br />Mobile · PC · Web</p>
-        </div>
-      </div>
-    </div>
-  </section>
+  <GameWorld />
 
   <!-- TECH MARQUEE -->
   <div class="marquee" aria-hidden="true">
@@ -111,38 +63,6 @@ const posts = (await getAllEntries()).slice(0, 3);
     </div>
   </section>
 
-  <!-- GAMES -->
-  <section class="section" id="games" style="padding-top: 0;">
-    <div class="wrap">
-      <div class="sec-head" data-reveal>
-        <p class="eyebrow">Selected titles</p>
-        <div class="sec-head__row">
-          <h2>Games from our indie Unity studio</h2>
-          <a href="/work/" class="link">Full catalogue</a>
-        </div>
-      </div>
-
-      <!-- featured title -->
-      <div class="games--featured" style="margin-bottom: clamp(1.2rem, 2.5vw, 1.8rem);">
-        <GameCard game={featured} featured />
-      </div>
-
-      <!-- secondary titles — swipeable rail -->
-      <div class="shelf" data-rail>
-        <div class="shelf__head">
-          <span class="mono">More from the studio · {rest.length} titles</span>
-          <div class="shelf__nav">
-            <button class="shelf__btn" type="button" data-rail-prev aria-label="Previous games"><Icon name="chevronLeft" /></button>
-            <button class="shelf__btn" type="button" data-rail-next aria-label="Next games"><Icon name="chevron" /></button>
-          </div>
-        </div>
-        <div class="shelf__track" data-rail-track tabindex="0" aria-label="More games">
-          {rest.map((g) => <div class="shelf__item"><GameCard game={g} tags="genre" /></div>)}
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- SERVICES -->
   <section class="section" id="services" style="padding-top: 0;">
     <div class="wrap">
@@ -176,12 +96,6 @@ const posts = (await getAllEntries()).slice(0, 3);
       </div>
     </div>
   </section>
-
-  <!-- WORK MODELS -->
-  <WorkModels />
-
-  <!-- SITE TOUR (product film) -->
-  <SiteTour />
 
   <!-- STUDIO TEASER + STATS -->
   <section class="section">
@@ -232,7 +146,7 @@ const posts = (await getAllEntries()).slice(0, 3);
           </span>
         </div>
       </div>
-      <div class="post-grid">
+      <div class="post-grid post-grid--rail">
         {posts.map((p) => <PostCard post={p} />)}
       </div>
     </div>
@@ -301,11 +215,22 @@ const posts = (await getAllEntries()).slice(0, 3);
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) video.controls = true;
 
+    // Start buffering a screen before it arrives, so playback never opens on
+    // a stall; play only while it is really in view.
+    const near = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        video.preload = 'auto';
+        near.disconnect();
+      },
+      { rootMargin: '100% 0px' }
+    );
+    near.observe(video);
     new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          if (!reduced) video.play().catch(() => {});
-        } else {
+          if (!reduced && video.paused) video.play().catch(() => {});
+        } else if (!video.paused) {
           video.pause();
         }
       },
@@ -323,25 +248,4 @@ const posts = (await getAllEntries()).slice(0, 3);
     });
   };
   document.addEventListener('astro:page-load', bindReel);
-
-  // Games rail: arrow buttons scroll one card; disabled at either end.
-  const bindRail = () => {
-    document.querySelectorAll<HTMLElement>('[data-rail]').forEach((rail) => {
-      const track = rail.querySelector<HTMLElement>('[data-rail-track]');
-      const prev = rail.querySelector<HTMLButtonElement>('[data-rail-prev]');
-      const next = rail.querySelector<HTMLButtonElement>('[data-rail-next]');
-      if (!track || !prev || !next) return;
-      const step = () => (track.querySelector<HTMLElement>('.shelf__item')?.offsetWidth ?? 300) + 16;
-      const sync = () => {
-        prev.disabled = track.scrollLeft < 4;
-        next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4;
-      };
-      prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
-      next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
-      track.addEventListener('scroll', sync, { passive: true });
-      addEventListener('resize', sync);
-      sync();
-    });
-  };
-  document.addEventListener('astro:page-load', bindRail);
 </script>

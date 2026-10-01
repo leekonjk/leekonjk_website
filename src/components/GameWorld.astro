@@ -1,0 +1,752 @@
+---
+// Home hero + games tour over one 3D world (src/scripts/game-world.ts).
+// The stage pins while the section scrolls: first the hero over the wide
+// shot of the archipelago, then one stop per game as the camera flies to
+// its island and the game's card comes up. The markup is complete without
+// WebGL — the cards simply cross-fade over the painted sky.
+import Icon from './Icon.astro';
+import { games, statusLabel, badgeClass } from '../data';
+
+const world = games.map((g) => ({ slug: g.slug, title: g.title }));
+---
+
+<section class="world" data-world style={`--stops: ${games.length}`}>
+  <div class="world__stage">
+    <div class="world__sky" aria-hidden="true"></div>
+    <canvas class="world__canvas" aria-hidden="true" data-games={JSON.stringify(world)}></canvas>
+    <div class="world__scrim" aria-hidden="true"></div>
+
+    <div class="wrap world__hero" data-beat="0">
+      <p class="eyebrow">Leekon Studio — indie Unity game studio in Pakistan</p>
+      <h1 class="world__title">
+        <span class="sr-only">Leekon Studio, an indie Unity game studio in Pakistan: </span>
+        <span class="hero__line"><span>We make</span></span>
+        <span class="hero__line"><span class="grad-text">games</span></span>
+        <span class="hero__line"><span>worth finishing.</span></span>
+      </h1>
+      <p class="world__lede">
+        Six worlds and counting, built in Unity — our own games, and a hired
+        hand for teams who need one.
+      </p>
+      <div class="hero__actions world__actions">
+        <a href="/work/" class="btn">Play our games <Icon name="play" /></a>
+        <a href="/contact/" class="btn btn--ghost">Start a project <Icon name="arrow" /></a>
+      </div>
+      <p class="world__cue mono" aria-hidden="true"><span></span> Scroll to fly the worlds</p>
+    </div>
+
+    <div class="wrap world__cards">
+      {games.map((g, i) => (
+        <article class="world-card" data-beat={i + 1} aria-labelledby={`world-${g.slug}`}>
+          <p class="world-card__no mono">
+            <span>{g.no}</span> / {String(games.length).padStart(2, '0')} · {g.genre}
+          </p>
+          <h2 class="world-card__title" id={`world-${g.slug}`}>{g.title}</h2>
+          <p class="world-card__tagline">{g.tagline}</p>
+          <p class="world-card__blurb">{g.blurb}</p>
+          <div class="world-card__foot">
+            <span class={`badge ${badgeClass[g.status]}`}>
+              <span class="dot" aria-hidden="true"></span>{statusLabel[g.status]}
+            </span>
+            <span class="world-card__plat mono">{g.platforms.join(' · ')}</span>
+          </div>
+          <div class="world-card__actions">
+            <a href={`/games/${g.slug}/`} class="btn">View game <Icon name="arrow" /></a>
+            {g.storeUrl && (
+              <a href={g.storeUrl} class="btn btn--ghost" target="_blank" rel="noopener">{g.storeLabel ?? 'Play'} <Icon name="arrow" /></a>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="world__tabs" role="group" aria-label="Games">
+      {games.map((g, i) => (
+        <button type="button" class="world__tab" data-card={i}><span>{g.no}</span> {g.title}</button>
+      ))}
+    </div>
+    <button type="button" class="world__side world__side--prev" data-step="-1" aria-label="Previous game"><Icon name="chevronLeft" /></button>
+    <button type="button" class="world__side world__side--next" data-step="1" aria-label="Next game"><Icon name="chevron" /></button>
+
+    <div class="world__dots" role="group" aria-label="Choose a game">
+      <button type="button" class="world__arrow" data-step="-1" aria-label="Previous game"><Icon name="chevronLeft" /></button>
+      {games.map((g, i) => <button type="button" class="world__dot" data-card={i} aria-label={g.title}></button>)}
+      <button type="button" class="world__arrow" data-step="1" aria-label="Next game"><Icon name="chevron" /></button>
+    </div>
+
+    <nav class="world-map" aria-label="Game worlds">
+      <ol>
+        {games.map((g, i) => (
+          <li><button type="button" data-goto={i + 1}><span class="mono">{g.no}</span> {g.title}</button></li>
+        ))}
+      </ol>
+      <a class="world-map__all mono" href="/work/">All games</a>
+    </nav>
+  </div>
+</section>
+
+<style>
+  .world {
+    --header-h: 74px;
+    position: relative;
+    /* a full screen and a bit of scroll per game: unhurried, one flick is not three islands */
+    height: calc(100svh + var(--stops) * 115svh);
+    margin-top: calc(var(--header-h) * -1);
+    overflow: clip;
+  }
+  .world__stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+  }
+  .world__sky,
+  .world__canvas,
+  .world__scrim {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  /* first paint, and the no-WebGL world: the same sky the scene opens on */
+  .world__sky { background: linear-gradient(180deg, #5fb4e8 0%, #fbe3c4 62%, #5fd0d6 100%); }
+  :root:not([data-theme='light']) .world__sky { background: linear-gradient(180deg, #0b1240 0%, #8a3f7c 58%, #14286a 100%); }
+  .world__canvas { display: block; opacity: 0; transition: opacity 1s ease; }
+  .world[data-state='ready'] .world__canvas { opacity: 1; }
+
+  /* holds the copy off the scene: from the left on wide screens, from the
+     foot on tall ones */
+  .world__scrim {
+    pointer-events: none;
+    background:
+      linear-gradient(90deg, color-mix(in srgb, var(--bg) 82%, transparent) 0%, color-mix(in srgb, var(--bg) 40%, transparent) 36%, transparent 62%),
+      linear-gradient(180deg, color-mix(in srgb, var(--bg) 50%, transparent) 0%, transparent calc(var(--header-h) + 3rem));
+  }
+
+  /* ---- hero ---- */
+  .world__hero,
+  .world__cards {
+    position: absolute;
+    inset: 0;
+    padding-top: calc(var(--header-h) + clamp(1.2rem, 4svh, 3rem));
+    padding-bottom: clamp(1.5rem, 5svh, 3.5rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    pointer-events: none;
+  }
+  .world__hero > *,
+  .world-card { pointer-events: auto; }
+  .world__hero .eyebrow { margin-bottom: clamp(0.8rem, 2.5svh, 1.6rem); }
+  .world__title {
+    font-family: var(--display);
+    font-weight: 800;
+    /* sized by whichever runs out first, width or height, so it always fits */
+    font-size: min(clamp(2.6rem, 1.4rem + 4.6vw, 6rem), 10.5svh);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    max-width: 11ch;
+  }
+  .world__lede {
+    margin-top: clamp(0.9rem, 2.4svh, 1.5rem);
+    max-width: 36ch;
+    font-size: var(--step-0);
+    line-height: 1.55;
+    color: var(--text-soft);
+  }
+  .world__actions {
+    margin-top: clamp(1.1rem, 3svh, 2rem);
+    animation: art-in 0.9s 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .world__cue {
+    position: absolute;
+    left: 50%;
+    bottom: clamp(1rem, 3svh, 1.8rem);
+    translate: -50% 0;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+  }
+  .world__cue span {
+    width: 1px;
+    height: 2.2rem;
+    background: linear-gradient(var(--text), transparent);
+    transform-origin: top;
+    animation: cue-drop 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+  @keyframes cue-drop {
+    0% { transform: scaleY(0); opacity: 1; }
+    55% { transform: scaleY(1); opacity: 1; }
+    100% { transform: scaleY(1); opacity: 0; }
+  }
+
+  /* ---- game cards: a game-UI panel with notched corners ---- */
+  .world-card {
+    position: absolute;
+    left: var(--gutter);
+    top: 50%;
+    translate: 0 -50%;
+    width: min(27rem, calc(100% - 2 * var(--gutter)));
+    padding: clamp(1.2rem, 3svh, 1.8rem);
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    border: 1px solid var(--line-2);
+    clip-path: polygon(0 14px, 14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px));
+    opacity: 0;
+    visibility: hidden;
+  }
+  @media (min-width: 1320px) { .world-card { left: calc((100vw - var(--maxw)) / 2 + var(--gutter)); } }
+  .world-card__no {
+    display: flex;
+    align-items: center;
+    gap: 0.7em;
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .world-card__no span { color: var(--acc); }
+  .world-card__title {
+    margin-top: 0.7rem;
+    font-size: min(clamp(2rem, 1.3rem + 2.4vw, 3.3rem), 7svh);
+    line-height: 1;
+    letter-spacing: -0.025em;
+  }
+  .world-card__tagline { margin-top: 0.4rem; font-family: var(--display); font-weight: 600; color: var(--acc); }
+  .world-card__blurb { margin-top: 0.8rem; color: var(--text-soft); font-size: 0.95rem; line-height: 1.55; }
+  .world-card__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--line);
+  }
+  .world-card .badge { position: static; }
+  .world-card__plat { font-size: 0.68rem; color: var(--muted); letter-spacing: 0.08em; }
+  .world-card__actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.1rem; }
+
+  /* ---- island map: where you are, and a way to jump ---- */
+  .world-map {
+    position: absolute;
+    right: var(--gutter);
+    top: 50%;
+    translate: 0 -50%;
+    display: grid;
+    gap: 1rem;
+    justify-items: end;
+    transition: opacity 0.5s ease;
+  }
+  .world-map ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.2rem; }
+  .world-map button {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-left: auto;
+    padding: 0.35rem 0.6rem;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+    background: color-mix(in srgb, var(--bg) 55%, transparent);
+    border: 1px solid transparent;
+    transition: color 0.3s ease, border-color 0.3s ease, translate 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .world-map button .mono { color: var(--muted); }
+  .world-map button:hover { color: var(--text); border-color: var(--line-2); }
+  .world-map li.is-on button { color: var(--text); border-color: var(--acc); translate: -0.4rem 0; }
+  .world-map li.is-on button .mono { color: var(--acc); }
+  .world-map__all { font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-soft); }
+  .world-map__all:hover { color: var(--acc); }
+
+  @media (max-width: 1023px) {
+    .world-map { display: none; }
+  }
+  .world__dots, .world__tabs, .world__side { display: none; }
+
+  /* Phones: the tour is a swipe, not a long scroll. One screen of hero, a
+     short scroll hands over to the first island, then the six cards sit in a
+     sideways carousel and the camera follows whichever card is in view. */
+  @media (max-width: 767px) {
+    .world { --header-h: 74px; height: 235svh; }
+    .world__scrim {
+      background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 55%, transparent) 0%, transparent 18%, transparent 40%, color-mix(in srgb, var(--bg) 88%, transparent) 64%, var(--bg) 100%);
+    }
+    /* title screen: the world up top, the words at the foot */
+    .world__hero { justify-content: flex-end; padding-bottom: 1.4rem; }
+    .world__hero .eyebrow { margin-bottom: 0.7rem; }
+    .world__title { font-size: min(clamp(2.4rem, 1.2rem + 7vw, 3.4rem), 7.5svh); }
+    .world__lede { display: none; }
+    .world__actions { gap: 0.6rem; }
+    .world__actions .btn { flex: 1 1 100%; justify-content: center; }
+    .world__cue { display: none; }
+
+    /* the carousel covers the whole stage, so a swipe anywhere — on the
+       island as much as on the card — moves to the next game */
+    .world__cards {
+      inset: 0;
+      max-width: none;
+      padding: 0 var(--gutter) 3.6rem;
+      flex-direction: row;
+      justify-content: flex-start;
+      align-items: flex-end;
+      gap: 0.8rem;
+      overflow-x: auto;
+      overflow-y: hidden;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--gutter);
+      scrollbar-width: none;
+      opacity: 0;
+      touch-action: pan-x pan-y;
+    }
+    .world__cards.is-live { pointer-events: auto; }
+    .world__cards.is-dragging { scroll-snap-type: none; cursor: grabbing; }
+    .world__cards::-webkit-scrollbar { display: none; }
+    /* trailing space equal to the peek, so the last card snaps like the rest */
+    .world__cards::after { content: ""; flex: 0 0 0.7rem; }
+    .world-card {
+      position: relative;
+      inset: auto;
+      translate: none;
+      flex: 0 0 calc(100% - 1.5rem);
+      width: auto;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      opacity: 1;
+      visibility: visible;
+      padding: 1rem 1.05rem 1.1rem;
+    }
+    .world-card__title { margin-top: 0.5rem; font-size: clamp(1.7rem, 1.1rem + 4vw, 2.4rem); }
+    .world-card__tagline { font-size: 0.95rem; }
+    .world-card__blurb { display: none; }
+    .world-card__foot { margin-top: 0.8rem; padding-top: 0.7rem; }
+    .world-card__actions { margin-top: 0.8rem; flex-wrap: nowrap; }
+    .world-card__actions .btn { flex: 1 1 0; min-width: 0; justify-content: center; padding-inline: 0.5rem; white-space: nowrap; }
+
+    /* a one-time nudge when the carousel first appears */
+    .world__cards.is-hint .world-card { animation: card-nudge 1.5s cubic-bezier(0.45, 0, 0.25, 1) 0.25s; }
+    @keyframes card-nudge {
+      0%, 100% { translate: 0 0; }
+      28% { translate: -44px 0; }
+      56% { translate: 0 0; }
+      76% { translate: -18px 0; }
+    }
+
+    /* game tabs: every game by name, the current one lit, one tap away */
+    .world__tabs {
+      position: absolute;
+      top: calc(var(--header-h) + 0.7rem);
+      left: 0;
+      right: 0;
+      display: flex;
+      gap: 0.4rem;
+      padding-inline: var(--gutter);
+      overflow-x: auto;
+      scrollbar-width: none;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .world__tabs::-webkit-scrollbar { display: none; }
+    .world__tabs.is-live { pointer-events: auto; }
+    .world__tab {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5em;
+      padding: 0.5rem 0.7rem;
+      font-family: var(--mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: var(--text-soft);
+      background: color-mix(in srgb, var(--bg) 62%, transparent);
+      border: 1px solid var(--line-2);
+      transition: color 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+    }
+    .world__tab span { color: var(--muted); }
+    .world__tab.is-on { color: var(--text); border-color: var(--acc); background: color-mix(in srgb, var(--bg) 86%, transparent); }
+    .world__tab.is-on span { color: var(--acc); }
+
+    /* round arrows either side of the island */
+    .world__side {
+      position: absolute;
+      top: 38%;
+      display: grid;
+      place-items: center;
+      width: 2.6rem;
+      height: 2.6rem;
+      padding: 0;
+      border-radius: 50%;
+      color: var(--text);
+      background: color-mix(in srgb, var(--bg) 66%, transparent);
+      border: 1px solid var(--line-2);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, border-color 0.3s ease;
+    }
+    .world__side :global(svg) { width: 1.1rem; height: 1.1rem; }
+    .world__side--prev { left: 0.6rem; }
+    .world__side--next { right: 0.6rem; }
+    .world__side.is-live { opacity: 1; pointer-events: auto; }
+    .world__side.is-live:disabled { opacity: 0; pointer-events: none; }
+    .world__side--next.is-live:not(:disabled) { animation: side-pulse 2.4s ease-in-out infinite; }
+    @keyframes side-pulse { 50% { translate: 4px 0; border-color: var(--acc); } }
+
+    .world__dots {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0.7rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.15rem;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .world__dots.is-live { pointer-events: auto; }
+    /* 6px marks inside 28px targets */
+    .world__dot,
+    .world__arrow { padding: 0; border: 0; background: none; -webkit-tap-highlight-color: transparent; }
+    .world__dot { display: grid; place-items: center; width: 1.5rem; height: 2rem; }
+    .world__dot::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 3px;
+      background: var(--line-2);
+      transition: background 0.3s ease, width 0.3s ease;
+    }
+    .world__dot.is-on::before { width: 18px; background: var(--acc); }
+    .world__arrow {
+      display: grid;
+      place-items: center;
+      width: 2.2rem;
+      height: 2rem;
+      color: var(--text-soft);
+    }
+    .world__arrow :global(svg) { width: 1rem; height: 1rem; }
+    .world__arrow:disabled { opacity: 0.3; }
+  }
+  /* short phones: the card gives the island its room back */
+  @media (max-width: 767px) and (max-height: 720px) {
+    .world__hero .eyebrow { display: none; }
+    .world-card__foot { display: none; }
+    .world-card__tagline { font-size: 0.9rem; }
+  }
+  /* very narrow phones: the store link drops below the main button's label */
+  @media (max-width: 359px) {
+    .world-card__actions .btn { font-size: 0.62rem; letter-spacing: 0.04em; }
+  }
+  /* a phone on its side: the card keeps to the left so the island has the
+     right half, as on a desktop; its right margin keeps one card per page */
+  @media (max-width: 767px) and (orientation: landscape) {
+    .world__scrim {
+      background: linear-gradient(90deg, color-mix(in srgb, var(--bg) 82%, transparent) 0%, color-mix(in srgb, var(--bg) 40%, transparent) 40%, transparent 66%);
+    }
+    .world__hero { justify-content: center; padding-bottom: 0.8rem; }
+    .world__hero .eyebrow { display: none; }
+    .world__actions .btn { flex: 0 1 auto; }
+    .world__cards { padding-bottom: 2.9rem; }
+    .world__cards::after { display: none; }
+    .world__side { top: 46%; }
+    .world__side--prev { left: auto; right: 3.8rem; }
+    .world-card {
+      flex: 0 0 min(100%, 19rem);
+      margin-right: calc(100% - min(100%, 19rem));
+      padding: 0.8rem 0.95rem 0.9rem;
+    }
+    .world-card__foot { display: none; }
+    .world-card__title { font-size: 1.6rem; }
+    .world-card__actions .btn { font-size: 0.62rem; letter-spacing: 0.04em; padding-inline: 0.35rem; }
+  }
+  /* a short, wide window: keep the card clear of the header */
+  @media (max-height: 480px) and (min-width: 768px) {
+    .world-card { top: calc(50% + var(--header-h) / 2); padding: 0.9rem 1.1rem 1rem; }
+    .world-card__foot { display: none; }
+    .world__hero { padding-top: calc(var(--header-h) + 0.6rem); padding-bottom: 0.8rem; }
+    .world__hero .eyebrow { display: none; }
+    .world__cue { display: none; }
+  }
+  @media (max-height: 640px) and (min-width: 768px) {
+    .world__lede { display: none; }
+    .world-card__blurb { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .world__actions, .world__cue span, .world__side, .world__cards.is-hint .world-card { animation: none !important; }
+  }
+</style>
+
+<script>
+  import type { GameWorld } from '../scripts/game-world';
+
+  const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+  const smooth = (a: number, b: number, v: number) => {
+    const t = clamp01((v - a) / (b - a));
+    return t * t * (3 - 2 * t);
+  };
+
+  function initWorld() {
+    const section = document.querySelector<HTMLElement>('[data-world]');
+    const canvas = section?.querySelector<HTMLCanvasElement>('.world__canvas');
+    if (!section || !canvas || section.dataset.bound) return;
+    section.dataset.bound = '1';
+
+    const games = JSON.parse(canvas.dataset.games ?? '[]') as { slug: string; title: string }[];
+    const N = games.length;
+    const beats = [...section.querySelectorAll<HTMLElement>('[data-beat]')].map((el) => ({ el, at: Number(el.dataset.beat) }));
+    const mapItems = [...section.querySelectorAll<HTMLElement>('.world-map li')];
+    const cue = section.querySelector<HTMLElement>('.world__cue');
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const lite = matchMedia('(max-width: 820px), (pointer: coarse)').matches;
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    const isNight = () => document.documentElement.dataset.theme !== 'light';
+
+    let world: GameWorld | null = null;
+    let onScreen = true;
+    let disposed = false;
+    // phones swipe the cards sideways; everything else scrolls through them
+    const swipe = matchMedia('(max-width: 767px)');
+    const cardsEl = section.querySelector<HTMLElement>('.world__cards')!;
+    const dotsEl = section.querySelector<HTMLElement>('.world__dots');
+    const dots = dotsEl ? [...dotsEl.querySelectorAll<HTMLButtonElement>('.world__dot')] : [];
+    const arrows = [...section.querySelectorAll<HTMLButtonElement>('[data-step]')];
+    const sides = [...section.querySelectorAll<HTMLElement>('.world__side')];
+    const tabsEl = section.querySelector<HTMLElement>('.world__tabs');
+    const tabs = tabsEl ? [...tabsEl.querySelectorAll<HTMLButtonElement>('.world__tab')] : [];
+    let litTab = -1;
+    let hinted = false;
+    let enter = 0; // phones: 0 = hero, 1 = handed over to the tour
+
+    // where we are in the tour; each whole number is a stop
+    const progress = () => {
+      const r = section.getBoundingClientRect();
+      if (swipe.matches) {
+        enter = clamp01(-r.top / (innerHeight * 0.7));
+        const span = cardsEl.scrollWidth - cardsEl.clientWidth;
+        const across = span > 0 ? clamp01(cardsEl.scrollLeft / span) : 0;
+        return enter * (1 + across * (N - 1));
+      }
+      return clamp01(-r.top / Math.max(1, r.height - innerHeight)) * N;
+    };
+
+    // What is on screen follows `pos`, not the raw scroll. `pos` eases after
+    // the scroll and has a top speed, so a wheel notch lands as a glide and a
+    // hard flick becomes a steady flight past each island, never a whip. The
+    // camera and the cards read the same value, so they always agree.
+    const MAX_SPEED = 1.35; // stops per second
+    let pos = progress();
+    let shown = -1;
+    let ticking = 0;
+    let lastT = 0;
+
+    const render = () => {
+      world?.fly(pos);
+      const key = swipe.matches ? pos + enter * 100 : pos;
+      if (Math.abs(key - shown) < 1e-4) return;
+      shown = key;
+      const on = Math.round(pos);
+
+      if (swipe.matches) {
+        // the hero and the carousel trade places with the finger, undamped
+        for (const b of beats) {
+          const s = b.el.style;
+          if (b.at === 0) {
+            const o = 1 - smooth(0.12, 0.55, enter);
+            s.opacity = o.toFixed(3);
+            s.visibility = o < 0.01 ? 'hidden' : 'visible';
+            s.transform = `translate3d(0, ${(-enter * 36).toFixed(1)}px, 0)`;
+          } else {
+            s.opacity = s.visibility = s.transform = '';
+          }
+        }
+        const o = smooth(0.45, 0.9, enter);
+        cardsEl.style.opacity = o.toFixed(3);
+        cardsEl.style.visibility = o < 0.01 ? 'hidden' : 'visible';
+        // input only once the carousel has really taken over from the hero
+        const live = o > 0.6;
+        cardsEl.classList.toggle('is-live', live);
+        dotsEl?.classList.toggle('is-live', live);
+        tabsEl?.classList.toggle('is-live', live);
+        sides.forEach((b) => b.classList.toggle('is-live', live));
+        if (tabsEl) tabsEl.style.opacity = o.toFixed(3);
+        // the first time the carousel takes over, nudge it so it reads as one
+        if (live && !hinted && !still) {
+          hinted = true;
+          cardsEl.classList.add('is-hint');
+          setTimeout(() => cardsEl.classList.remove('is-hint'), 1900);
+        }
+        if (dotsEl) dotsEl.style.opacity = o.toFixed(3);
+        const card = Math.max(1, on);
+        dots.forEach((d, i) => d.classList.toggle('is-on', i + 1 === card));
+        arrows.forEach((b) => { b.disabled = Number(b.dataset.step) < 0 ? card <= 1 : card >= N; });
+        if (card !== litTab) {
+          litTab = card;
+          tabs.forEach((tb, i) => tb.classList.toggle('is-on', i + 1 === card));
+          const tb = tabs[card - 1];
+          // keep the lit tab in view without touching the page scroll
+          if (tb && tabsEl) tabsEl.scrollTo({ left: tb.offsetLeft - (tabsEl.clientWidth - tb.offsetWidth) / 2, behavior: still ? 'auto' : 'smooth' });
+        }
+        return;
+      }
+
+      cardsEl.style.opacity = cardsEl.style.visibility = '';
+      cardsEl.classList.remove('is-live');
+      sides.forEach((b) => b.classList.remove('is-live'));
+      for (const b of beats) {
+        const d = pos - b.at;
+        const away = (b.at === 0 && d < 0) || (b.at === N && d > 0) ? 0 : Math.abs(d);
+        const o = 1 - smooth(0.2, 0.46, away);
+        b.el.style.opacity = o.toFixed(3);
+        b.el.style.visibility = o < 0.01 ? 'hidden' : 'visible';
+        b.el.style.transform = o > 0.999 ? '' : `translate3d(0, ${(-d * 36).toFixed(1)}px, 0)`;
+      }
+      mapItems.forEach((li, i) => li.classList.toggle('is-on', i + 1 === on));
+      if (cue) cue.style.opacity = (1 - smooth(0.02, 0.2, pos)).toFixed(3);
+    };
+
+    const tick = (ts: number) => {
+      ticking = 0;
+      const dt = Math.min(0.05, (ts - lastT) / 1000 || 0.016);
+      lastT = ts;
+      const target = progress();
+      if (still) {
+        pos = target;
+      } else {
+        const cap = MAX_SPEED * dt;
+        const step = (target - pos) * (1 - Math.exp(-dt * 5.5));
+        pos += Math.max(-cap, Math.min(cap, step));
+        if (Math.abs(target - pos) < 0.0008) pos = target;
+      }
+      render();
+      if (pos !== target) ticking = requestAnimationFrame(tick);
+    };
+    const queue = () => {
+      if (ticking) return;
+      lastT = performance.now();
+      ticking = requestAnimationFrame(tick);
+    };
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue, { passive: true });
+    cardsEl.addEventListener('scroll', queue, { passive: true });
+
+    // ---- the carousel's other ways in: dots, arrows, and a mouse drag
+    const cardLeft = (i: number) => {
+      const span = cardsEl.scrollWidth - cardsEl.clientWidth;
+      return (Math.min(N - 1, Math.max(0, i)) / (N - 1)) * span;
+    };
+    const currentCard = () => {
+      const span = cardsEl.scrollWidth - cardsEl.clientWidth;
+      return span > 0 ? Math.round((cardsEl.scrollLeft / span) * (N - 1)) : 0;
+    };
+    const goCard = (i: number) => cardsEl.scrollTo({ left: cardLeft(i), behavior: still ? 'auto' : 'smooth' });
+    [...dots, ...tabs].forEach((d) => d.addEventListener('click', () => goCard(Number(d.dataset.card))));
+    arrows.forEach((b) => b.addEventListener('click', () => goCard(currentCard() + Number(b.dataset.step))));
+
+    // a mouse has no swipe of its own: drag the stage instead
+    let drag: { x: number; left: number; moved: boolean } | null = null;
+    cardsEl.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || !swipe.matches || (e.target as Element).closest('a, button')) return;
+      drag = { x: e.clientX, left: cardsEl.scrollLeft, moved: false };
+      cardsEl.setPointerCapture(e.pointerId);
+    });
+    cardsEl.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x;
+      if (Math.abs(dx) > 4) {
+        drag.moved = true;
+        cardsEl.classList.add('is-dragging');
+      }
+      if (drag.moved) cardsEl.scrollLeft = drag.left - dx;
+    });
+    const endDrag = (e: PointerEvent) => {
+      if (!drag) return;
+      const moved = drag.moved;
+      const dx = e.clientX - drag.x;
+      const from = Math.round((drag.left / Math.max(1, cardsEl.scrollWidth - cardsEl.clientWidth)) * (N - 1));
+      drag = null;
+      if (!moved) return;
+      // a short flick still turns the page
+      const target = Math.abs(dx) > 40 ? from + (dx < 0 ? 1 : -1) : currentCard();
+      cardsEl.scrollTo({ left: cardLeft(target), behavior: 'smooth' });
+      setTimeout(() => cardsEl.classList.remove('is-dragging'), 420);
+    };
+    cardsEl.addEventListener('pointerup', endDrag);
+    cardsEl.addEventListener('pointercancel', endDrag);
+    render();
+
+    // the island map scrolls the page to that stop
+    section.querySelectorAll<HTMLButtonElement>('[data-goto]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const stop = Number(btn.dataset.goto);
+        const top = section.offsetTop + (stop / N) * (section.offsetHeight - innerHeight);
+        scrollTo({ top, behavior: still ? 'auto' : 'smooth' });
+      });
+    });
+
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return;
+      world?.pointer((e.clientX / innerWidth) * 2 - 1, -((e.clientY / innerHeight) * 2 - 1));
+    };
+
+    const io = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      if (!world) return;
+      if (onScreen && !document.hidden) world.start();
+      else world.stop();
+    });
+    io.observe(section);
+    const onVisibility = () => {
+      if (!world) return;
+      if (document.hidden || !onScreen) world.stop();
+      else world.start();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+    const ro = new ResizeObserver(() => world?.resize());
+    const mo = new MutationObserver(() => world?.setNight(isNight()));
+
+    const boot = async () => {
+      if (disposed || saveData || !('WebGL2RenderingContext' in window)) return;
+      try {
+        const { createGameWorld } = await import('../scripts/game-world');
+        if (disposed) return;
+        world = createGameWorld(canvas, { games, lite, still, night: isNight() });
+        if (import.meta.env.DEV) (window as any).__world = world;
+      } catch {
+        return; // no WebGL: the painted sky stays
+      }
+      world.fly(pos);
+      ro.observe(canvas);
+      mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+      addEventListener('pointermove', onMove, { passive: true });
+      if (onScreen && !document.hidden) world.start();
+      requestAnimationFrame(() => { section.dataset.state = 'ready'; });
+    };
+    if ('requestIdleCallback' in window) requestIdleCallback(boot, { timeout: 1200 });
+    else setTimeout(boot, 200);
+
+    document.addEventListener('astro:before-swap', () => {
+      disposed = true;
+      removeEventListener('scroll', queue);
+      removeEventListener('resize', queue);
+      removeEventListener('pointermove', onMove);
+      document.removeEventListener('visibilitychange', onVisibility);
+      io.disconnect();
+      ro.disconnect();
+      mo.disconnect();
+      world?.dispose();
+      world = null;
+    }, { once: true });
+  }
+
+  initWorld();
+  document.addEventListener('astro:page-load', initWorld);
+</script>

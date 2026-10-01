@@ -160,29 +160,36 @@ const schemas = [organizationLd, ...(Astro.url.pathname === '/' ? [websiteLd] : 
       };
       addEventListener('scroll', onScroll, { passive: true });
 
-      /* ---- cursor ring (global rAF, element re-created after swaps) ---- */
+      /* ---- cursor ring (global rAF, element re-created after swaps) ----
+         The hover test runs on pointer events, not per frame, and the loop
+         sleeps once the ring has caught up, leaving idle frames to the
+         home hero's WebGL scene. */
       if (FINE && !RM) {
-        let cx = -100, cy = -100, rx = -100, ry = -100, seen = false;
-        addEventListener('pointermove', (e) => {
-          cx = e.clientX; cy = e.clientY; seen = true;
-        });
-        const tick = () => {
-          let ring = document.querySelector<HTMLElement>('.cursor-ring');
-          if (!ring) {
-            ring = document.createElement('div');
-            ring.className = 'cursor-ring';
-            ring.setAttribute('aria-hidden', 'true');
-            document.body.appendChild(ring);
+        let cx = -100, cy = -100, rx = -100, ry = -100, seen = false, raf = 0;
+        const ACTIVE = 'a, button, .game-card, input, textarea, select, summary';
+        const ring = () => {
+          let el = document.querySelector<HTMLElement>('.cursor-ring');
+          if (!el) {
+            el = document.createElement('div');
+            el.className = 'cursor-ring';
+            el.setAttribute('aria-hidden', 'true');
+            document.body.appendChild(el);
           }
+          return el;
+        };
+        const tick = () => {
+          const el = ring();
           rx += (cx - rx) * 0.16;
           ry += (cy - ry) * 0.16;
-          ring.style.translate = `${rx}px ${ry}px`;
-          if (seen) ring.style.opacity = '1';
-          const over = document.elementFromPoint(cx, cy);
-          ring.classList.toggle('is-active', !!over?.closest('a, button, .game-card, input, textarea, select, summary'));
-          requestAnimationFrame(tick);
+          el.style.translate = `${rx}px ${ry}px`;
+          if (seen) el.style.opacity = '1';
+          raf = Math.abs(cx - rx) + Math.abs(cy - ry) > 0.2 ? requestAnimationFrame(tick) : 0;
         };
-        requestAnimationFrame(tick);
+        addEventListener('pointermove', (e) => {
+          cx = e.clientX; cy = e.clientY; seen = true;
+          ring().classList.toggle('is-active', !!(e.target as Element | null)?.closest?.(ACTIVE));
+          if (!raf) raf = requestAnimationFrame(tick);
+        }, { passive: true });
       }
 
       /* ---- count-up stats ---- */
@@ -315,6 +322,16 @@ const schemas = [organizationLd, ...(Astro.url.pathname === '/' ? [websiteLd] : 
           (window as any).__clockTimer = setInterval(show, 1000);
         }
       }
+
+      /* ---- videos across view transitions ----
+         The incoming page is built in a detached document, and a <video>
+         starts resolving its src there, where the URL has no valid base.
+         Chrome rejects that load ("rejected by URL safety check") and the
+         element arrives in the live page already failed: frozen on its
+         poster until a full refresh. Restart loading once it is live. */
+      document.addEventListener('astro:after-swap', () => {
+        document.querySelectorAll('video').forEach((v) => v.load());
+      });
 
       document.addEventListener('astro:page-load', init);
     </script>
