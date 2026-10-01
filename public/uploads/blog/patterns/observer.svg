@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-label="Observer pattern: a Health component raises an event and the UI, audio and achievements listen"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#ff5c42"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#6f7480"/></marker><style>text{font-family:ui-monospace,Consolas,Menlo,monospace;fill:#f1f2f5}.s{fill:#a6abb6;font-size:15px}.t{font-size:19px;font-weight:700}.h{font-family:system-ui,Segoe UI,Arial,sans-serif;font-size:15px;fill:#6f7480;letter-spacing:2px}.b{fill:#191c22;stroke:#2d313a;stroke-width:2}.k{fill:#2a1512;stroke:#ff5c42;stroke-width:2}.l{stroke:#ff5c42;stroke-width:2;fill:none}.d{stroke:#6f7480;stroke-width:2;fill:none;stroke-dasharray:6 6}</style></defs><rect width="960" height="420" fill="#121419"/><rect x="1" y="1" width="958" height="418" fill="none" stroke="#1f2229" stroke-width="2"/>
+<text x="40" y="48" class="h">OBSERVER · ONE EVENT, MANY LISTENERS</text>
+<rect class="k" x="60" y="150" width="280" height="120"/>
+<text x="200" y="200" text-anchor="middle" class="t">Health (subject)</text>
+<text x="200" y="232" text-anchor="middle" class="s">event OnHealthChanged</text>
+<rect class="b" x="660" y="80" width="240" height="60"/><text x="780" y="117" text-anchor="middle" class="t">HealthBar UI</text>
+<rect class="b" x="660" y="180" width="240" height="60"/><text x="780" y="217" text-anchor="middle" class="t">HurtSound</text>
+<rect class="b" x="660" y="280" width="240" height="60"/><text x="780" y="317" text-anchor="middle" class="t">Achievements</text>
+<path class="l" marker-end="url(#a)" d="M340 195 C480 195 520 110 656 110"/>
+<path class="l" marker-end="url(#a)" d="M340 210 L656 210"/>
+<path class="l" marker-end="url(#a)" d="M340 225 C480 225 520 310 656 310"/>
+<text x="470" y="290" text-anchor="middle" class="s">Invoke(current, max)</text>
+<text x="480" y="388" text-anchor="middle" class="s">Health never references its listeners. They subscribe and unsubscribe.</text>
+</svg>
