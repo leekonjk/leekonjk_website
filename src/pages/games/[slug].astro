@@ -25,7 +25,7 @@ const articles = (await getPosts()).filter((p) => p.data.game === game.slug);
 ---
 
 <BaseLayout
-  title={`${game.title} — ${game.genre} Indie Game (${game.platforms.join(', ')}) | Leekon Studio`}
+  title={`${game.title} — ${game.genre} Indie Game (${game.platforms.join(', ')}) | Leekon`}
   description={`${game.title} is a ${game.genre.toLowerCase()} indie game made in Unity by Leekon Studio. ${game.blurb}`}
   image={game.cover ?? game.heroArt}
   imageAlt={`${game.title} — ${game.tagline}`}
@@ -40,7 +40,7 @@ const articles = (await getPosts()).filter((p) => p.data.game === game.slug);
     style={`--g1:${game.g1}; --g2:${game.g2};`}
   >
     {game.heroArt ? (
-      <img class="game-hero__img" src={game.heroArt} alt="" aria-hidden="true" decoding="async" fetchpriority="high" />
+      <img class="game-hero__img" src={game.heroArt} alt={`${game.title} key art`} decoding="async" fetchpriority="high" />
     ) : hasCoverArt(game.slug) ? (
       <div class="game-hero__scene"><GameCoverArt game={game} /></div>
     ) : (

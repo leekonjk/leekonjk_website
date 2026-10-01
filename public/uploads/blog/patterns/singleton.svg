@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-label="Singleton pattern: several scripts all use one GameManager instance"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#ff5c42"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#6f7480"/></marker><style>text{font-family:ui-monospace,Consolas,Menlo,monospace;fill:#f1f2f5}.s{fill:#a6abb6;font-size:15px}.t{font-size:19px;font-weight:700}.h{font-family:system-ui,Segoe UI,Arial,sans-serif;font-size:15px;fill:#6f7480;letter-spacing:2px}.b{fill:#191c22;stroke:#2d313a;stroke-width:2}.k{fill:#2a1512;stroke:#ff5c42;stroke-width:2}.l{stroke:#ff5c42;stroke-width:2;fill:none}.d{stroke:#6f7480;stroke-width:2;fill:none;stroke-dasharray:6 6}</style></defs><rect width="960" height="420" fill="#121419"/><rect x="1" y="1" width="958" height="418" fill="none" stroke="#1f2229" stroke-width="2"/>
+<text x="40" y="48" class="h">SINGLETON · ONE INSTANCE, GLOBAL ACCESS</text>
+<rect class="b" x="60" y="90" width="230" height="60"/><text x="175" y="127" text-anchor="middle" class="t">PlayerController</text>
+<rect class="b" x="60" y="180" width="230" height="60"/><text x="175" y="217" text-anchor="middle" class="t">EnemySpawner</text>
+<rect class="b" x="60" y="270" width="230" height="60"/><text x="175" y="307" text-anchor="middle" class="t">PauseMenu</text>
+<path class="l" marker-end="url(#a)" d="M290 120 C420 120 440 190 596 200"/>
+<path class="l" marker-end="url(#a)" d="M290 210 L596 210"/>
+<path class="l" marker-end="url(#a)" d="M290 300 C420 300 440 230 596 220"/>
+<text x="445" y="252" text-anchor="middle" class="s">GameManager.Instance</text>
+<rect class="k" x="600" y="150" width="300" height="120"/>
+<text x="750" y="198" text-anchor="middle" class="t">GameManager</text>
+<text x="750" y="228" text-anchor="middle" class="s">static Instance</text>
+<text x="750" y="250" text-anchor="middle" class="s">DontDestroyOnLoad</text>
+<text x="750" y="310" text-anchor="middle" class="s">exactly one, lives across scenes</text>
+</svg>

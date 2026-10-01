@@ -1,6 +1,7 @@
 ---
 title: "How much does it cost to make a mobile game in 2026?"
-description: "Real budget ranges for hyper-casual, casual, and mid-core mobile games — what drives the price, the costs nobody quotes you, and how to spend less without shipping less."
+seoTitle: "Mobile Game Development Cost in 2026: Real Budget Ranges"
+description: "Real budget ranges for hyper-casual, casual and mid-core mobile games: what drives the price, the hidden costs, and how to spend less without shipping less."
 pubDate: 2026-09-29
 author: "Leekon Studio"
 category: "Business"

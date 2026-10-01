@@ -1,6 +1,7 @@
 ---
 title: "Unity mobile optimization: 12 ways to hit 60 FPS on low-end Android"
-description: "A practical checklist for making Unity games run smoothly on budget phones — profiling, URP settings, batching, textures, garbage collection, UI and build settings."
+seoTitle: "Unity Mobile Optimization: 12 Ways to Hit 60 FPS on Android"
+description: "A practical checklist for making Unity games run smoothly on budget phones: profiling, URP settings, batching, textures, garbage collection and build settings."
 pubDate: 2026-09-15
 author: "Leekon Studio"
 category: "Guides"
