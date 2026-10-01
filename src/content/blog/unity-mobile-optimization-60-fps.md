@@ -106,7 +106,7 @@ Keep **Incremental GC** enabled in Player Settings to spread the remaining colle
 
 ## 10. Pool what you spawn
 
-Instantiating and destroying bullets, enemies or effects every second causes both CPU spikes and garbage. Unity ships a built-in pool:
+Instantiating and destroying bullets, enemies or effects every second causes both CPU spikes and garbage. Unity ships a built-in pool (we walk through the [object pool pattern](/blog/unity-game-design-patterns/) in our design patterns guide):
 
 ```csharp
 using UnityEngine;

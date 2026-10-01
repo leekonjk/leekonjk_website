@@ -1,5 +1,6 @@
 ---
 title: "Devlog 001 — why we started Leekon"
+seoTitle: "Why We Started Leekon Studio | Leekon Studio Blog"
 description: "A small independent game studio, built around one belief: the best games come from teams that stay close to the play."
 pubDate: 2026-06-18
 author: "Leekon Studio"
@@ -21,8 +22,8 @@ We keep the studio small on purpose. Fewer projects means more attention, faster
 
 ## How we work
 
-- **Find the fun first.** Grey boxes before concept art. If the loop isn't fun ugly, it won't be fun pretty.
+- **[Find the fun first](/devlog/finding-the-fun/).** Grey boxes before concept art. If the loop isn't fun ugly, it won't be fun pretty.
 - **Playable every week.** Progress you can play beats progress you're told about.
 - **Cut ruthlessly, ship proudly.** Scope is the real boss battle, and we fight it in the open.
 
-If that sounds like the kind of team you want on your game, [tell us about it](/contact/). We read every message.
+If that sounds like the kind of team you want on your game, [tell us about it](/contact/). We read every message. For the longer version of how we work, read [how Leekon builds games](/blog/indie-unity-game-studio-how-leekon-builds-games/).

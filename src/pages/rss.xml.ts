@@ -8,6 +8,12 @@ export async function GET(context: APIContext) {
     title: 'Leekon Studio — Blog & Devlog',
     description: 'Unity guides, studio notes and game-by-game devlogs from Leekon Studio, an indie Unity game studio.',
     site: context.site!,
+    xmlns: { atom: 'http://www.w3.org/2005/Atom' },
+    customData: [
+      '<language>en</language>',
+      `<atom:link href="${new URL('/rss.xml', context.site)}" rel="self" type="application/rss+xml" />`,
+      entries[0] ? `<lastBuildDate>${entries[0].data.pubDate.toUTCString()}</lastBuildDate>` : '',
+    ].join(''),
     // styled page when a person opens the feed in a browser
     stylesheet: '/rss.xsl',
     items: entries.map((e) => ({

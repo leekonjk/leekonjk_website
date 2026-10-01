@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { breadcrumbLd } from '../seo';
+
+const updated = new Date('2026-10-02');
+---
+
+<BaseLayout
+  title="Privacy Policy — Leekon Studio"
+  description="What leekon.studio collects and why: the contact form, anonymous page analytics and a theme preference saved in your browser. No ads, no tracking cookies."
+  jsonLd={[breadcrumbLd([{ name: 'Privacy', path: '/privacy' }])]}
+>
+  <section class="section page-head">
+    <div class="wrap">
+      <h1 class="display has-kicker" data-reveal>
+        <span class="eyebrow h1-kicker">Leekon Studio</span>
+        Privacy <span class="grad-text">policy</span>
+      </h1>
+      <p class="lead" data-reveal>
+        The short version: this site has no ads and no tracking cookies. We only
+        get personal details when you send them to us.
+      </p>
+    </div>
+  </section>
+
+  <section style="padding-bottom: var(--section);">
+    <div class="wrap">
+      <div class="prose article__body" style="max-width: 68ch;">
+        <p class="mono muted">
+          Last updated <time datetime={updated.toISOString()}>{updated.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</time>
+        </p>
+
+        <h2>Who we are</h2>
+        <p>
+          This site is run by Leekon Studio, an indie game studio in Pakistan.
+          For anything about your data, write to
+          <a href="mailto:contact@leekon.studio">contact@leekon.studio</a>.
+        </p>
+
+        <h2>The contact form</h2>
+        <p>
+          When you send the form on the <a href="/contact/">contact page</a>, we
+          receive your name, your email address, the type of project you picked
+          and your message. It reaches us as an email, sent through
+          <a href="https://resend.com/legal/privacy-policy" rel="noopener">Resend</a>,
+          our email delivery provider. The site does not save it in a database.
+        </p>
+        <p>
+          We use these details only to reply to you and to follow up on your
+          enquiry. We do not sell them, share them for marketing, or add you to
+          a mailing list. Ask us to delete your messages at any time and we will.
+        </p>
+
+        <h2>Analytics</h2>
+        <p>
+          We use Vercel Web Analytics to count page views. It does not set
+          cookies and does not follow you across other sites; we see totals such
+          as pages visited, referring site, country and device type, not who you
+          are.
+        </p>
+
+        <h2>Hosting</h2>
+        <p>
+          The site is hosted on <a href="https://vercel.com/legal/privacy-policy" rel="noopener">Vercel</a>.
+          Like any web host, Vercel processes your IP address and browser
+          details to deliver pages and keep the service secure.
+        </p>
+
+        <h2>What is stored in your browser</h2>
+        <p>
+          One item: your light or dark theme choice, saved in local storage so
+          the site remembers it. It never leaves your device. We set no cookies.
+        </p>
+
+        <h2>Links to other sites</h2>
+        <p>
+          Our games and profiles live on other services, such as itch.io,
+          GitHub and Instagram. Those services have their own privacy policies.
+        </p>
+
+        <h2>Your choices</h2>
+        <p>
+          You can ask what we hold about you, ask us to correct it, or ask us to
+          delete it, by emailing
+          <a href="mailto:contact@leekon.studio">contact@leekon.studio</a>.
+        </p>
+
+        <h2>Changes</h2>
+        <p>
+          If this policy changes, we will update this page and the date at the
+          top.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

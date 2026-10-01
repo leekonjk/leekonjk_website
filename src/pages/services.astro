@@ -4,7 +4,7 @@ import FAQ from '../components/FAQ.astro';
 import WorkModels from '../components/WorkModels.astro';
 import Icon from '../components/Icon.astro';
 import ServiceArt from '../components/ServiceArt.astro';
-import { services } from '../data';
+import { services, budgets, workModels } from '../data';
 import { breadcrumbLd, pageUrl, SITE_URL } from '../seo';
 
 const process = [
@@ -24,6 +24,7 @@ const process = [
     {
       '@context': 'https://schema.org',
       '@type': 'ProfessionalService',
+      '@id': `${pageUrl('/services')}#service`,
       name: 'Leekon Studio — Unity game development',
       url: pageUrl('/services'),
       image: `${SITE_URL}/og-default.jpg`,
@@ -31,6 +32,7 @@ const process = [
       address: { '@type': 'PostalAddress', addressLocality: 'Islamabad', addressCountry: 'PK' },
       areaServed: ['Pakistan', 'Worldwide'],
       parentOrganization: { '@id': `${SITE_URL}/#organization` },
+      priceRange: '$3,000 – $500,000+',
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
         name: 'Game development services',
@@ -50,13 +52,15 @@ const process = [
       </h1>
       <p class="lead" data-reveal>
         Four ways we help — as a full production partner or a specialist
-        strike team inside yours.
+        strike team inside yours, from our
+        <a href="/game-studio-pakistan/" class="inline-link">game studio in Islamabad, Pakistan</a>.
       </p>
     </div>
   </section>
 
   <section style="padding-bottom: var(--section);">
     <div class="wrap">
+      <h2 class="sr-only">What we offer</h2>
       <div class="services">
         {services.map((s) => (
           <article class="service" data-reveal>
@@ -102,6 +106,46 @@ const process = [
 
   <WorkModels />
 
+  <section class="section" id="pricing" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">Pricing</p>
+        <div class="sec-head__row">
+          <h2>What a Unity game costs</h2>
+          <a href="/blog/mobile-game-development-cost/" class="link">Full cost guide</a>
+        </div>
+      </div>
+      <div class="budgets-scroll" data-reveal>
+        <table class="budgets">
+          <thead>
+            <tr>
+              <th scope="col">What you need</th>
+              <th scope="col">Typical budget</th>
+              <th scope="col">Timeline</th>
+              <th scope="col">How we work</th>
+            </tr>
+          </thead>
+          <tbody>
+            {budgets.map((b) => (
+              <tr>
+                <th scope="row">{b.type}<span>{b.examples}</span></th>
+                <td class="budgets__price">{b.budget}</td>
+                <td>{b.timeline}</td>
+                <td>{b.model}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="muted" style="margin-top: 1.5rem; max-width: 62ch;" data-reveal>
+        Prices are in US dollars and are ranges, not quotes. Scope moves the
+        number more than anything else: levels, online features and art style.
+        <a href="/contact/" class="inline-link">Tell us about your game</a> and we
+        reply within two working days with a budget band for it.
+      </p>
+    </div>
+  </section>
+
   <FAQ />
 
   <section class="section panel-ink">
@@ -111,7 +155,9 @@ const process = [
         <h2>Not sure what you need?</h2>
         <p class="muted" style="max-width: 42ch;">
           Most projects start with a short call. Describe the game — we'll
-          suggest the shape of the work and a realistic budget band.
+          suggest the shape of the work and a realistic budget band. For
+          ballpark numbers first, read
+          <a href="/blog/mobile-game-development-cost/" class="inline-link">how much a mobile game costs to make</a>.
         </p>
         <a href="/contact/" class="btn">Book a call <span class="arrow">→</span></a>
       </div>

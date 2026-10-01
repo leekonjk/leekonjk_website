@@ -4,9 +4,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from './PostCard.astro';
 import Icon from './Icon.astro';
 import RssSubscribe from './RssSubscribe.astro';
-import { readingTime, fmtDate, entryPath, entryLabel, type Entry } from '../blog';
+import { readingTime, fmtDate, entryPath, entryLabel, CATEGORIES, type Entry } from '../blog';
 import { breadcrumbLd, blogPostingLd, faqLd, pageUrl } from '../seo';
 import { games, statusLabel } from '../data';
+import { publicImageSize } from '../imageSize';
 
 interface Props {
   post: Entry;
@@ -26,7 +27,15 @@ const section = isDevlog ? { name: 'Devlog', path: '/devlog' } : { name: 'Blog',
 const label = entryLabel(post);
 // Devlog crumbs read "Devlog / Layerfall · Production"; articles "Blog / Guides".
 const crumb = isDevlog ? `${game?.title ?? 'Studio'} · ${label}` : label;
-const gallery = post.collection === 'devlog' ? post.data.gallery : [];
+// …and link to that game's devlog timeline or the article's category page.
+const crumbHref = isDevlog
+  ? `/devlog/game/${data.game}/`
+  : `/blog/category/${CATEGORIES.find((c) => c.name === label)?.slug ?? label.toLowerCase()}/`;
+const gallery = await Promise.all(
+  (post.collection === 'devlog' ? post.data.gallery : []).map(async (g) => ({ ...g, size: await publicImageSize(g.src) }))
+);
+const coverSize = await publicImageSize(data.cover);
+const gameCoverSize = await publicImageSize(game?.cover);
 
 const path = entryPath(post);
 const url = pageUrl(path);
@@ -59,7 +68,7 @@ const longTitle = data.title.length > 40;
         <nav class="crumbs mono" aria-label="Breadcrumb">
           <a href="/">Home</a><span aria-hidden="true">/</span>
           <a href={`${section.path}/`}>{section.name}</a><span aria-hidden="true">/</span>
-          <span aria-current="page">{crumb}</span>
+          <a href={crumbHref}>{crumb}</a>
         </nav>
         <h1 class:list={['post-hero__title', { 'post-hero__title--long': longTitle }]}>{data.title}</h1>
         <p class="post-hero__dek">{data.description}</p>
@@ -76,7 +85,7 @@ const longTitle = data.title.length > 40;
       </div>
       {data.cover && (
         <div class="wrap">
-          <img class="post-hero__cover" src={data.cover} alt={data.coverAlt ?? ''} decoding="async" />
+          <img class="post-hero__cover" src={data.cover} alt={data.coverAlt ?? ''} {...coverSize} decoding="async" fetchpriority="high" />
         </div>
       )}
     </header>
@@ -127,7 +136,7 @@ const longTitle = data.title.length > 40;
               {gallery.map((g) => (
                 <figure>
                   <a href={g.src} target="_blank" rel="noopener">
-                    <img src={g.src} alt={g.alt} loading="lazy" decoding="async" />
+                    <img src={g.src} alt={g.alt} {...g.size} loading="lazy" decoding="async" />
                   </a>
                   {g.caption && <figcaption class="mono">{g.caption}</figcaption>}
                 </figure>
@@ -138,7 +147,7 @@ const longTitle = data.title.length > 40;
 
         {game && (
           <aside class="game-promo" style={`--g1:${game.g1}; --g2:${game.g2};`}>
-            {game.cover && <img class="game-promo__img" src={game.cover} alt={`${game.title} key art`} loading="lazy" decoding="async" />}
+            {game.cover && <img class="game-promo__img" src={game.cover} alt={`${game.title} key art`} {...gameCoverSize} loading="lazy" decoding="async" />}
             <div class="game-promo__body">
               <p class="mono">{game.genre} · {game.platforms.join(' / ')} · {statusLabel[game.status]}</p>
               <p class="game-promo__title">{game.title}</p>

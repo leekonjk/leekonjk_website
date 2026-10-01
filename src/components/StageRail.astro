@@ -6,6 +6,7 @@
 //   <StageRail entries={e} />                     → studio-process track (no game)
 import { RAIL_STAGES, railIndex, STAGE_NOTES, fmtDate, type DevlogEntry } from '../blog';
 import type { Game, GameStatus } from '../data';
+import { publicImageSize } from '../imageSize';
 
 interface Props {
   game?: Game;
@@ -26,6 +27,15 @@ const steps = RAIL_STAGES.map((stage, i) => ({
   // oldest first inside a stage, so the column reads top-down in time order
   entries: entries.filter((e) => railIndex(e.data.stage) === i).reverse(),
 }));
+// Intrinsic sizes for every thumbnail on the rail, keyed by image path.
+const sizes = new Map(
+  await Promise.all(
+    entries
+      .flatMap((e) => [e.data.cover, ...e.data.gallery.slice(0, 3).map((g) => g.src)])
+      .filter((src): src is string => !!src)
+      .map(async (src) => [src, await publicImageSize(src)] as const)
+  )
+);
 const glyphOf = (e: DevlogEntry) =>
   e.data.glyph ?? e.data.title.replace(/[^A-Za-z0-9]/g, '').charAt(0).toUpperCase();
 ---
@@ -48,7 +58,7 @@ const glyphOf = (e: DevlogEntry) =>
                 {!compact && (
                   <span class="rail-entry__thumb">
                     {e.data.cover ? (
-                      <img src={e.data.cover} alt={e.data.coverAlt ?? e.data.title} loading="lazy" decoding="async" />
+                      <img src={e.data.cover} alt={e.data.coverAlt ?? e.data.title} {...sizes.get(e.data.cover)} loading="lazy" decoding="async" />
                     ) : (
                       <span aria-hidden="true">{glyphOf(e)}</span>
                     )}
@@ -60,7 +70,7 @@ const glyphOf = (e: DevlogEntry) =>
                 </span>
                 {!compact && e.data.gallery.length > 0 && (
                   <span class="rail-entry__gallery" aria-hidden="true">
-                    {e.data.gallery.slice(0, 3).map((g) => <img src={g.src} alt={g.alt} loading="lazy" decoding="async" />)}
+                    {e.data.gallery.slice(0, 3).map((g) => <img src={g.src} alt={g.alt} {...sizes.get(g.src)} loading="lazy" decoding="async" />)}
                     {e.data.gallery.length > 3 && <span>+{e.data.gallery.length - 3}</span>}
                   </span>
                 )}

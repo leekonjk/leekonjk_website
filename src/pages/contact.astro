@@ -3,18 +3,22 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import FAQ from '../components/FAQ.astro';
 import Icon from '../components/Icon.astro';
 import { faqs } from '../data';
-import { breadcrumbLd, faqLd } from '../seo';
+import { breadcrumbLd, faqLd, studioPageLd } from '../seo';
 ---
 
 <BaseLayout
-  title="Contact Leekon Studio — Hire a Unity Game Developer"
+  title="Start a Unity Game Project — Contact Leekon Studio"
   description="Tell Leekon Studio about your game. Hire an indie Unity game development team for prototypes, full production and porting. We reply within two working days."
-  jsonLd={[breadcrumbLd([{ name: 'Contact', path: '/contact' }]), faqLd(faqs)]}
+  jsonLd={[
+    breadcrumbLd([{ name: 'Contact', path: '/contact' }]),
+    studioPageLd('ContactPage', '/contact', 'Contact Leekon Studio'),
+    faqLd(faqs),
+  ]}
 >
   <section class="section" style="padding-top: clamp(3rem, 6vw, 6rem); padding-bottom: clamp(2rem, 4vw, 3.5rem);">
     <div class="wrap">
-      <p class="eyebrow" data-reveal>Start a project</p>
-      <h1 class="display" style="font-size: var(--step-4); margin-block: 1rem 0.5rem;" data-reveal>
+      <h1 class="display" style="font-size: var(--step-4); margin-block: 0 0.5rem;" data-reveal>
+        <span class="eyebrow h1-kicker">Contact Leekon Studio</span>
         Press <span class="grad-text">start</span>
       </h1>
       <p class="lead" style="margin-top: 1rem;" data-reveal>
@@ -33,7 +37,7 @@ import { breadcrumbLd, faqLd } from '../seo';
           </div>
           <div>
             <dt><Icon name="pin" /> Studio</dt>
-            <dd>Islamabad, PK<br />Working worldwide</dd>
+            <dd><a href="/game-studio-pakistan/">Islamabad, Pakistan</a><br />Working worldwide</dd>
           </div>
           <div>
             <dt><Icon name="clock" /> Response</dt>
@@ -87,6 +91,9 @@ import { breadcrumbLd, faqLd } from '../seo';
             <button type="submit" class="btn">Send enquiry <span class="arrow">→</span></button>
             <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
           </div>
+          <p class="mono muted" style="font-size: var(--step--1); margin-top: 1rem;">
+            We only use what you send to reply to you. See our <a href="/privacy/" class="inline-link">privacy policy</a>.
+          </p>
         </form>
       </div>
     </div>

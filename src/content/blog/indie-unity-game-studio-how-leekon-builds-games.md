@@ -76,7 +76,7 @@ Our checklist covers draw calls, texture sizes, garbage collection and physics s
 
 Here's a look at what's on the workbench:
 
-- **[Layerfall](/games/layerfall/)**: a co-op dungeon extraction game for up to four players on PC. Go deeper, grab more, and make it back up alive.
+- **[Layerfall](/games/layerfall/)**: a co-op dungeon extraction game for up to four players on PC. Go deeper, grab more, and make it back up alive. The [Layerfall devlog](/devlog/layerfall-co-op-extraction-devlog/) covers how we designed it.
 - **Void Drift**: anti-gravity time-attack racing on Android and iOS, built around a one-touch drift model.
 - **Emberfall**: a tower defense game set in an endless volcanic winter, where every run rebuilds the map.
 
@@ -90,6 +90,6 @@ It also means we can say no. We don't take on more projects than we can give rea
 
 ## Working with Leekon
 
-We don't only make our own games. The same team and process are available for studios and founders who need help building theirs, whether that's a fixed-price prototype, full production, or co-development alongside an existing team. See [our Unity game development services](/services/) for the details.
+We don't only make our own games. The same team and process are available for studios and founders who need help building theirs, whether that's a fixed-price prototype, full production, or co-development alongside an existing team. See [our Unity game development services](/services/) for the details, or read more about our [game studio in Pakistan](/game-studio-pakistan/).
 
 If you have a game idea, or a game that needs a hand to reach the finish line, [tell us about it](/contact/). We read every message.

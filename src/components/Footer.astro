@@ -19,14 +19,14 @@ const year = new Date().getFullYear();
       </div>
 
       <nav class="footer__col" aria-label="Games">
-        <h4>Games</h4>
+        <h2>Games</h2>
         <ul>
           {games.map((g) => <li><a href={`/games/${g.slug}/`}>{g.title}</a></li>)}
         </ul>
       </nav>
 
       <nav class="footer__col" aria-label="Studio">
-        <h4>Studio</h4>
+        <h2>Studio</h2>
         <ul>
           <li><a href="/work/">All games</a></li>
           <li><a href="/services/">Services</a></li>
@@ -37,7 +37,7 @@ const year = new Date().getFullYear();
       </nav>
 
       <nav class="footer__col" aria-label="Resources">
-        <h4>Resources</h4>
+        <h2>Resources</h2>
         <ul>
           <li><a href="/blog/">Blog</a></li>
           <li><a href="/devlog/">Devlog</a></li>
@@ -53,6 +53,7 @@ const year = new Date().getFullYear();
       <span>Islamabad <span data-clock>--:--:--</span> PKT</span>
       <span><span class="status" style="font-size: inherit; color: inherit;"><span class="dot" aria-hidden="true"></span> Studio online</span></span>
       <span>Made with Unity &amp; Astro</span>
+      <span><a href="/privacy/">Privacy</a></span>
     </div>
   </div>
 </footer>

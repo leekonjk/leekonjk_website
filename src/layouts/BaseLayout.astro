@@ -3,6 +3,11 @@ import { ViewTransitions } from 'astro:transitions';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Analytics from '@vercel/analytics/astro';
+// Self-hosted fonts (no render-blocking request to Google Fonts).
+import '@fontsource-variable/archivo/wght.css';
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource/space-mono/latin-400.css';
+import '@fontsource/space-mono/latin-700.css';
 import '../styles/global.css';
 import { STUDIO_NAME, DEFAULT_OG_IMAGE, organizationLd, websiteLd } from '../seo';
 
@@ -56,11 +61,11 @@ const schemas = [organizationLd, ...(Astro.url.pathname === '/' ? [websiteLd] : 
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="alternate" type="application/rss+xml" title="Leekon Studio Devlog" href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Leekon Studio — Blog & Devlog" href="/rss.xml" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={STUDIO_NAME} />
-    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
     <link rel="canonical" href={canonical} />
 
     <meta property="og:type" content={type} />
@@ -119,12 +124,6 @@ const schemas = [organizationLd, ...(Astro.url.pathname === '/' ? [websiteLd] : 
     </script>
     <meta name="theme-color" content="#0b0b0c" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
-    />
     <ViewTransitions />
     <Analytics />
   </head>
@@ -260,6 +259,11 @@ const schemas = [organizationLd, ...(Astro.url.pathname === '/' ? [websiteLd] : 
               el.textContent = pad ? String(v).padStart(2, '0') : String(v);
             });
           } else {
+            // The HTML carries the real numbers (for crawlers and no-JS); reset to
+            // zero here so the count-up has somewhere to start from.
+            counters.forEach((el) => {
+              el.textContent = (el.dataset.pad ?? '') === 'true' ? '00' : '0';
+            });
             const cio = new IntersectionObserver(
               (entries) => {
                 for (const e of entries) {
