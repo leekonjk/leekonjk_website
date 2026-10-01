@@ -59,7 +59,7 @@ Ads and a simple "remove ads" purchase are quick to integrate. A full in-app eco
 
 ### 5. Who builds it (and where)
 
-Hourly rates vary widely by region. As a rough guide, experienced game developers bill around **$80–$150/hour in North America and Western Europe**, **$40–$70 in Eastern Europe**, and **$20–$45 in South and Southeast Asia**, which is where we work from as a [game studio in Islamabad, Pakistan](/game-studio-pakistan/). A cheaper rate only saves money if the team is experienced enough not to rebuild things twice — check their shipped games, not their slide deck.
+Hourly rates vary widely by region. As a rough guide, experienced game developers bill around **$80–$150/hour in North America and Western Europe**, **$40–$70 in Eastern Europe**, and **$20–$45 in South and Southeast Asia**, which is where we work from as a [game studio in Islamabad, Pakistan](/game-studio-pakistan/). We break those local numbers down in [game development cost in Pakistan](/blog/game-development-cost-in-pakistan/). A cheaper rate only saves money if the team is experienced enough not to rebuild things twice — check their shipped games, not their slide deck.
 
 ## A typical budget, broken down
 

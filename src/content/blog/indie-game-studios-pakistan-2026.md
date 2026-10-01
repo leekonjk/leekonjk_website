@@ -57,6 +57,8 @@ A few more numbers describe the market:
 - In the same study, **40% of studios had 1 to 10 people**, and 80% focused on simulation games.
 - The government-backed Centres of Excellence in Gaming and Animation (CEGA) are in **Karachi and Lahore**. Lahore has the most studios, with Islamabad and Karachi behind it.
 
+Our guide to [game development in Pakistan](/blog/game-development-in-pakistan/) goes through these numbers in full.
+
 So Pakistan has many small studios. But most of them build mobile games funded by ads, often for foreign publishers. Studios making their own original, design-led games are a much smaller group.
 
 ## Indie game studios in Pakistan to know in 2026
