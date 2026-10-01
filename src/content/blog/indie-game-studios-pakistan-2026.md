@@ -33,6 +33,8 @@ faqs:
 ---
 Search for "indie game studio" and Google shows the same questions every time: what counts as indie, who the top indie developers are, and whether Minecraft is indie or AAA. Most answers are written for the US and Europe. This guide answers them for Pakistan in 2026, from a team that runs an indie studio in Islamabad.
 
+Looking for a studio to build your game, not a guide? Go straight to our [indie game studio in Islamabad, Pakistan](/game-studio-pakistan/).
+
 ## What is considered an indie game studio?
 
 An indie game studio is an **independent** one. The team pays for its own games, owns its own ideas and decides what to build. No large publisher controls the project.
@@ -102,4 +104,4 @@ For real budget numbers, see our guide to [how much a mobile game costs to make]
 - Minecraft started indie and has been a Microsoft game since 2014.
 - Most indie developers are not rich. A small scope and steady income keep a studio alive.
 
-If you are looking for an [indie game studio in Pakistan](/game-studio-pakistan/) to build with, or just want to follow one, [say hello](/contact/).
+If you want a team to build with, our [game studio in Islamabad](/game-studio-pakistan/) page has what we do and what it costs. To follow along or ask a question, [say hello](/contact/).
