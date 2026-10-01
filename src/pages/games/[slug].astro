@@ -51,7 +51,7 @@ const description =
   >
     {game.heroArt ? (
       <img class="game-hero__img" src={game.heroArt} alt={`${game.title} key art`} {...heroSize} decoding="async" fetchpriority="high" />
-    ) : hasCoverArt(game.slug) ? (
+    ) : hasCoverArt(game) ? (
       <div class="game-hero__scene"><GameCoverArt game={game} /></div>
     ) : (
       <span class="game-hero__glyph" aria-hidden="true">{game.glyph}</span>
@@ -78,7 +78,7 @@ const description =
         <div><dt>Genre</dt><dd>{game.genre}</dd></div>
         <div><dt>Platforms</dt><dd>{game.platforms.join(' · ')}</dd></div>
         <div><dt>Status</dt><dd>{statusLabel[game.status]}</dd></div>
-        <div><dt>Year</dt><dd>{game.year}</dd></div>
+        {game.year && <div><dt>Year</dt><dd>{game.year}</dd></div>}
         <div><dt>Engine</dt><dd>Unity / C#</dd></div>
       </dl>
     </div>
@@ -115,30 +115,24 @@ const description =
     </div>
   </section>
 
-  <!-- SCREENS (real captures when provided, placeholders otherwise) -->
-  <section class="section" style="padding-top: 0;">
-    <div class="wrap">
-      <div class="sec-head" data-reveal>
-        <p class="eyebrow">In motion</p>
-        <h2>Screens</h2>
-      </div>
-      <div class="screens" style={`--g1:${game.g1}; --g2:${game.g2};`} data-reveal>
-        {screens.length ? (
-          screens.map((s) => (
+  <!-- SCREENS (only when there are real captures) -->
+  {screens.length > 0 && (
+    <section class="section" style="padding-top: 0;">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <p class="eyebrow">In motion</p>
+          <h2>Screens</h2>
+        </div>
+        <div class="screens" style={`--g1:${game.g1}; --g2:${game.g2};`} data-reveal>
+          {screens.map((s) => (
             <a class="screen screen--art" href={s.src} target="_blank" rel="noopener" aria-label={`View full size: ${s.alt}`}>
               <img src={s.src} alt={s.alt} {...s.size} loading="lazy" decoding="async" />
             </a>
-          ))
-        ) : (
-          <>
-            <div class="screen"><span>Key art — coming soon</span></div>
-            <div class="screen"><span>Screenshot 01</span></div>
-            <div class="screen"><span>Screenshot 02</span></div>
-          </>
-        )}
+          ))}
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  )}
 
   <!-- PAGER -->
   <section class="section" style="padding-top: 0;">
@@ -174,12 +168,14 @@ const description =
   <section class="section panel-ink">
     <div class="wrap">
       <div class="cta-block" data-reveal>
-        <p class="eyebrow">{game.status === 'released' ? 'Play it' : 'Follow along'}</p>
-        <h2>{game.status === 'released' ? 'Want a build?' : 'Want early access?'}</h2>
+        <p class="eyebrow">{game.status === 'released' ? 'Play it' : game.status === 'prototype' ? 'Prototype' : 'Follow along'}</p>
+        <h2>{game.status === 'released' ? 'Want a build?' : game.status === 'prototype' ? 'Curious how it was built?' : 'Want early access?'}</h2>
         <p class="muted" style="max-width: 42ch;">
           {game.status === 'released'
-            ? 'Store links are on the way — until then, drop us a line and we’ll send you a build directly.'
-            : 'We share progress in the devlog and hand out test builds to people who ask nicely.'}
+            ? 'Drop us a line and we’ll send you a build directly.'
+            : game.status === 'prototype'
+              ? 'This one is a prototype. Ask and we’ll tell you more about how it was built.'
+              : 'We share progress in the devlog and hand out test builds to people who ask nicely.'}
         </p>
         {game.storeUrl ? (
           <a href={game.storeUrl} class="btn" target="_blank" rel="noopener">{game.storeLabel ?? 'Play now'} <span class="arrow">↗</span></a>

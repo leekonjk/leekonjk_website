@@ -1,5 +1,5 @@
 // Tints for the illustrated placeholder covers (see GameCoverArt.astro).
-// A game listed here gets a drawn scene until it has real key art.
+// A game whose `art` field names one of these gets that drawn scene until it has real key art.
 export const coverTints: Record<string, [string, string]> = {
   'void-drift': ['#8b7bff', '#3fd6ff'],
   emberfall: ['#ff6a3d', '#ffb347'],
@@ -8,4 +8,4 @@ export const coverTints: Record<string, [string, string]> = {
   'nova-post': ['#ffb44a', '#7fa8ff'],
 };
 
-export const hasCoverArt = (slug: string) => slug in coverTints;
+export const hasCoverArt = (game: { art?: string }) => !!game.art && game.art in coverTints;

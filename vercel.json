@@ -4,7 +4,17 @@
     { "source": "/blog/finding-the-fun/", "destination": "/devlog/finding-the-fun/", "permanent": true },
     { "source": "/blog/layerfall-co-op-extraction-devlog", "destination": "/devlog/layerfall-co-op-extraction-devlog/", "permanent": true },
     { "source": "/blog/layerfall-co-op-extraction-devlog/", "destination": "/devlog/layerfall-co-op-extraction-devlog/", "permanent": true },
-    { "source": "/sitemap.xml", "destination": "/sitemap-index.xml", "permanent": true }
+    { "source": "/sitemap.xml", "destination": "/sitemap-index.xml", "permanent": true },
+    { "source": "/games/void-drift", "destination": "/work/", "permanent": true },
+    { "source": "/games/void-drift/", "destination": "/work/", "permanent": true },
+    { "source": "/games/emberfall", "destination": "/work/", "permanent": true },
+    { "source": "/games/emberfall/", "destination": "/work/", "permanent": true },
+    { "source": "/games/lumen", "destination": "/work/", "permanent": true },
+    { "source": "/games/lumen/", "destination": "/work/", "permanent": true },
+    { "source": "/games/gridlock", "destination": "/work/", "permanent": true },
+    { "source": "/games/gridlock/", "destination": "/work/", "permanent": true },
+    { "source": "/games/nova-post", "destination": "/work/", "permanent": true },
+    { "source": "/games/nova-post/", "destination": "/work/", "permanent": true }
   ],
   "headers": [
     {

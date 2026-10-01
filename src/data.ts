@@ -1,6 +1,6 @@
 // =====================================================================
 // Site content — edit this file to update games, services, and stats.
-// All titles/numbers below are placeholders: swap in your real games.
+// These are the studio's real projects: keep every claim here true.
 // =====================================================================
 
 export interface Service {
@@ -25,7 +25,8 @@ export interface Game {
   tagline: string;
   genre: string;
   platforms: string[];
-  year: string;
+  /** Year made. Leave out when it isn't known. */
+  year?: string;
   status: GameStatus;
   blurb: string;
   about: string[];
@@ -41,6 +42,10 @@ export interface Game {
   /** External page to play / wishlist the game (itch.io, Steam, stores). */
   storeUrl?: string;
   storeLabel?: string;
+  /** Which 3D island to use on the home page (a key in src/scripts/game-world.ts). Defaults to the slug. */
+  island?: string;
+  /** Which drawn cover to use until there is key art (a key in src/gameArt.ts). None when left out. */
+  art?: string;
 }
 
 export interface GameScreen {
@@ -161,123 +166,103 @@ export const games: Game[] = [
   },
   {
     no: '02',
-    slug: 'void-drift',
-    title: 'Void Drift',
-    tagline: 'One thumb. Zero brakes.',
-    genre: 'Arcade Racer',
-    platforms: ['Android', 'iOS'],
+    slug: 'survival',
+    title: 'Survival',
+    tagline: 'Scavenge. Hold out. Don’t get bitten.',
+    genre: 'Zombie Survival',
+    platforms: ['Android'],
     year: '2026',
     status: 'in-dev',
-    blurb: 'Anti-gravity time-attack racing across collapsing neon circuits.',
+    blurb: 'An isometric 3D zombie survival game built for phones.',
     about: [
-      'Void Drift is a one-touch anti-gravity racer built for short, intense sessions. Circuits collapse behind you as you fly, so every run is a race against the track itself — hesitate and the floor is gone.',
-      'Under the hood it is a physics-driven drift model tuned for touch: one thumb steers, momentum does the rest. Ghost replays, daily seeds, and a global time-attack board keep the leaderboard fight honest.',
+      'Survival is an isometric 3D zombie survival game for Android. You scavenge, hold your ground, and try not to get bitten.',
+      'It is in development. The core concept and the isometric setup are in place; zombie AI, combat, and mobile controls and performance are being built now, with a Google Play release planned.',
     ],
     features: [
-      { title: 'One-touch drift model', body: 'A physics-first handling model designed entirely around a single thumb — easy to play, brutal to master.' },
-      { title: 'Collapsing circuits', body: 'Tracks fall apart in real time behind you. The optimal racing line changes every lap.' },
-      { title: 'Daily seed runs', body: 'One procedurally seeded circuit per day, same for every player on earth. One shot at the board.' },
-      { title: 'Ghost replays', body: 'Race the ghost of your best run — or the world record — frame-for-frame at 60 fps.' },
+      { title: 'Isometric 3D', body: 'A fixed isometric view that keeps the whole fight readable on a small screen.' },
+      { title: 'Built for phones', body: 'Touch controls and performance are tuned for Android from the start, not ported later.' },
+      { title: 'Zombie AI and combat', body: 'In progress: how the horde finds you, and how you hold it off.' },
+      { title: 'Google Play', body: 'Planned as the studio’s first store release.' },
     ],
-    g1: '#3b2f8f',
-    g2: '#0e5b74',
-    glyph: 'V',
+    g1: '#3f5f2a',
+    g2: '#2a1d1d',
+    glyph: 'S',
+    island: 'gridlock',
   },
   {
     no: '03',
-    slug: 'emberfall',
-    title: 'Emberfall',
-    tagline: 'Hold the last warm place on earth.',
+    slug: 'realm-rush',
+    title: 'Realm Rush',
+    tagline: 'Every tower bends the path.',
     genre: 'Tower Defense',
-    platforms: ['PC', 'Mobile'],
-    year: '2026',
-    status: 'in-dev',
-    blurb: 'Hold the last bastion through an endless volcanic winter. Every run rebuilds the map.',
+    platforms: ['PC'],
+    status: 'prototype',
+    blurb: 'A tower defense prototype where enemies re-route around every tower you place.',
     about: [
-      'Emberfall is a roguelite tower defense set in the ash of a dead volcano. Heat is your only currency: towers burn it, walls leak it, and the cold outside never stops pressing in.',
-      'Each run rebuilds the bastion from a new seed — new chokepoints, new ember veins, new ways to lose. Between runs, a persistent tech tree slowly turns your refugees into engineers.',
+      'Realm Rush is a tower defense prototype built in Unity. Enemies find their way with breadth-first search (BFS) pathfinding, so each tower you place changes the route they take.',
+      'It is a small prototype, not a released game.',
     ],
     features: [
-      { title: 'Heat as economy', body: 'One resource for everything: firepower, walls, and keeping your people alive. Spend it like blood.' },
-      { title: 'Procedural bastions', body: 'The fortress layout regenerates every run. Mastery is in reading the map, not memorising it.' },
-      { title: 'Persistent tech tree', body: 'Every defeat feeds the forge. Unlock new towers, edicts, and survivors across runs.' },
-      { title: 'Storm nights', body: 'Scripted blizzard waves that bend the rules — and drop the rarest salvage in the game.' },
+      { title: 'BFS pathfinding', body: 'Enemies search the grid for the shortest open route and take it.' },
+      { title: 'Placement matters', body: 'A tower is also a wall. Where you build decides where the enemies walk.' },
     ],
     g1: '#7a2d1d',
     g2: '#3d1b4f',
-    glyph: 'E',
+    glyph: 'R',
+    island: 'emberfall',
+    art: 'emberfall',
   },
   {
     no: '04',
-    slug: 'lumen',
-    title: 'Lumen',
-    tagline: 'Think in beams.',
-    genre: 'Puzzle Platformer',
-    platforms: ['PC', 'Web'],
+    slug: 'endless-runner',
+    title: 'Endless Runner',
+    tagline: 'Run. Dodge. Collect.',
+    genre: '3D Runner',
+    platforms: ['PC', 'Mobile'],
     year: '2025',
-    status: 'released',
-    blurb: 'Bend light, cast shadows, and think in beams through 60 hand-built chambers.',
+    status: 'prototype',
+    blurb: 'A 3D endless runner with a track built from procedural chunks.',
     about: [
-      'Lumen is a puzzle platformer about carrying light through the dark. Every chamber is a small machine of mirrors, prisms, and shadow — and you are the only moving part.',
-      'Sixty hand-built chambers introduce one idea each and then ask you to combine all of them. No timers, no combat, no text: just you, the beam, and the slowly assembling picture of where the light has to go.',
+      'Endless Runner is a 3D runner made in Unity. You run forward through an endless track, dodge obstacles, and collect coins and apples for as long as you can survive.',
+      'The track is spawned in chunks using procedural generation, so no two runs are the same. It was built in 2025 and the source is on GitHub.',
     ],
     features: [
-      { title: '60 hand-built chambers', body: 'No filler, no procedural padding — every room was designed, tested, and cut down to its best version.' },
-      { title: 'Real light simulation', body: 'Beams reflect, refract, and split by actual 2D optics. If it looks like it should work, it works.' },
-      { title: 'Shadow platforming', body: 'Cast shadows are solid ground. Redirect the light and you redraw the level geometry.' },
-      { title: 'Wordless storytelling', body: 'The story is told entirely in light and architecture. Nothing to read, everything to notice.' },
+      { title: 'Procedural chunks', body: 'The path is assembled from reusable chunk prefabs as you run.' },
+      { title: 'Obstacles and pickups', body: 'Random obstacles to dodge, coins and apples to grab.' },
+      { title: 'Swipe or keyboard', body: 'Plays with swipe controls on a phone or the keyboard on PC.' },
+      { title: 'Score UI', body: 'Score and distance tracking on screen.' },
     ],
-    g1: '#1d5c50',
-    g2: '#28306e',
-    glyph: 'L',
+    g1: '#3b2f8f',
+    g2: '#0e5b74',
+    glyph: 'E',
+    island: 'void-drift',
+    art: 'void-drift',
+    storeUrl: 'https://github.com/leekonjk/Temple-Run',
+    storeLabel: 'View source on GitHub',
   },
   {
     no: '05',
-    slug: 'gridlock',
-    title: 'Gridlock',
-    tagline: 'Three rules. Three hundred knots.',
-    genre: 'Logic Puzzle',
-    platforms: ['Android', 'iOS'],
-    year: '2025',
-    status: 'released',
-    blurb: 'A minimalist traffic-untangling puzzler. Three rules, three hundred knots.',
-    about: [
-      'Gridlock is a pure logic puzzler about untangling traffic on a grid. Cars move in straight lines, never reverse, and must all exit — that is the entire rulebook.',
-      'From those three rules come three hundred handcrafted knots, tuned so that every solution feels obvious in hindsight and impossible thirty seconds earlier. No ads mid-puzzle, no energy meters, no tricks.',
-    ],
-    features: [
-      { title: 'Three rules only', body: 'Learnable in ten seconds. The depth comes from the knots, not the rulebook.' },
-      { title: '300 handcrafted levels', body: 'Every puzzle authored and difficulty-tested by humans. The curve never spikes, never stalls.' },
-      { title: 'One-hand play', body: 'Portrait mode, thumb-reach controls, sessions that fit inside a bus stop.' },
-      { title: 'Zen mode', body: 'No timers, no move counters — just the knot, untied at your own pace.' },
-    ],
-    g1: '#144a78',
-    g2: '#12403a',
-    glyph: 'G',
-  },
-  {
-    no: '06',
-    slug: 'nova-post',
-    title: 'Nova Post',
-    tagline: 'Special delivery, low orbit.',
-    genre: 'Cozy Sim',
+    slug: 'countdown',
+    title: 'Countdown',
+    tagline: 'One break. No time.',
+    genre: 'Arcade',
     platforms: ['Game jam build'],
-    year: '2024',
     status: 'prototype',
-    blurb: 'Deliver mail between drifting space stations. Made in 72 hours, played far longer.',
+    blurb: 'A game-jam game: eat, hit the toilet and get back to class before the break ends.',
     about: [
-      'Nova Post began as a 72-hour game jam entry: you are the last postal worker in a quiet corner of space, delivering letters between drifting stations that never stay put.',
-      'The jam build found a small devoted audience, and the prototype still gets played in the studio on Fridays. A full production version is on the someday list — the fun is proven; the scope is waiting for its moment.',
+      'Countdown was made for a game jam with the theme “countdown”. You have one break: eat, hit the toilet, and get back to class, while teachers chase you and friends won’t stop talking.',
+      'After the jam we profiled it with the Unity Profiler, found it was CPU-bound at about 19 ms per frame, and optimised the scripts to remove the frame drops.',
     ],
     features: [
-      { title: 'Momentum flying', body: 'Newtonian drift with a forgiving hand — coasting between stations is the whole game feel.' },
-      { title: 'Handwritten letters', body: 'Every delivery is a real note between two characters. Read them or respect the seal — your call.' },
-      { title: 'A drifting world', body: 'Stations orbit and wander, so no two delivery routes are ever quite the same.' },
-      { title: '72-hour honesty', body: 'The jam build, preserved as-is. Rough edges included, free forever.' },
+      { title: 'One break', body: 'The whole game is a single countdown. Everything you do costs time.' },
+      { title: 'Teachers on your tail', body: 'Get caught and the break is over.' },
+      { title: 'Mash to escape', body: 'Friends trap you in conversations. Mash buttons to get away.' },
+      { title: 'Profiled and optimised', body: 'Frame drops traced to CPU-bound scripts and fixed.' },
     ],
     g1: '#5c3a14',
     g2: '#233a63',
-    glyph: 'N',
+    glyph: 'C',
+    island: 'nova-post',
   },
 ];
 
@@ -316,7 +301,7 @@ export const showreel: SiteVideo = {
 
 export const siteTour: SiteVideo = {
   name: 'Leekon Studio website tour',
-  description: 'A 22-second tour of leekon.studio: six games, four services, the Layerfall game page, the devlog, and the contact form.',
+  description: 'A 22-second tour of leekon.studio: our games, four services, the Layerfall game page, the devlog, and the contact form.',
   src: '/video/site-tour.mp4',
   poster: '/video/site-tour-poster.webp',
   duration: 22,
@@ -332,9 +317,9 @@ export const siteTour: SiteVideo = {
 
 /** value must be numeric — it animates as a count-up when scrolled into view. */
 export const stats = [
-  { value: 6, suffix: '', label: 'Games built' },
-  { value: 3, suffix: '', label: 'In production' },
-  { value: 250, suffix: 'K+', label: 'Players reached' },
+  { value: games.length, suffix: '', label: 'Games and prototypes' },
+  { value: games.filter((g) => g.status === 'in-dev').length, suffix: '', label: 'In development' },
+  { value: 2025, suffix: '', label: 'Founded' },
   { value: 60, suffix: 'fps', label: 'Or it doesn’t ship' },
 ];
 

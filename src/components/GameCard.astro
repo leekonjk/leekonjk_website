@@ -27,7 +27,7 @@ const coverSize = await publicImageSize(game.cover);
   <div class:list={['game-card__cover', { 'game-card__cover--art': game.cover }]}>
     {game.cover ? (
       <img class="game-card__img" src={game.cover} alt={`${game.title} key art`} {...coverSize} loading="lazy" decoding="async" />
-    ) : hasCoverArt(game.slug) ? (
+    ) : hasCoverArt(game) ? (
       <GameCoverArt game={game} class="game-card__scene" />
     ) : (
       <span class="game-card__glyph" aria-hidden="true">{game.glyph}</span>
@@ -40,7 +40,7 @@ const coverSize = await publicImageSize(game.cover);
     {featured && <span class="game-card__tagline">{game.genre} · Featured</span>}
     <div class="game-card__head">
       <h3>{game.title}</h3>
-      <span class="game-card__year">{game.year}</span>
+      {game.year && <span class="game-card__year">{game.year}</span>}
     </div>
     <p>{featured ? `${game.tagline} ${game.blurb}` : game.blurb}</p>
     <div class="game-card__tags">

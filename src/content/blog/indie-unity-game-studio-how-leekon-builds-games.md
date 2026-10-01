@@ -77,10 +77,10 @@ Our checklist covers draw calls, texture sizes, garbage collection and physics s
 Here's a look at what's on the workbench:
 
 - **[Layerfall](/games/layerfall/)**: a co-op dungeon extraction game for up to four players on PC. Go deeper, grab more, and make it back up alive. The [Layerfall devlog](/devlog/layerfall-co-op-extraction-devlog/) covers how we designed it.
-- **Void Drift**: anti-gravity time-attack racing on Android and iOS, built around a one-touch drift model.
-- **Emberfall**: a tower defense game set in an endless volcanic winter, where every run rebuilds the map.
+- **[Survival](/games/survival/)**: an isometric 3D zombie survival game for Android, in development.
+- **[Countdown](/games/countdown/)**: a game-jam game about getting everything done in one school break.
 
-You can see all of them, including our released games Lumen and Gridlock, on [our games page](/work/).
+You can see all of them, with our earlier prototypes, on [our games page](/work/).
 
 ## Why small teams make better games
 
