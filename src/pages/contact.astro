@@ -103,11 +103,14 @@ import { breadcrumbLd, faqLd, studioPageLd } from '../seo';
     function initForm() {
     const form = document.getElementById('contact-form');
     const status = document.getElementById('form-status');
+    // The server's spam filter uses how long the form was open before sending.
+    let openedAt = Date.now();
 
     form?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = form.querySelector('button[type="submit"]');
       const data = new FormData(form);
+      data.set('elapsed', String(Date.now() - openedAt));
 
       status.dataset.state = '';
       status.textContent = 'Sending…';
@@ -124,6 +127,11 @@ import { breadcrumbLd, faqLd, studioPageLd } from '../seo';
           status.dataset.state = 'ok';
           status.textContent = 'Sent — talk soon.';
           form.reset();
+          openedAt = Date.now();
+        } else if (res.status === 400 && json.message) {
+          // something the visitor can fix (missing field, shortened link…)
+          status.dataset.state = 'err';
+          status.textContent = json.message;
         } else {
           throw new Error(json.message || 'Failed');
         }
