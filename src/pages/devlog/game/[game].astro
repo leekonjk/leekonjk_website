@@ -35,6 +35,8 @@ const description = game
 <BaseLayout
   title={game ? `${game.title} Devlog — Development Timeline | Leekon Studio` : 'How We Make Games — Studio Process Devlog | Leekon Studio'}
   description={description}
+  // A timeline with a single entry is too thin to index on its own.
+  noindex={entries.length < 2}
   image={game?.cover}
   imageAlt={game?.cover ? `${game.title} key art` : undefined}
   jsonLd={[

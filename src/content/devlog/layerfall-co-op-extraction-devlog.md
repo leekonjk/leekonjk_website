@@ -66,6 +66,6 @@ It also means a bad run never feels completely wasted. The dungeon remembers wha
 
 ## What we're working on now
 
-Layerfall is **in development for PC**. Right now our focus is the part everything else depends on: making the push-or-pull decision feel tense on every layer, and making co-op runs readable and fair when things go wrong. The same grey-box-first approach we describe in [how we prototype](/devlog/finding-the-fun/) is what got the core loop here.
+[Layerfall](/games/layerfall/) is **in development for PC**. Right now our focus is the part everything else depends on: making the push-or-pull decision feel tense on every layer, and making co-op runs readable and fair when things go wrong. The same grey-box-first approach we describe in [how we prototype](/devlog/finding-the-fun/) is what got the core loop here.
 
 If co-op extraction is your kind of game, the best way to follow along is the [Layerfall page on itch.io](https://leekonjk.itch.io/layerfall) — that's where builds and updates land first. You can also see screenshots and the full feature list on the [Layerfall game page](/games/layerfall/).

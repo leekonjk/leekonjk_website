@@ -22,6 +22,7 @@ import { workModels } from '../data';
             <span class="mono">{m.time}</span>
           </div>
           <h3>{m.title}</h3>
+          <p class="model__price">{m.price} <span class="mono">{m.priceNote}</span></p>
           <p>{m.body}</p>
           <ul class="model__points">
             {m.points.map((pt) => <li>{pt}</li>)}

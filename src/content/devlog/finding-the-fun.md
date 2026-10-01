@@ -27,3 +27,5 @@ Polish is a lie detector's worst enemy. Beautiful art makes a mediocre mechanic 
 3. **Keep, twist, or kill.** Fun? Production candidate. Almost? One more week with one change. Neither? It goes in the graveyard, and the graveyard is allowed to be big.
 
 Most ideas die in week one, and that's the system working. The ones that survive have already proven the only thing that matters — the fun is in the mechanic, not in the promise.
+
+This is the same loop behind the fixed-price prototype in our [Unity game development services](/services/). For how it fits into the rest of production, read [how Leekon builds games](/blog/indie-unity-game-studio-how-leekon-builds-games/).

@@ -7,6 +7,7 @@ import StageRail from '../../components/StageRail.astro';
 import GameCoverArt from '../../components/GameCoverArt.astro';
 import { hasCoverArt } from '../../gameArt';
 import { getPosts, getDevlog } from '../../blog';
+import { publicImageSize } from '../../imageSize';
 
 export function getStaticPaths() {
   return games.map((game, i) => ({
@@ -22,11 +23,20 @@ export function getStaticPaths() {
 const { game, prev, next } = Astro.props;
 const devlog = (await getDevlog()).filter((p) => p.data.game === game.slug);
 const articles = (await getPosts()).filter((p) => p.data.game === game.slug);
+const heroSize = await publicImageSize(game.heroArt);
+const screens = await Promise.all((game.screens ?? []).map(async (s) => ({ ...s, size: await publicImageSize(s.src) })));
+// "a" or "an" before the genre; the longer wording is used only when it fits in a search snippet.
+const article = /^[aeiou]/i.test(game.genre) ? 'an' : 'a';
+const longDescription = `${game.title} is ${article} ${game.genre.toLowerCase()} indie game made in Unity by Leekon Studio. ${game.blurb}`;
+const description =
+  longDescription.length <= 160
+    ? longDescription
+    : `${game.title} is ${article} ${game.genre.toLowerCase()} game by Leekon Studio. ${game.blurb}`;
 ---
 
 <BaseLayout
   title={`${game.title} — ${game.genre} Indie Game (${game.platforms.join(', ')}) | Leekon`}
-  description={`${game.title} is a ${game.genre.toLowerCase()} indie game made in Unity by Leekon Studio. ${game.blurb}`}
+  description={description}
   image={game.cover ?? game.heroArt}
   imageAlt={`${game.title} — ${game.tagline}`}
   jsonLd={[
@@ -40,7 +50,7 @@ const articles = (await getPosts()).filter((p) => p.data.game === game.slug);
     style={`--g1:${game.g1}; --g2:${game.g2};`}
   >
     {game.heroArt ? (
-      <img class="game-hero__img" src={game.heroArt} alt={`${game.title} key art`} decoding="async" fetchpriority="high" />
+      <img class="game-hero__img" src={game.heroArt} alt={`${game.title} key art`} {...heroSize} decoding="async" fetchpriority="high" />
     ) : hasCoverArt(game.slug) ? (
       <div class="game-hero__scene"><GameCoverArt game={game} /></div>
     ) : (
@@ -113,10 +123,10 @@ const articles = (await getPosts()).filter((p) => p.data.game === game.slug);
         <h2>Screens</h2>
       </div>
       <div class="screens" style={`--g1:${game.g1}; --g2:${game.g2};`} data-reveal>
-        {game.screens?.length ? (
-          game.screens.map((s) => (
-            <a class="screen screen--art" href={s.src} target="_blank" rel="noopener">
-              <img src={s.src} alt={s.alt} loading="lazy" decoding="async" />
+        {screens.length ? (
+          screens.map((s) => (
+            <a class="screen screen--art" href={s.src} target="_blank" rel="noopener" aria-label={`View full size: ${s.alt}`}>
+              <img src={s.src} alt={s.alt} {...s.size} loading="lazy" decoding="async" />
             </a>
           ))
         ) : (

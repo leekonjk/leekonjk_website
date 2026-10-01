@@ -26,3 +26,7 @@ yarn-error.log*
 
 # brag video working files (captures, frames, tooling)
 brag-output/work/
+
+# SEO audit working files (screenshots, crawl data); the reports themselves are tracked
+leekon.studio-audit/screenshots/
+leekon.studio-audit/data/

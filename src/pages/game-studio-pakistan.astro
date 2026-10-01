@@ -7,14 +7,6 @@ import { breadcrumbLd, faqLd, pageUrl, SITE_URL } from '../seo';
 // Landing page for "game studio in Pakistan" / "indie game studio Islamabad" searches.
 const faqs = [
   {
-    q: 'What is considered an indie game studio?',
-    a: 'An indie (independent) game studio is a small team that funds and makes its own games without a big publisher deciding what gets built. Independence is the test, not size.',
-  },
-  {
-    q: 'How many game studios are there in Pakistan in 2026?',
-    a: 'Pakistan’s Animation, Graphics and Gaming Ecosystem Report (2022–23) counted over 240 game studios of all sizes, mostly in Lahore, Karachi and Islamabad. Most build mobile games for publishers; only a small share are indie studios making original games.',
-  },
-  {
     q: 'Is Leekon Studio a game studio in Pakistan?',
     a: 'Yes. Leekon Studio is an independent Unity game studio based in Islamabad, Pakistan. We make our own original games for PC, Android, iOS and Web, and build games for clients worldwide.',
   },
@@ -36,7 +28,7 @@ const featured = games.slice(0, 3);
 ---
 
 <BaseLayout
-  title="Indie Game Studio in Pakistan — Unity Developers | Leekon"
+  title="Game Studio in Islamabad, Pakistan — Unity Developers | Leekon"
   description="Leekon Studio is an indie game studio in Islamabad, Pakistan. We make original Unity games for PC and mobile and build Unity games for clients worldwide."
   jsonLd={[
     breadcrumbLd([{ name: 'Game Studio in Pakistan', path: '/game-studio-pakistan' }]),
@@ -45,7 +37,7 @@ const featured = games.slice(0, 3);
       '@type': 'WebPage',
       '@id': `${pageUrl('/game-studio-pakistan')}#webpage`,
       url: pageUrl('/game-studio-pakistan'),
-      name: 'Indie Game Studio in Pakistan — Leekon Studio',
+      name: 'Game Studio in Islamabad, Pakistan — Leekon Studio',
       about: { '@id': `${SITE_URL}/#organization` },
       inLanguage: 'en',
     },
@@ -56,7 +48,7 @@ const featured = games.slice(0, 3);
     <div class="wrap">
       <p class="eyebrow" data-reveal>Islamabad, Pakistan</p>
       <h1 class="display" style="font-size: var(--step-4); margin-block: 1rem 1.5rem; max-width: 20ch;" data-reveal>
-        An indie <span class="grad-text">game studio</span> in Pakistan
+        An indie <span class="grad-text">game studio</span> in Islamabad, Pakistan
       </h1>
       <p class="lead" data-reveal>
         Leekon Studio is a small, independent Unity game studio in Islamabad.

@@ -4,6 +4,7 @@
 //   <PostCard post={p} featured />  → large horizontal lead story
 import Icon from './Icon.astro';
 import { readingTime, fmtDate, entryPath, entryLabel, type Entry } from '../blog';
+import { publicImageSize } from '../imageSize';
 
 interface Props {
   post: Entry;
@@ -17,6 +18,7 @@ const { post, featured = false, as: Heading = 'h3', lead = false } = Astro.props
 const { data } = post;
 const mins = readingTime(post.body);
 const label = entryLabel(post);
+const coverSize = await publicImageSize(data.cover);
 const glyph = data.glyph ?? data.title.replace(/[^A-Za-z0-9]/g, '').charAt(0).toUpperCase();
 // Text the blog search matches against.
 const search = [data.title, data.description, label, ...data.tags].join(' ').toLowerCase();
@@ -33,7 +35,7 @@ const search = [data.title, data.description, label, ...data.tags].join(' ').toL
 >
   <div class:list={['post-card__cover', { 'post-card__cover--art': data.cover }]}>
     {data.cover ? (
-      <img class="post-card__img" src={data.cover} alt={data.coverAlt ?? ''} loading="lazy" decoding="async" />
+      <img class="post-card__img" src={data.cover} alt={data.coverAlt ?? ''} {...coverSize} loading="lazy" decoding="async" />
     ) : (
       <span class="post-card__glyph" aria-hidden="true">{glyph}</span>
     )}

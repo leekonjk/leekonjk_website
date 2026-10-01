@@ -4,8 +4,32 @@ import FAQ from '../components/FAQ.astro';
 import WorkModels from '../components/WorkModels.astro';
 import Icon from '../components/Icon.astro';
 import ServiceArt from '../components/ServiceArt.astro';
-import { services } from '../data';
+import { services, budgets, games, statusLabel } from '../data';
+import { publicImageSize } from '../imageSize';
 import { breadcrumbLd, pageUrl, SITE_URL } from '../seo';
+
+// Case study: our own game, built with the same pipeline clients get.
+const layerfall = games.find((g) => g.slug === 'layerfall')!;
+const caseShot = layerfall.screens?.[0];
+const caseShotSize = await publicImageSize(caseShot?.src);
+const caseSteps = [
+  {
+    title: 'The brief',
+    body: 'One rule to build a whole game on: anything you carry out is yours, anything you drop down there stays down there. It had to work for up to four players from day one, not as a mode added later.',
+  },
+  {
+    title: 'What we did',
+    body: 'We grey-boxed the descent first and tuned one decision before any art existed: push to the next layer or turn back. Then we built the low-poly, lantern-lit look so that light is information, and four players, loot and enemies stay readable in one dark room.',
+  },
+  {
+    title: 'Where it stands',
+    body: 'Layerfall is in development for PC, with builds and updates published on itch.io. Loot left behind on a failed run stays in the dungeon for the next crew, so a bad run becomes a reason to go back.',
+  },
+  {
+    title: 'What carries over to your game',
+    body: 'The order of work: a brief that fits in one sentence, a grey-box prototype that proves the loop, then art and content built on what proved fun. It is the pipeline above, on a real project.',
+  },
+];
 
 const process = [
   { no: 'P1', title: 'Discover', body: 'We dig into the idea: the fantasy, the audience, the platform, the budget. One week, one page, total clarity.' },
@@ -24,6 +48,7 @@ const process = [
     {
       '@context': 'https://schema.org',
       '@type': 'ProfessionalService',
+      '@id': `${pageUrl('/services')}#service`,
       name: 'Leekon Studio — Unity game development',
       url: pageUrl('/services'),
       image: `${SITE_URL}/og-default.jpg`,
@@ -31,6 +56,7 @@ const process = [
       address: { '@type': 'PostalAddress', addressLocality: 'Islamabad', addressCountry: 'PK' },
       areaServed: ['Pakistan', 'Worldwide'],
       parentOrganization: { '@id': `${SITE_URL}/#organization` },
+      priceRange: '$3,000 – $500,000+',
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
         name: 'Game development services',
@@ -50,13 +76,15 @@ const process = [
       </h1>
       <p class="lead" data-reveal>
         Four ways we help — as a full production partner or a specialist
-        strike team inside yours.
+        strike team inside yours, from our
+        <a href="/game-studio-pakistan/" class="inline-link">game studio in Islamabad, Pakistan</a>.
       </p>
     </div>
   </section>
 
   <section style="padding-bottom: var(--section);">
     <div class="wrap">
+      <h2 class="sr-only">What we offer</h2>
       <div class="services">
         {services.map((s) => (
           <article class="service" data-reveal>
@@ -100,7 +128,100 @@ const process = [
     </div>
   </section>
 
+  <section class="section" id="case-study" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">Case study · our own game</p>
+        <div class="sec-head__row">
+          <h2>Layerfall: one rule, four players</h2>
+          <a href="/games/layerfall/" class="link">Game page</a>
+        </div>
+      </div>
+      <div class="case">
+        {caseShot && (
+          <figure class="case__shot" data-reveal>
+            <img src={caseShot.src} alt={caseShot.alt} {...caseShotSize} loading="lazy" decoding="async" />
+          </figure>
+        )}
+        <div class="case__body" data-reveal>
+          <p class="lead" style="max-width: 46ch;">
+            Layerfall is our co-op dungeon extraction game. We run it through
+            the same pipeline we use on client work, so it shows how a
+            project with us goes.
+          </p>
+          <dl class="specs">
+            <div><dt>Genre</dt><dd>{layerfall.genre}</dd></div>
+            <div><dt>Players</dt><dd>Up to four</dd></div>
+            <div><dt>Platform</dt><dd>{layerfall.platforms.join(' · ')}</dd></div>
+            <div><dt>Engine</dt><dd>Unity / C#</dd></div>
+            <div><dt>Status</dt><dd>{statusLabel[layerfall.status]}</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="feature-grid" style="margin-top: clamp(2rem, 4vw, 3rem);">
+        {caseSteps.map((step, i) => (
+          <div class="feature" data-reveal>
+            <span class="mono">[{String(i + 1).padStart(2, '0')}]</span>
+            <h3>{step.title}</h3>
+            <p>{step.body}</p>
+          </div>
+        ))}
+      </div>
+      <p class="muted" style="margin-top: 1.5rem; max-width: 62ch;" data-reveal>
+        Read the design notes in the
+        <a href="/devlog/layerfall-co-op-extraction-devlog/" class="inline-link">Layerfall devlog</a>,
+        or see how the first step works in
+        <a href="/devlog/finding-the-fun/" class="inline-link">how we prototype</a>.
+        {layerfall.storeUrl && (
+          <>
+            Builds are on <a href={layerfall.storeUrl} class="inline-link" target="_blank" rel="noopener">itch.io</a>.
+          </>
+        )}
+      </p>
+    </div>
+  </section>
+
   <WorkModels />
+
+  <section class="section" id="pricing" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">Pricing</p>
+        <div class="sec-head__row">
+          <h2>What a Unity game costs</h2>
+          <a href="/blog/mobile-game-development-cost/" class="link">Full cost guide</a>
+        </div>
+      </div>
+      <div class="budgets-scroll" data-reveal>
+        <table class="budgets">
+          <thead>
+            <tr>
+              <th scope="col">What you need</th>
+              <th scope="col">Typical budget</th>
+              <th scope="col">Timeline</th>
+              <th scope="col">How we work</th>
+            </tr>
+          </thead>
+          <tbody>
+            {budgets.map((b) => (
+              <tr>
+                <th scope="row">{b.type}<span>{b.examples}</span></th>
+                <td class="budgets__price">{b.budget}</td>
+                <td>{b.timeline}</td>
+                <td>{b.model}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="muted" style="margin-top: 1.5rem; max-width: 62ch;" data-reveal>
+        Prices are in US dollars and are ranges, not quotes. Scope moves the
+        number more than anything else: levels, online features and art style.
+        <a href="/contact/" class="inline-link">Tell us about your game</a> and we
+        reply within two working days with a budget band for it.
+      </p>
+    </div>
+  </section>
 
   <FAQ />
 
@@ -111,7 +232,9 @@ const process = [
         <h2>Not sure what you need?</h2>
         <p class="muted" style="max-width: 42ch;">
           Most projects start with a short call. Describe the game — we'll
-          suggest the shape of the work and a realistic budget band.
+          suggest the shape of the work and a realistic budget band. For
+          ballpark numbers first, read
+          <a href="/blog/mobile-game-development-cost/" class="inline-link">how much a mobile game costs to make</a>.
         </p>
         <a href="/contact/" class="btn">Book a call <span class="arrow">→</span></a>
       </div>

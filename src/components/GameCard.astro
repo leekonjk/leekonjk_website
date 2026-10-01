@@ -7,6 +7,7 @@ import Icon from './Icon.astro';
 import GameCoverArt from './GameCoverArt.astro';
 import { hasCoverArt } from '../gameArt';
 import { statusLabel, badgeClass, type Game } from '../data';
+import { publicImageSize } from '../imageSize';
 
 interface Props {
   game: Game;
@@ -14,6 +15,7 @@ interface Props {
   tags?: 'genre' | 'full';
 }
 const { game, featured = false, tags = 'full' } = Astro.props;
+const coverSize = await publicImageSize(game.cover);
 ---
 
 <a
@@ -24,7 +26,7 @@ const { game, featured = false, tags = 'full' } = Astro.props;
 >
   <div class:list={['game-card__cover', { 'game-card__cover--art': game.cover }]}>
     {game.cover ? (
-      <img class="game-card__img" src={game.cover} alt={`${game.title} key art`} loading="lazy" decoding="async" />
+      <img class="game-card__img" src={game.cover} alt={`${game.title} key art`} {...coverSize} loading="lazy" decoding="async" />
     ) : hasCoverArt(game.slug) ? (
       <GameCoverArt game={game} class="game-card__scene" />
     ) : (

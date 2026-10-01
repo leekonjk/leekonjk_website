@@ -1,0 +1,181 @@
+{
+  "summary": {
+    "health_score": 69,
+    "business_type": "Agency/studio (Unity game studio with client services) plus publisher-style blog and devlog",
+    "audit_date": "2026-10-02",
+    "pages_audited": 26,
+    "data_limits": "Performance is LAB only (single local Lighthouse run per page). No Search Console, GA4, CrUX or paid backlink data. SERPs observed on a US index.",
+    "top_findings": [
+      "Games and stats that appear to be template placeholders are published as fact (src/data.ts)",
+      "No named person on the site or in schema; every author is the organisation",
+      "Brand is not corroborated off-site: GitHub, itch.io and the site disagree",
+      "/services/, /work/ and /game-studio-pakistan/ target queries where their page type does not rank",
+      "Mobile LCP is 3.3-3.9 s on every page tested (LAB), mainly render-blocking Google Fonts"
+    ],
+    "quick_wins": [
+      "Render real stat values in HTML instead of 0 (src/pages/index.astro:127)",
+      "Add the site URL to itch.io, GitHub and Instagram profiles; rename the itch display name to Leekon Studio",
+      "Add the ten missing internal links, starting with /services/ to the cost post",
+      "Add a headers block to vercel.json: security headers, asset caching, X-Robots-Tag for /admin/",
+      "Add width/height to all 35 img tags or move them to astro:assets"
+    ]
+  },
+  "categories": [
+    {
+      "name": "Technical SEO",
+      "score": 84,
+      "what_works": [
+        "26/26 URLs return 200 with self-referencing canonicals and index,follow",
+        "Real 404s with noindex; no soft-404s",
+        "Content is server-rendered; the three.js canvas is decorative",
+        "Sitemap matches the routes the source generates"
+      ],
+      "findings": [
+        {"title": "Security headers missing", "severity": "Medium", "description": "Only HSTS is sent; no CSP, X-Content-Type-Options, X-Frame-Options, Referrer-Policy or Permissions-Policy.", "recommendation": "Add a headers block to vercel.json; start CSP as Report-Only."},
+        {"title": "Single-post devlog listings are indexable", "severity": "Medium", "description": "/devlog/game/layerfall/ and /devlog/game/studio/ hold one post each and are in the sitemap.", "recommendation": "Apply the existing <2 posts noindex rule to devlog listings."},
+        {"title": "lastmod missing on 8 URLs", "severity": "Medium", "description": "Static pages and game pages have no lastmod; posts never set updatedDate.", "recommendation": "Add updatedDate on revisions and static-page dates in astro.config.mjs."},
+        {"title": "Non-slash URL variants return 200", "severity": "Low", "description": "All 25 non-root pages load without the trailing slash instead of redirecting.", "recommendation": "trailingSlash: true in vercel.json and trailingSlash: 'always' in astro.config.mjs."},
+        {"title": "/admin/ noindex is hidden by robots.txt", "severity": "Low", "description": "robots.txt disallows /admin/, so the noindex tag cannot be read.", "recommendation": "Send X-Robots-Tag: noindex for /admin/*."},
+        {"title": "Minor: /sitemap.xml and /favicon.ico 404, no IndexNow, two-hop http://www redirect", "severity": "Low", "description": "Verified by request.", "recommendation": "Add redirect, favicon.ico, IndexNow key; fix domain redirect in Vercel."}
+      ]
+    },
+    {
+      "name": "Content Quality",
+      "score": 44,
+      "what_works": [
+        "Readable prose (Flesch 49-77)",
+        "Statistics in the Pakistan post match their cited sources",
+        "No duplicate titles; game pages are not near-duplicates"
+      ],
+      "findings": [
+        {"title": "Placeholder games and stats presented as real", "severity": "Critical", "description": "src/data.ts:3 says all titles and numbers are placeholders; the homepage states 6 games built and 250K+ players reached; two games are marked Released with no store link. Could not be confirmed either way without the owner.", "recommendation": "Remove or relabel unverifiable titles and stats, or publish links and sources for them."},
+        {"title": "No named person anywhere", "severity": "Critical", "description": "Every byline and schema author is the organisation; /about/ has no names, founding date or team size.", "recommendation": "Add founders and roles to /about/, Person authors on posts, and founder/foundingDate in schema."},
+        {"title": "Service copy implies an unevidenced client track record", "severity": "High", "description": "Phrases such as 'almost every client asks us' with no case study or testimonial.", "recommendation": "Add one real case study or soften the claims."},
+        {"title": "No privacy policy or terms", "severity": "High", "description": "The contact form collects names and emails.", "recommendation": "Add /privacy/ and link it from the footer and form."},
+        {"title": "Thin, overlapping studio posts", "severity": "High", "description": "starting-leekon-studio (198 body words) and finding-the-fun (227) repeat content from /about/.", "recommendation": "Merge with a 301 or expand to 800+ words."},
+        {"title": "Game pages are thin and mostly image-less", "severity": "High", "description": "All six are 214-274 words; five have no images.", "recommendation": "300+ words and at least one real screenshot per game."},
+        {"title": "Site and itch.io describe Layerfall and the studio differently", "severity": "Medium", "description": "Different mechanics described; site says in-house art while itch credits an asset pack; Islamabad vs Wah Cantt.", "recommendation": "Make the accounts consistent."}
+      ]
+    },
+    {
+      "name": "On-Page SEO",
+      "score": 80,
+      "what_works": [
+        "26/26 unique titles (34-61 chars) and descriptions",
+        "One H1 per page",
+        "No broken or redirecting internal links"
+      ],
+      "findings": [
+        {"title": "Local landing page is barely linked", "severity": "High", "description": "/game-studio-pakistan/ has in-body links from 3 pages; the homepage links only from the footer.", "recommendation": "Add contextual links from /, /services/, /contact/ and /work/."},
+        {"title": "Keyword overlap across pages", "severity": "High", "description": "'Indie Unity game studio' is the title keyword of four URLs; the Pakistan landing page and blog post share two word-for-word FAQs.", "recommendation": "Retarget per the action plan and replace the duplicated FAQs."},
+        {"title": "Pages aimed at SERPs where their type does not rank", "severity": "High", "description": "Job boards hold 67-89% of 'Unity game development Pakistan' and 'hire Unity developer Pakistan'; listicles and itch tag pages hold 'indie games made in Unity'.", "recommendation": "Retarget /services/, /work/, / and /game-studio-pakistan/."},
+        {"title": "Non-descriptive H1s", "severity": "Medium", "description": "/blog/ 'Field notes', /contact/ 'Press start', /devlog/ 'From idea to launch'; Home and About keywords are screen-reader-only.", "recommendation": "Put topic words in visible H1 text."},
+        {"title": "Heading order skips levels", "severity": "Low", "description": "Footer h4 follows h2 on all pages; /services/ and /work/ jump h1 to h3.", "recommendation": "Fix in Footer.astro and add h2s above card grids."}
+      ]
+    },
+    {
+      "name": "Schema / Structured Data",
+      "score": 76,
+      "what_works": [
+        "All JSON-LD parses on all 26 URLs; every @id resolves",
+        "21 BreadcrumbLists are correct",
+        "No fake ratings or offers"
+      ],
+      "findings": [
+        {"title": "Organization is thin and no Person exists", "severity": "Medium", "description": "No founder, foundingDate or contactPoint (src/seo.ts:29-63).", "recommendation": "Add founder Person, foundingDate and contactPoint."},
+        {"title": "BlogPosting author is a bare Organization", "severity": "Medium", "description": "src/seo.ts:195; most posts reuse og-default.jpg.", "recommendation": "Person authors and per-post images."},
+        {"title": "VideoGame nodes are sparse", "severity": "Medium", "description": "Five of six lack image; 'Game jam build' used as gamePlatform.", "recommendation": "Add images and correct platforms."},
+        {"title": "sameAs has three profiles", "severity": "Medium", "description": "itch.io, GitHub, Instagram only.", "recommendation": "Add LinkedIn, YouTube and store profiles once created."},
+        {"title": "FAQPage on 8 pages", "severity": "Info", "description": "Valid markup; Google retired FAQ rich results on 7 May 2026.", "recommendation": "No change."}
+      ]
+    },
+    {
+      "name": "Performance (CWV)",
+      "score": 72,
+      "what_works": [
+        "Server response 76-133 ms",
+        "CLS under 0.1 on every page",
+        "Hashed assets are immutable; only third parties are Google Fonts and Vercel Analytics"
+      ],
+      "findings": [
+        {"title": "Mobile LCP above 2.5 s on all pages tested (LAB)", "severity": "High", "description": "3.33-3.89 s across five pages; single Lighthouse runs.", "recommendation": "Self-host fonts, defer three.js, responsive hero images."},
+        {"title": "Render-blocking Google Fonts", "severity": "High", "description": "3 families, 100 KB, blocking stylesheet on every page (BaseLayout.astro:122-127).", "recommendation": "Self-host variable woff2 and preload the hero face."},
+        {"title": "three.js blocks the main thread on mobile", "severity": "High", "description": "TBT 1035 ms on the homepage (LAB).", "recommendation": "Boot from requestIdleCallback; lite scene on low-end phones."},
+        {"title": "public/ assets are not cached", "severity": "Medium", "description": "Videos and game images return max-age=0.", "recommendation": "Cache headers in vercel.json."}
+      ]
+    },
+    {
+      "name": "AI Search Readiness",
+      "score": 65,
+      "what_works": [
+        "All AI and search user agents receive identical 200 responses",
+        "Content is server-rendered with max-snippet:-1",
+        "Accessible landmarks, labelled contact form, canvases hidden from the accessibility tree"
+      ],
+      "findings": [
+        {"title": "Brand entity is not corroborated off-site", "severity": "Critical", "description": "GitHub presents as a personal student account, itch profile is named leekonjk, the Layerfall itch page does not link to the site; no LinkedIn, YouTube or Wikidata.", "recommendation": "Align profile names, add backlinks, create LinkedIn and YouTube, add to sameAs."},
+        {"title": "Homepage stats read as zero to crawlers", "severity": "High", "description": "Markup ships 0 and counts up in JavaScript.", "recommendation": "Render the real values in HTML."},
+        {"title": "Commercial pages have few quotable facts", "severity": "High", "description": "Slogan copy on /, /about/ and /services/; the services cost FAQ gives no figure.", "recommendation": "Add concrete facts, prices and question headings."},
+        {"title": "llms.txt, Markdown delivery, Content-Signal absent", "severity": "Info", "description": "Optional with unproven benefit.", "recommendation": "Optional."}
+      ]
+    },
+    {
+      "name": "Images",
+      "score": 68,
+      "what_works": [
+        "35/35 images have descriptive alt text",
+        "Raster art is WebP; largest file 187 KB"
+      ],
+      "findings": [
+        {"title": "No image has width and height", "severity": "High", "description": "35/35 img tags lack both attributes.", "recommendation": "Use astro:assets or set explicit dimensions."},
+        {"title": "No responsive images", "severity": "Medium", "description": "0/35 have srcset.", "recommendation": "Image widths and sizes; AVIF via Picture."},
+        {"title": "Five of six game pages have no image", "severity": "Medium", "description": "Art is inline SVG or canvas only.", "recommendation": "Add a real screenshot per game and use it as og:image."}
+      ]
+    },
+    {
+      "name": "Backlinks",
+      "score": null,
+      "what_works": [],
+      "findings": [
+        {"title": "No confirmed followed referring domains", "severity": "High", "description": "Not in the Common Crawl web graph; the only confirmed link is a nofollow GitHub profile link. Free sources only; this is a floor.", "recommendation": "Profile backlinks, directory listings and outreach per the action plan."}
+      ]
+    }
+  ],
+  "action_plan": {
+    "phases": [
+      {"name": "Phase 1: Critical Fixes", "timeframe": "Week 1", "items": [
+        "Decide whether the five non-Layerfall games and the 250K+ figure are real; remove or substantiate them",
+        "Render real stat values in HTML",
+        "Add named founders to /about/, Person authors and founder schema",
+        "Align itch.io, GitHub and Instagram with the studio name and link back; create LinkedIn and YouTube",
+        "Add a privacy policy",
+        "Verify Search Console and Bing Webmaster Tools"
+      ]},
+      {"name": "Phase 2: High-Impact Improvements", "timeframe": "Weeks 2-3", "items": [
+        "Retarget /services/, /, /game-studio-pakistan/, /work/ and /contact/",
+        "Add the missing internal links",
+        "Self-host fonts, defer three.js, move images to astro:assets",
+        "Get listed on Clutch, ensun, The Manifest, IndieDB and Pakistan studio lists"
+      ]},
+      {"name": "Phase 3: Content & Authority", "timeframe": "Month 2", "items": [
+        "Merge or expand the two thin posts",
+        "Expand surviving game pages with real screenshots",
+        "Add first-hand evidence and sources to the guides",
+        "Publish the next five content pieces",
+        "Schema clean-up",
+        "vercel.json headers and trailing-slash redirects",
+        "Noindex single-post devlog listings; add lastmod",
+        "Mobile text size and tap-target fixes"
+      ]},
+      {"name": "Phase 4: Monitoring & Iteration", "timeframe": "Ongoing", "items": [
+        "Monthly Search Console review for target queries",
+        "Capture a drift baseline after Phase 1",
+        "Re-run the audit after Phase 2"
+      ]}
+    ]
+  },
+  "artifacts": {
+    "findings_dir": "findings/",
+    "screenshots_dir": "screenshots/"
+  }
+}

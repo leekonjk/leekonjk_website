@@ -115,7 +115,10 @@ const posts = (await getAllEntries()).slice(0, 3);
             level isn't fun, it doesn't ship — no matter whose name is on it.
           </p>
         </div>
-        <a href="/about/" class="link" style="display: inline-block; margin-top: 1.5rem;">More about us</a>
+        <p style="display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; margin-top: 1.5rem;">
+          <a href="/about/" class="link">More about us</a>
+          <a href="/game-studio-pakistan/" class="link">Our game studio in Pakistan</a>
+        </p>
       </div>
     </div>
 
@@ -124,7 +127,7 @@ const posts = (await getAllEntries()).slice(0, 3);
         {stats.map((s) => (
           <div class="stat">
             <span class="stat__value"
-              ><span data-count={s.value} data-pad={s.value < 10 ? 'true' : 'false'}>0</span><sup>{s.suffix}</sup></span
+              ><span data-count={s.value} data-pad={s.value < 10 ? 'true' : 'false'}>{s.value < 10 ? String(s.value).padStart(2, '0') : s.value}</span><sup>{s.suffix}</sup></span
             >
             <span class="stat__label">{s.label}</span>
           </div>
