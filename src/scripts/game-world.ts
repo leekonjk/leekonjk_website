@@ -51,6 +51,8 @@ import {
 export interface WorldGame {
   slug: string;
   title: string;
+  /** Island look to build; defaults to the slug. */
+  island?: string;
 }
 
 export interface WorldOptions {
@@ -660,13 +662,14 @@ export function createGameWorld(canvas: HTMLCanvasElement, opts: WorldOptions): 
   opts.games.forEach((game, i) => {
     const pos = islandPosition(i);
     const radius = 2.55 + (i % 2) * 0.25;
-    const group = baseIsland(i, radius, game.slug);
+    const look = game.island ?? game.slug;
+    const group = baseIsland(i, radius, look);
     group.position.copy(pos);
     const baseRot = R() * 0.6 - 0.3;
     group.rotation.y = baseRot;
     const isl: Island = { group, pos, baseRot, spin: [], drift: [], bob: R() * Math.PI * 2, focus: 0 };
-    const accent = ACCENT[game.slug] ?? 0xff5c42;
-    (builders[game.slug] ?? builders.gridlock)(group, accent, isl);
+    const accent = ACCENT[look] ?? 0xff5c42;
+    (builders[look] ?? builders.gridlock)(group, accent, isl);
     debris(isl, radius);
     if (shadows) {
       group.traverse((o) => {

@@ -129,7 +129,7 @@ collections:
       - &g1 { label: "Placeholder colour 1", name: "g1", widget: "color", default: "#5c2a1f", required: false }
       - &g2 { label: "Placeholder colour 2", name: "g2", widget: "color", default: "#1d2a4a", required: false }
       - &glyph { label: "Placeholder glyph", name: "glyph", widget: "string", required: false, hint: "One letter shown on the card when there's no cover." }
-      - { label: "About game (adds a 'play it' box)", name: "game", widget: "select", options: ["layerfall", "void-drift", "emberfall", "lumen", "gridlock", "nova-post"], required: false }
+      - { label: "About game (adds a 'play it' box)", name: "game", widget: "select", options: ["layerfall", "survival", "realm-rush", "endless-runner", "countdown"], required: false }
 
       # ── Content ──────────────────────────────────────────
       - &faqs
@@ -194,11 +194,10 @@ collections:
         options:
           - { label: "Studio process (all games)", value: "studio" }
           - { label: "Layerfall", value: "layerfall" }
-          - { label: "Void Drift", value: "void-drift" }
-          - { label: "Emberfall", value: "emberfall" }
-          - { label: "Lumen", value: "lumen" }
-          - { label: "Gridlock", value: "gridlock" }
-          - { label: "Nova Post", value: "nova-post" }
+          - { label: "Survival", value: "survival" }
+          - { label: "Realm Rush", value: "realm-rush" }
+          - { label: "Endless Runner", value: "endless-runner" }
+          - { label: "Countdown", value: "countdown" }
         hint: "Which game's timeline this entry goes on. Pick “Studio process” for notes about how you make every game."
       - label: "Stage"
         name: "stage"

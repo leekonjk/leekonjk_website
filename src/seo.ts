@@ -145,7 +145,7 @@ export function videoGameLd(game: Game) {
     author: { '@id': `${SITE_URL}/#organization` },
     publisher: { '@id': `${SITE_URL}/#organization` },
     creativeWorkStatus: game.status === 'released' ? 'Published' : 'Incomplete',
-    dateCreated: game.year,
+    dateCreated: game.year,  // undefined (left out) when the year isn't known
     keywords: `indie game, Unity game, ${game.genre}, ${game.platforms.join(', ')}`,
     sameAs: game.storeUrl ? [game.storeUrl] : undefined,
   };

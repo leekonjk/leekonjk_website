@@ -1,6 +1,6 @@
 ---
 // Illustrated cover for games that don't have key art yet. One small scene
-// per title, keyed by slug; check hasCoverArt() before rendering.
+// per `art` key (see data.ts); check hasCoverArt() before rendering.
 import type { Game } from '../data';
 import { coverTints } from '../gameArt';
 
@@ -9,7 +9,8 @@ interface Props {
   class?: string;
 }
 const { game, class: klass = '' } = Astro.props;
-const [a, b] = coverTints[game.slug] ?? ['#ff5c42', '#ffffff'];
+const art = game.art ?? '';
+const [a, b] = coverTints[art] ?? ['#ff5c42', '#ffffff'];
 const id = `gc-${game.slug}`;
 
 // deterministic star field
@@ -39,7 +40,7 @@ const stars = Array.from({ length: 26 }, (_, i) => ({
     </linearGradient>
   </defs>
 
-  {game.slug === 'void-drift' && (
+  {art === 'void-drift' && (
     <g>
       {stars.map((s) => <circle class="gc-star" cx={s.x} cy={s.y * 0.8} r={s.r} />)}
       <ellipse cx="160" cy="104" rx="140" ry="26" fill={`url(#${id}-glow)`} />
@@ -62,7 +63,7 @@ const stars = Array.from({ length: 26 }, (_, i) => ({
     </g>
   )}
 
-  {game.slug === 'emberfall' && (
+  {art === 'emberfall' && (
     <g>
       {stars.slice(0, 12).map((s) => <circle class="gc-star" cx={s.x} cy={s.y * 0.6} r={s.r} />)}
       <circle cx="210" cy="84" r="80" fill={`url(#${id}-glow)`} />
@@ -87,7 +88,7 @@ const stars = Array.from({ length: 26 }, (_, i) => ({
     </g>
   )}
 
-  {game.slug === 'lumen' && (
+  {art === 'lumen' && (
     <g>
       <rect x="0" y="150" width="320" height="50" fill="#0a1412" />
       <path d="M0 150H320" stroke={a} stroke-opacity="0.25" />
@@ -114,7 +115,7 @@ const stars = Array.from({ length: 26 }, (_, i) => ({
     </g>
   )}
 
-  {game.slug === 'gridlock' && (
+  {art === 'gridlock' && (
     <g transform="translate(70 22)">
       <rect x="-6" y="-6" width="168" height="168" rx="6" fill="#0b141c" stroke={a} stroke-opacity="0.35" />
       {Array.from({ length: 36 }, (_, i) => (
@@ -138,7 +139,7 @@ const stars = Array.from({ length: 26 }, (_, i) => ({
     </g>
   )}
 
-  {game.slug === 'nova-post' && (
+  {art === 'nova-post' && (
     <g>
       {stars.map((s) => <circle class="gc-star" cx={s.x} cy={s.y * 1.5} r={s.r} />)}
       <circle cx="120" cy="150" r="90" fill={`url(#${id}-glow)`} opacity="0.5" />
