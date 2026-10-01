@@ -37,9 +37,9 @@ Code-side fixes are implemented on branch `claude/claude-seo-setup-015a78`, buil
 
 **Waiting on you**
 
-- Items 1–3: whether the five non-Layerfall games and the stats are real (Nova Post is dated 2024, before the 2025 founding year); the real location; the off-site profiles.
+- Items 1–3: whether the five non-Layerfall games and the stats are real (Nova Post is dated 2024, before the 2025 founding year); the off-site profiles (the GitHub profile still says Wah Cantt; the studio location is Islamabad).
 - Item 5: Search Console and Bing verification.
-- Item 6 (rest): rebuilding `/game-studio-pakistan/` around Islamabad needs the real address; `/services/` still needs a case study.
+- Item 6 (rest): `/game-studio-pakistan/` now has Islamabad in its title and H1; a street address would make it a full local page. `/services/` has a Layerfall case study (our own game); a client case study would be stronger once there is one.
 - Items 9–13: listings, content merges and new articles.
 
 ---

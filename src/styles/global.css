@@ -1278,6 +1278,12 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 800; line-height: 1.0
 .model p { color: var(--text-soft); }
 .model .model__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2em 0.7em; font-family: var(--display); font-weight: 800; font-size: var(--step-1); color: var(--acc); }
 .model__price .mono { font-size: var(--step--1); font-weight: 400; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+/* case study on the services page */
+.case { display: grid; gap: clamp(1.5rem, 4vw, 3rem); align-items: center; }
+@media (min-width: 900px) { .case { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); } }
+.case__shot { margin: 0; border: 1px solid var(--line); overflow: hidden; }
+.case__shot img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.case__body { display: grid; gap: 1.5rem; }
 /* budget table on the services page */
 .budgets { width: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.5; }
 .budgets th, .budgets td { text-align: left; padding: 0.85rem 1rem 0.85rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
