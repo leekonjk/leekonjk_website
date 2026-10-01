@@ -81,14 +81,16 @@ export const services: Service[] = [
 
 /**
  * How clients can hire us — shown on the services page.
- * Prices match the ranges in the blog post /blog/mobile-game-development-cost/ — change both together.
+ * These are our own prices — deliberately below the industry ranges quoted in
+ * the blog post /blog/mobile-game-development-cost/. `budgets` and the cost FAQ
+ * below repeat them, so change all three together.
  */
 export const workModels = [
   {
     icon: 'flag',
     title: 'Fixed-price prototype',
     time: '2–4 weeks',
-    price: '$3k – $10k',
+    price: '$750 – $2.5k',
     priceNote: 'fixed price',
     body: 'One mechanic, grey-boxed and playable. You get a build in your hands and a clear keep / twist / kill call before committing to production.',
     points: ['Fixed scope & price', 'Weekly playable builds', 'Go / no-go report'],
@@ -97,7 +99,7 @@ export const workModels = [
     icon: 'users',
     title: 'Full production',
     time: 'Milestone-based',
-    price: 'From $10k',
+    price: 'From $2.5k',
     priceNote: 'quoted per milestone',
     body: 'We own the game end to end — design, code, art, launch — quoted per milestone after a one-week discovery, so the number never surprises you.',
     points: ['Discovery week first', 'Milestone billing', 'Store launch included'],
@@ -107,20 +109,20 @@ export const workModels = [
     icon: 'handshake',
     title: 'Co-development',
     time: 'Monthly',
-    price: 'From $20 / hour',
+    price: 'From $10 / hour',
     priceNote: 'billed monthly',
     body: 'A dedicated Leekon crew slots into your team as a feature, porting, or LiveOps squad — working in your repo, your tools, your sprint rhythm.',
     points: ['Dedicated developers', 'Your pipeline & tools', 'Scale up or down monthly'],
   },
 ];
 
-/** Typical budgets by game type — the same ranges as the cost guide on the blog. */
+/** Our prices by game type (see the note on `workModels`). */
 export const budgets = [
-  { type: 'Playable prototype', examples: 'One mechanic, grey-box art', budget: '$3k – $10k', timeline: '2 – 4 weeks', model: 'Fixed-price prototype' },
-  { type: 'Hyper-casual game', examples: 'One-tap runners, stackers', budget: '$10k – $40k', timeline: '1 – 3 months', model: 'Full production' },
-  { type: 'Casual game', examples: 'Puzzle, merge, idle, light match-3', budget: '$40k – $150k', timeline: '3 – 8 months', model: 'Full production' },
-  { type: 'Mid-core game', examples: 'Strategy, RPG, PvP, co-op', budget: '$150k – $500k+', timeline: '9 – 18 months', model: 'Full production' },
-  { type: 'Extra hands on your game', examples: 'Features, ports, LiveOps', budget: 'From $20 / hour', timeline: 'Month to month', model: 'Co-development' },
+  { type: 'Playable prototype', examples: 'One mechanic, grey-box art', budget: '$750 – $2.5k', timeline: '2 – 4 weeks', model: 'Fixed-price prototype' },
+  { type: 'Hyper-casual game', examples: 'One-tap runners, stackers', budget: '$2.5k – $8k', timeline: '1 – 3 months', model: 'Full production' },
+  { type: 'Casual game', examples: 'Puzzle, merge, idle, light match-3', budget: '$8k – $30k', timeline: '3 – 8 months', model: 'Full production' },
+  { type: 'Mid-core game', examples: 'Strategy, RPG, PvP, co-op', budget: 'From $30k', timeline: '9 – 18 months', model: 'Full production' },
+  { type: 'Extra hands on your game', examples: 'Features, ports, LiveOps', budget: 'From $10 / hour', timeline: 'Month to month', model: 'Co-development' },
 ];
 
 export const games: Game[] = [
@@ -352,7 +354,7 @@ export const techMarquee = [
 export const faqs = [
   {
     q: 'What does a project usually cost?',
-    a: 'It depends on scope, but we work in clear bands. A playable prototype is a fixed price, usually $3,000 to $10,000 for two to four weeks. Full productions start around $10,000 for a small hyper-casual game and are quoted per milestone after a discovery week. Co-development is billed monthly from $20 an hour. You will always know the number before we write a line of code.',
+    a: 'It depends on scope, but we work in clear bands. A playable prototype is a fixed price, usually $750 to $2,500 for two to four weeks. Full productions start around $2,500 for a small hyper-casual game and are quoted per milestone after a discovery week. Co-development is billed monthly from $10 an hour. You will always know the number before we write a line of code.',
   },
   {
     q: 'How fast can we have a playable prototype?',
