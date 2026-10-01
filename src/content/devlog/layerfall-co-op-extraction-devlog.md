@@ -1,5 +1,6 @@
 ---
 title: "Layerfall devlog: designing a co-op dungeon extraction game"
+seoTitle: "Layerfall Devlog: Designing a Co-op Extraction Game"
 description: "How we're building Layerfall, a co-op extraction game for up to four players — one rule, stacked dungeon layers, and a torch that decides how brave you feel."
 pubDate: 2026-09-22
 author: "Leekon Studio"

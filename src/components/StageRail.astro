@@ -48,7 +48,7 @@ const glyphOf = (e: DevlogEntry) =>
                 {!compact && (
                   <span class="rail-entry__thumb">
                     {e.data.cover ? (
-                      <img src={e.data.cover} alt="" loading="lazy" decoding="async" />
+                      <img src={e.data.cover} alt={e.data.coverAlt ?? e.data.title} loading="lazy" decoding="async" />
                     ) : (
                       <span aria-hidden="true">{glyphOf(e)}</span>
                     )}
@@ -60,7 +60,7 @@ const glyphOf = (e: DevlogEntry) =>
                 </span>
                 {!compact && e.data.gallery.length > 0 && (
                   <span class="rail-entry__gallery" aria-hidden="true">
-                    {e.data.gallery.slice(0, 3).map((g) => <img src={g.src} alt="" loading="lazy" decoding="async" />)}
+                    {e.data.gallery.slice(0, 3).map((g) => <img src={g.src} alt={g.alt} loading="lazy" decoding="async" />)}
                     {e.data.gallery.length > 3 && <span>+{e.data.gallery.length - 3}</span>}
                   </span>
                 )}

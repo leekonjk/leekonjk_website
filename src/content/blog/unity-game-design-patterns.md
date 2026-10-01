@@ -2,7 +2,7 @@
 focusKeyword: unity design patterns
 title: "Unity Game Design Patterns: Singleton, Observer, State and 4 More (with C# Examples)"
 seoTitle: "Unity Design Patterns: Singleton, Observer, State + C# Code"
-description: "Seven game design patterns every Unity developer should know: Singleton, Observer, State, Object Pool, Command, Factory and event channels, with diagrams and C# code."
+description: "Seven game design patterns every Unity developer should know: Singleton, Observer, State, Object Pool, Command, Factory and event channels, with C# code."
 pubDate: 2026-10-01
 author: Leekon Studio
 category: Guides

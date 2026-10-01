@@ -25,4 +25,4 @@ We keep the studio small on purpose. Fewer projects means more attention, faster
 - **Playable every week.** Progress you can play beats progress you're told about.
 - **Cut ruthlessly, ship proudly.** Scope is the real boss battle, and we fight it in the open.
 
-If that sounds like the kind of team you want on your game, [tell us about it](/contact). We read every message.
+If that sounds like the kind of team you want on your game, [tell us about it](/contact/). We read every message.
