@@ -405,6 +405,72 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 800; line-height: 1.0
 .meta-block p { font-size: var(--step--1); line-height: 1.6; color: var(--text-soft); font-family: var(--mono); }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 0.9rem; }
 
+/* ---------- scroll-driven motion (home) ----------
+   Tied to each element's pass through the viewport rather than to a timer,
+   and run by the compositor, so it keeps pace with the scroll and never
+   competes with the WebGL world for the main thread. Browsers without view
+   timelines get the page as it was. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* the showreel opens up as it arrives */
+    .reel {
+      animation: reel-open linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+    @keyframes reel-open {
+      from { scale: 0.86; border-radius: 28px; filter: brightness(0.55); }
+      to { scale: 1; border-radius: 0; filter: none; }
+    }
+
+    /* section headings rise out of a mask */
+    .sec-head h2 {
+      padding-bottom: 0.08em;
+      animation: head-in linear both;
+      animation-timeline: view();
+      animation-range: entry 15% cover 32%;
+    }
+    @keyframes head-in {
+      from { clip-path: inset(0 0 100% 0); translate: 0 0.45em; }
+      to { clip-path: inset(0 0 0 0); translate: 0 0; }
+    }
+
+    /* key art drifts against the card as it passes */
+    .game-card__img {
+      scale: 1.12;
+      animation: cover-drift linear both;
+      animation-timeline: view();
+    }
+    @keyframes cover-drift {
+      from { translate: 0 -5%; }
+      to { translate: 0 5%; }
+    }
+
+    /* service rows slide in from the left edge, one after another */
+    .service {
+      animation: row-in linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 28%;
+    }
+    @keyframes row-in {
+      from { translate: -2.5rem 0; }
+      to { translate: 0 0; }
+    }
+
+    /* the closing ask grows into the frame */
+    .cta-block h2 {
+      transform-origin: left bottom;
+      animation: cta-grow linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+    @keyframes cta-grow {
+      from { scale: 0.9; letter-spacing: 0.02em; }
+      to { scale: 1; letter-spacing: -0.025em; }
+    }
+  }
+}
+
 /* ---------- marquee (labelled tech strip) ---------- */
 .marquee {
   display: flex;
@@ -1746,4 +1812,28 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 800; line-height: 1.0
   .cursor-ring, .progress-bar { display: none; }
   .hero__art { opacity: 1; }
   .stat::after { transform: none; }
+}
+
+/* ---------- home, on a phone ----------
+   Shorter page, less thumb travel: tighter section rhythm, services without
+   their illustrations, and the three posts as a sideways rail. */
+@media (max-width: 767px) {
+  :root { --section: 3.6rem; }
+  .service { grid-template-columns: 2.4rem minmax(0, 1fr); gap: 0.9rem; padding-block: 1.4rem; }
+  .service__art { display: none; }
+  .post-grid--rail {
+    display: flex;
+    gap: 0.9rem;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+  .post-grid--rail::-webkit-scrollbar { display: none; }
+  .post-grid--rail > * { flex: 0 0 84%; scroll-snap-align: start; }
+  .cta-art { max-width: 220px; }
+  .cta-split { gap: 1.8rem; }
 }
