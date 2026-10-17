@@ -23,14 +23,19 @@ const tracks = games
     {
       '@context': 'https://schema.org',
       '@type': 'Blog',
+      '@id': `${pageUrl('/devlog')}#devlog`,
       name: 'Leekon Studio Devlog',
+      description: 'The Leekon Studio devlog: follow each of our Unity games from idea to prototype, production, polish and launch.',
       url: pageUrl('/devlog'),
-      blogPost: entries.map((e) => ({
-        '@type': 'BlogPosting',
-        headline: e.data.title,
-        url: pageUrl(`/devlog/${e.slug}`),
-        datePublished: e.data.pubDate.toISOString(),
-      })),
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: entries.map((e, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: e.data.title,
+          url: pageUrl(`/devlog/${e.slug}`),
+        })),
+      },
     },
   ]}
 >

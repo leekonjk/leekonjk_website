@@ -88,6 +88,7 @@ function rehypePublicImageSize() {
 export default defineConfig({
   site: 'https://leekon.studio',
   output: 'static',
+  trailingSlash: 'always',
   markdown: { rehypePlugins: [rehypePublicImageSize] },
   // Generates /sitemap-index.xml for Google & Bing (the CMS panel, 404 and noindex posts are excluded).
   integrations: [

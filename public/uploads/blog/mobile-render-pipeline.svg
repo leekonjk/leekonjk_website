@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-label="Unity mobile optimization pipeline: reducing 180+ unbatched draw calls down to 25 draw calls using SRP batcher, ASTC compression and object pooling">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10z" fill="#ff5c42"/>
+    </marker>
+    <style>
+      text { font-family: ui-monospace, Consolas, Menlo, monospace; fill: #f1f2f5; }
+      .head { font-family: system-ui, Segoe UI, Arial, sans-serif; font-size: 15px; fill: #6f7480; letter-spacing: 2px; }
+      .box { fill: #191c22; stroke: #2d313a; stroke-width: 2; rx: 8; }
+      .box-bad { fill: #20171a; stroke: #ef4444; stroke-width: 2; rx: 8; }
+      .box-good { fill: #13241b; stroke: #10b981; stroke-width: 2; rx: 8; }
+      .badge-bad { fill: #ef4444; font-weight: 700; font-size: 14px; }
+      .badge-good { fill: #10b981; font-weight: 700; font-size: 14px; }
+      .sub { fill: #94a3b8; font-size: 13px; }
+      .path-arrow { stroke: #ff5c42; stroke-width: 2; fill: none; }
+    </style>
+  </defs>
+
+  <rect width="960" height="420" fill="#121419" rx="10"/>
+  <rect x="1" y="1" width="958" height="418" fill="none" stroke="#1f2229" stroke-width="2" rx="9"/>
+  
+  <text x="40" y="48" class="head">MOBILE PIPELINE · UNOPTIMIZED VS. PRODUCTION READY</text>
+
+  <!-- Left Side: Unoptimized (Desktop Default) -->
+  <g transform="translate(50, 90)">
+    <rect class="box-bad" width="370" height="260"/>
+    <text x="30" y="42" font-size="18" font-weight="700" fill="#ffffff">Default Desktop Setup</text>
+    <text x="30" y="70" class="badge-bad">✕ Stutter &amp; Device Heating</text>
+    
+    <g transform="translate(30, 105)">
+      <text y="0" class="sub">Draw calls: 180+ (No static/GPU batching)</text>
+      <text y="28" class="sub">Textures: Uncompressed RGBA (1.8 GB RAM)</text>
+      <text y="56" class="sub">Instantiate/Destroy: GC spike every 4s</text>
+      <text y="84" class="sub">Shadows: 4 cascades + Soft filtering</text>
+      <text y="112" class="sub">Result: 28–42 FPS, high thermal drain</text>
+    </g>
+  </g>
+
+  <!-- Center Arrow -->
+  <g transform="translate(440, 220)">
+    <path class="path-arrow" marker-end="url(#arrow)" d="M0 0 L60 0"/>
+    <text x="30" y="-14" text-anchor="middle" font-size="12" fill="#ff5c42" font-weight="700">OPTIMIZE</text>
+  </g>
+
+  <!-- Right Side: Optimized (Leekon Studio Standard) -->
+  <g transform="translate(540, 90)">
+    <rect class="box-good" width="370" height="260"/>
+    <text x="30" y="42" font-size="18" font-weight="700" fill="#ffffff">Production Mobile Setup</text>
+    <text x="30" y="70" class="badge-good">✓ Smooth 60 FPS &amp; Cool Device</text>
+    
+    <g transform="translate(30, 105)">
+      <text y="0" class="sub">Draw calls: &lt; 30 (SRP Batcher + Atlasing)</text>
+      <text y="28" class="sub">Textures: ASTC 6x6 / 8x8 (340 MB RAM)</text>
+      <text y="56" class="sub">Object Pooling: Zero runtime allocations</text>
+      <text y="84" class="sub">Shadows: 1 cascade, 25m distance</text>
+      <text y="112" class="sub">Result: Rock-solid 60 FPS, cool phone</text>
+    </g>
+  </g>
+
+  <text x="480" y="388" text-anchor="middle" font-size="13" fill="#6f7480">Profile with Unity Frame Debugger and Unity Profiler over ADB.</text>
+</svg>

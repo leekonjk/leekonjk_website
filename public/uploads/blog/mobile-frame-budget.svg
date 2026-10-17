@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-label="Mobile 60 FPS Frame Budget: 16.6 milliseconds divided between CPU, Physics, Rendering, and Thermal Headroom">
+  <defs>
+    <style>
+      text { font-family: ui-monospace, Consolas, Menlo, monospace; fill: #f1f2f5; }
+      .title { font-family: system-ui, Segoe UI, Arial, sans-serif; font-size: 15px; fill: #ff5c42; letter-spacing: 2px; font-weight: 700; }
+      .label { font-size: 14px; fill: #a6abb6; }
+      .bold { font-weight: 700; font-size: 16px; }
+      .num { font-size: 22px; font-weight: 700; }
+      .card { fill: #191c22; stroke: #2d313a; stroke-width: 2; rx: 8; }
+      .card-accent { fill: #2a1512; stroke: #ff5c42; stroke-width: 2; rx: 8; }
+      .bar-bg { fill: #191c22; rx: 6; }
+    </style>
+  </defs>
+  
+  <!-- Outer Canvas -->
+  <rect width="960" height="440" fill="#121419" rx="10"/>
+  <rect x="1" y="1" width="958" height="438" fill="none" stroke="#1f2229" stroke-width="2" rx="9"/>
+  
+  <text x="40" y="48" class="title">MOBILE 60 FPS FRAME BUDGET · 16.6 MS ALLOCATION</text>
+  <text x="40" y="78" class="label">Aim for 11–13 ms total load so devices stay cool and avoid OS thermal throttling.</text>
+
+  <!-- Big Progress Timeline Bar -->
+  <g transform="translate(40, 110)">
+    <!-- Total Bar Container (880px wide = 16.6ms) -->
+    <rect width="880" height="48" fill="#181a20" stroke="#2d313a" stroke-width="2" rx="6"/>
+    
+    <!-- Script Logic (186px = 3.5ms) -->
+    <rect x="2" y="2" width="186" height="44" fill="#3b82f6" rx="4"/>
+    <text x="95" y="29" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Scripts (3.5 ms)</text>
+    
+    <!-- Physics (133px = 2.5ms) -->
+    <rect x="190" y="2" width="133" height="44" fill="#8b5cf6" rx="4"/>
+    <text x="256" y="29" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Physics (2.5 ms)</text>
+    
+    <!-- Rendering & Draw Calls (212px = 4.0ms) -->
+    <rect x="325" y="2" width="212" height="44" fill="#eab308" rx="4"/>
+    <text x="431" y="29" text-anchor="middle" font-size="13" font-weight="700" fill="#121419">Render &amp; SRP (4.0 ms)</text>
+    
+    <!-- Thermal Headroom (341px = 6.6ms) -->
+    <rect x="539" y="2" width="339" height="44" fill="#10b981" rx="4"/>
+    <text x="708" y="29" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Thermal Headroom (6.6 ms)</text>
+  </g>
+
+  <!-- Metric Cards Below -->
+  <g transform="translate(40, 190)">
+    <!-- Card 1: Scripts -->
+    <rect class="card" x="0" y="0" width="205" height="180"/>
+    <rect x="0" y="0" width="205" height="6" fill="#3b82f6" rx="3"/>
+    <text x="20" y="38" class="label">CPU SCRIPTING</text>
+    <text x="20" y="70" class="num" fill="#3b82f6">~3.5 ms</text>
+    <text x="20" y="105" class="label">· Zero GC in Update</text>
+    <text x="20" y="130" class="label">· Pre-warmed pools</text>
+    <text x="20" y="155" class="label">· Event-driven UI</text>
+
+    <!-- Card 2: Physics -->
+    <rect class="card" x="225" y="0" width="205" height="180"/>
+    <rect x="225" y="0" width="205" height="6" fill="#8b5cf6" rx="3"/>
+    <text x="245" y="38" class="label">FIXED TIMESTEP</text>
+    <text x="245" y="70" class="num" fill="#8b5cf6">~2.5 ms</text>
+    <text x="245" y="105" class="label">· FixedDelta = 0.02s</text>
+    <text x="245" y="130" class="label">· Simple colliders</text>
+    <text x="245" y="155" class="label">· Layer collision matrix</text>
+
+    <!-- Card 3: Render -->
+    <rect class="card" x="450" y="0" width="205" height="180"/>
+    <rect x="450" y="0" width="205" height="6" fill="#eab308" rx="3"/>
+    <text x="470" y="38" class="label">DRAW CALLS &amp; URP</text>
+    <text x="470" y="70" class="num" fill="#eab308">~4.0 ms</text>
+    <text x="470" y="105" class="label">· Under 35 batches</text>
+    <text x="470" y="130" class="label">· Single shadow cascade</text>
+    <text x="470" y="155" class="label">· ASTC 6x6 textures</text>
+
+    <!-- Card 4: Thermal Safety -->
+    <rect class="card-accent" x="675" y="0" width="205" height="180"/>
+    <rect x="675" y="0" width="205" height="6" fill="#10b981" rx="3"/>
+    <text x="695" y="38" class="label">HEADROOM (SAFETY)</text>
+    <text x="695" y="70" class="num" fill="#10b981">6.6 ms</text>
+    <text x="695" y="105" class="label">· Phone stays cool</text>
+    <text x="695" y="130" class="label">· No clock throttling</text>
+    <text x="695" y="155" class="label">· Battery friendly</text>
+  </g>
+  
+  <text x="480" y="410" text-anchor="middle" font-size="13" fill="#6f7480">Target budget: 16.6ms (60 FPS) on Android and iOS devices.</text>
+</svg>

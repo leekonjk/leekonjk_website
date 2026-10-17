@@ -22,14 +22,19 @@ const categories = CATEGORIES.filter((c) => posts.some((p) => p.data.category ==
     {
       '@context': 'https://schema.org',
       '@type': 'Blog',
+      '@id': `${pageUrl('/blog')}#blog`,
       name: 'Leekon Studio Blog',
+      description: 'The Leekon Studio blog — Unity guides, game development costs, and notes from running an indie Unity game studio.',
       url: pageUrl('/blog'),
-      blogPost: posts.map((p) => ({
-        '@type': 'BlogPosting',
-        headline: p.data.title,
-        url: pageUrl(`/blog/${p.slug}`),
-        datePublished: p.data.pubDate.toISOString(),
-      })),
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: posts.map((p, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: p.data.title,
+          url: pageUrl(`/blog/${p.slug}`),
+        })),
+      },
     },
   ]}
 >

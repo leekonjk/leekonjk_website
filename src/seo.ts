@@ -201,6 +201,7 @@ export function blogPostingLd(post: {
   section?: 'blog' | 'devlog';
 }) {
   const url = pageUrl(`/${post.section ?? 'blog'}/${post.slug}`);
+  const isFounder = post.author === FOUNDER.name;
   return {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
@@ -208,11 +209,23 @@ export function blogPostingLd(post: {
     description: post.description,
     url,
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
-    image: abs(post.cover ?? DEFAULT_OG_IMAGE),
+    image: [abs(post.cover ?? DEFAULT_OG_IMAGE)],
     datePublished: post.pubDate.toISOString(),
     dateModified: (post.updatedDate ?? post.pubDate).toISOString(),
-    author: { '@type': 'Organization', name: post.author, url: SITE_URL },
-    publisher: { '@id': `${SITE_URL}/#organization` },
+    author: {
+      '@type': isFounder ? 'Person' : 'Organization',
+      name: post.author,
+      url: isFounder ? `${SITE_URL}/about/` : SITE_URL,
+    },
+    publisher: {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: STUDIO_NAME,
+      logo: {
+        '@type': 'ImageObject',
+        url: abs('/icon-512.png'),
+      },
+    },
     articleSection: post.category,
     timeRequired: post.minutes ? `PT${post.minutes}M` : undefined,
     about: post.game ? { '@id': `${pageUrl(`/games/${post.game}`)}#game` } : undefined,
