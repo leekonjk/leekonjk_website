@@ -1614,6 +1614,31 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 800; line-height: 1.0
 }
 .specs dd { margin: 0; font-size: var(--step-0); color: var(--text); }
 
+/* ---------- game download (early access builds) ---------- */
+.game-hero__actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.btn--on-dark { color: #f3f2ee; border-color: rgba(243, 242, 238, 0.35); }
+.dl-section { padding-bottom: clamp(2.5rem, 5vw, 4rem); scroll-margin-top: 5rem; }
+.dl {
+  display: grid;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--acc);
+  box-shadow: inset 0 0 0 1px var(--acc-soft);
+}
+@media (min-width: 860px) { .dl { grid-template-columns: 1.25fr 1fr; } }
+.dl__main, .dl__side { background: var(--bg); padding: clamp(1.4rem, 3vw, 2.2rem); display: grid; gap: 1rem; align-content: start; }
+.dl__main { background: linear-gradient(135deg, var(--acc-soft), transparent 60%), var(--bg); }
+.dl__title { font-family: var(--display); font-size: var(--step-3); line-height: 1.02; letter-spacing: -0.025em; }
+.dl__note { color: var(--text-soft); max-width: 52ch; }
+.dl__btn { width: fit-content; font-size: var(--step-0); padding: 1em 1.4em; }
+.dl__meta { font-size: var(--step--1); color: var(--muted); overflow-wrap: anywhere; text-transform: none; letter-spacing: 0; }
+.dl__reqs { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.45rem; color: var(--text-soft); }
+.dl__hash summary { cursor: pointer; font-family: var(--mono); font-size: var(--step--1); color: var(--text-soft); }
+.dl__hash summary:hover { color: var(--acc); }
+.dl__hash code { display: block; margin-block: 0.6rem; font-family: var(--mono); font-size: var(--step--1); overflow-wrap: anywhere; color: var(--text); }
+.dl__hash p { font-size: var(--step--1); }
+.dl__hash p code { display: inline; margin: 0; }
+
 .feature-grid {
   display: grid;
   gap: 1px;

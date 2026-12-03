@@ -172,7 +172,11 @@ const process = [
         <a href="/devlog/layerfall-co-op-extraction-devlog/" class="inline-link">Layerfall devlog</a>,
         or see how the first step works in
         <a href="/devlog/finding-the-fun/" class="inline-link">how we prototype</a>.
-        {layerfall.storeUrl && (
+        {layerfall.download ? (
+          <>
+            The early access build is <a href={`/games/${layerfall.slug}/#download`} class="inline-link">free to download</a>.
+          </>
+        ) : layerfall.storeUrl && (
           <>
             Builds are on <a href={layerfall.storeUrl} class="inline-link" target="_blank" rel="noopener">itch.io</a>.
           </>

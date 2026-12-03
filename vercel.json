@@ -1,6 +1,8 @@
 {
   "trailingSlash": true,
   "redirects": [
+    { "source": "/download/layerfall", "destination": "https://github.com/leekonjk/layerfall/releases/download/v0.1.0/LayerFall_Setup_v0.1.0.exe", "permanent": false },
+    { "source": "/download/layerfall/", "destination": "https://github.com/leekonjk/layerfall/releases/download/v0.1.0/LayerFall_Setup_v0.1.0.exe", "permanent": false },
     { "source": "/blog/finding-the-fun", "destination": "/devlog/finding-the-fun/", "permanent": true },
     { "source": "/blog/finding-the-fun/", "destination": "/devlog/finding-the-fun/", "permanent": true },
     { "source": "/blog/layerfall-co-op-extraction-devlog", "destination": "/devlog/layerfall-co-op-extraction-devlog/", "permanent": true },
@@ -30,6 +32,10 @@
     {
       "source": "/_astro/(.*)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/download/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
     },
     {
       "source": "/admin/(.*)",
