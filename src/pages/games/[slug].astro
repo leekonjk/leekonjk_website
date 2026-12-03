@@ -21,6 +21,7 @@ export function getStaticPaths() {
 }
 
 const { game, prev, next } = Astro.props;
+const dl = game.download;
 const devlog = (await getDevlog()).filter((p) => p.data.game === game.slug);
 const articles = (await getPosts()).filter((p) => p.data.game === game.slug);
 const heroSize = await publicImageSize(game.heroArt);
@@ -63,10 +64,19 @@ const description =
       </span>
       <h1 class="game-hero__title">{game.title}</h1>
       <p class="game-hero__tagline">{game.tagline}</p>
-      {game.storeUrl && (
-        <a href={game.storeUrl} class="btn" target="_blank" rel="noopener" style="width: fit-content;">
-          {game.storeLabel ?? 'Play now'} <span class="arrow">↗</span>
-        </a>
+      {(dl || game.storeUrl) && (
+        <div class="game-hero__actions">
+          {dl && (
+            <a href="#download" class="btn">
+              Download for {dl.platform} <span class="arrow">↓</span>
+            </a>
+          )}
+          {game.storeUrl && (
+            <a href={game.storeUrl} class:list={['btn', { 'btn--ghost btn--on-dark': dl }]} target="_blank" rel="noopener">
+              {game.storeLabel ?? 'Play now'} <span class="arrow">↗</span>
+            </a>
+          )}
+        </div>
       )}
     </div>
   </section>
@@ -83,6 +93,36 @@ const description =
       </dl>
     </div>
   </section>
+
+  <!-- DOWNLOAD -->
+  {dl && (
+    <section id="download" class="dl-section">
+      <div class="wrap">
+        <div class="dl" data-reveal>
+          <div class="dl__main">
+            <p class="eyebrow">Early access · {dl.version}</p>
+            <h2 class="dl__title">Play {game.title} now</h2>
+            <p class="dl__note">{dl.note}</p>
+            <a href={dl.href} class="btn dl__btn" download={dl.file} data-download={game.slug}>
+              Download for {dl.platform} <span class="arrow">↓</span>
+            </a>
+            <p class="dl__meta mono">{dl.file} · {dl.size} · released {dl.released}</p>
+          </div>
+          <div class="dl__side">
+            <p class="eyebrow">System requirements</p>
+            <ul class="dl__reqs">
+              {dl.requirements.map((r) => <li>{r}</li>)}
+            </ul>
+            <details class="dl__hash">
+              <summary>Verify the file (SHA-256)</summary>
+              <code>{dl.sha256}</code>
+              <p class="muted">In PowerShell: <code>Get-FileHash {dl.file}</code></p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
 
   <!-- ABOUT -->
   <section style="padding-bottom: var(--section);">
@@ -169,15 +209,19 @@ const description =
     <div class="wrap">
       <div class="cta-block" data-reveal>
         <p class="eyebrow">{game.status === 'released' ? 'Play it' : game.status === 'prototype' ? 'Prototype' : 'Follow along'}</p>
-        <h2>{game.status === 'released' ? 'Want a build?' : game.status === 'prototype' ? 'Curious how it was built?' : 'Want early access?'}</h2>
+        <h2>{game.status === 'released' ? 'Want a build?' : game.status === 'prototype' ? 'Curious how it was built?' : dl ? 'Early access is open.' : 'Want early access?'}</h2>
         <p class="muted" style="max-width: 42ch;">
           {game.status === 'released'
             ? 'Drop us a line and we’ll send you a build directly.'
             : game.status === 'prototype'
               ? 'This one is a prototype. Ask and we’ll tell you more about how it was built.'
-              : 'We share progress in the devlog and hand out test builds to people who ask nicely.'}
+              : dl
+                ? 'The early access build is free to download. Grab it, bring friends, and tell us what breaks.'
+                : 'We share progress in the devlog and hand out test builds to people who ask nicely.'}
         </p>
-        {game.storeUrl ? (
+        {dl ? (
+          <a href="#download" class="btn">Download {dl.version} for {dl.platform} <span class="arrow">↑</span></a>
+        ) : game.storeUrl ? (
           <a href={game.storeUrl} class="btn" target="_blank" rel="noopener">{game.storeLabel ?? 'Play now'} <span class="arrow">↗</span></a>
         ) : (
           <a href="/contact/" class="btn">Get in touch <span class="arrow">→</span></a>

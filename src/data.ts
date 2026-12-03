@@ -42,10 +42,27 @@ export interface Game {
   /** External page to play / wishlist the game (itch.io, Steam, stores). */
   storeUrl?: string;
   storeLabel?: string;
+  /** A direct build people can download from the site (early access / test builds). */
+  download?: GameDownload;
   /** Which 3D island to use on the home page (a key in src/scripts/game-world.ts). Defaults to the slug. */
   island?: string;
   /** Which drawn cover to use until there is key art (a key in src/gameArt.ts). None when left out. */
   art?: string;
+}
+
+export interface GameDownload {
+  /** On-site path that redirects to the hosted file (see vercel.json), so the host can change without touching pages. */
+  href: string;
+  file: string;
+  version: string;
+  /** Shown on the button, e.g. "Windows". */
+  platform: string;
+  size: string;
+  sha256: string;
+  requirements: string[];
+  /** Plain-language warning shown next to the button (early build, SmartScreen, etc.). */
+  note: string;
+  released: string;
 }
 
 export interface GameScreen {
@@ -163,6 +180,22 @@ export const games: Game[] = [
     ],
     storeUrl: 'https://leekonjk.itch.io/layerfall',
     storeLabel: 'View on itch.io',
+    download: {
+      href: '/download/layerfall/',
+      file: 'LayerFall_Setup_v0.1.0.exe',
+      version: 'v0.1.0',
+      platform: 'Windows',
+      size: '122 MB',
+      sha256: 'BA0E5ED39B366EA87AEAE7466E6CBE2B263E8519ABAF005D97E69225FCDF498B',
+      requirements: [
+        'Windows 10 or 11, 64-bit',
+        'DirectX 11 / 12 graphics card',
+        'Internet connection to sign in and play with friends',
+        'Microphone for voice chat (optional)',
+      ],
+      note: 'Early access build: expect bugs, rough edges, and progress resets between versions. The installer isn’t code-signed yet, so Windows SmartScreen may warn you — choose “More info” → “Run anyway”.',
+      released: '2026-11-19',
+    },
   },
   {
     no: '02',

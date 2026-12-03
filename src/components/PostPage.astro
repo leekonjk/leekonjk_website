@@ -153,7 +153,11 @@ const longTitle = data.title.length > 40;
               <p class="game-promo__title">{game.title}</p>
               <p>{game.tagline} {game.blurb}</p>
               <div class="game-promo__actions">
-                {game.storeUrl && (
+                {game.download ? (
+                  <a href={`/games/${game.slug}/#download`} class="btn">
+                    Download free <Icon name="arrow" />
+                  </a>
+                ) : game.storeUrl && (
                   <a href={game.storeUrl} class="btn" target="_blank" rel="noopener">
                     {game.storeLabel ?? 'Get the game'} <Icon name="external" />
                   </a>

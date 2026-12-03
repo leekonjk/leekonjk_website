@@ -148,6 +148,12 @@ export function videoGameLd(game: Game) {
     dateCreated: game.year,  // undefined (left out) when the year isn't known
     keywords: `indie game, Unity game, ${game.genre}, ${game.platforms.join(', ')}`,
     sameAs: game.storeUrl ? [game.storeUrl] : undefined,
+    downloadUrl: game.download ? abs(game.download.href) : undefined,
+    softwareVersion: game.download?.version.replace(/^v/, ''),
+    fileSize: game.download?.size,
+    offers: game.download
+      ? { '@type': 'Offer', price: '0', priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: pageUrl(`/games/${game.slug}`) }
+      : undefined,
   };
 }
 

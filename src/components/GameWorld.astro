@@ -52,7 +52,9 @@ const world = games.map((g) => ({ slug: g.slug, title: g.title, island: g.island
           </div>
           <div class="world-card__actions">
             <a href={`/games/${g.slug}/`} class="btn">View game <Icon name="arrow" /></a>
-            {g.storeUrl && (
+            {g.download ? (
+              <a href={`/games/${g.slug}/#download`} class="btn btn--ghost">Download {g.download.version} <Icon name="arrow" /></a>
+            ) : g.storeUrl && (
               <a href={g.storeUrl} class="btn btn--ghost" target="_blank" rel="noopener">{g.storeLabel ?? 'Play'} <Icon name="arrow" /></a>
             )}
           </div>
